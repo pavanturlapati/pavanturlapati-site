@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 731,
+      "rating": 747,
       "best": 804,
-      "win": 1799,
+      "win": 1801,
       "loss": 1751,
       "draw": 122
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3771,
+  "totalGames": 3773,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2874,7 +2874,7 @@
     },
     {
       "date": "2026-11-28",
-      "rating": 731
+      "rating": 747
     }
   ],
   "openings": [
@@ -2960,6 +2960,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188227687664",
+      "endedAt": "2026-11-28T16:09:37.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 747,
+      "opponent": "murat19023",
+      "opponentRating": 740,
+      "opening": "Mieses Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/188222747984",
+      "endedAt": "2026-11-28T14:49:00.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 739,
+      "opponent": "YvetteRyssah",
+      "opponentRating": 734,
+      "opening": "Queens Pawn Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/188187544724",
       "endedAt": "2026-11-28T03:31:17.000Z",
@@ -3267,28 +3289,6 @@
       "opponent": "brandz-121",
       "opponentRating": 731,
       "opening": "Caro Kann Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187527739268",
-      "endedAt": "2026-11-19T06:30:28.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 718,
-      "opponent": "aesese",
-      "opponentRating": 685,
-      "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187527468432",
-      "endedAt": "2026-11-19T06:19:35.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 710,
-      "opponent": "MADHUSUDANMAHATO",
-      "opponentRating": 699,
-      "opening": "French Defense"
     }
   ]
 }
