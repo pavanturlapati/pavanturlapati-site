@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 747,
+      "rating": 755,
       "best": 804,
-      "win": 1801,
+      "win": 1802,
       "loss": 1751,
       "draw": 122
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3773,
+  "totalGames": 3774,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2875,6 +2875,10 @@
     {
       "date": "2026-11-28",
       "rating": 747
+    },
+    {
+      "date": "2026-11-29",
+      "rating": 755
     }
   ],
   "openings": [
@@ -2960,6 +2964,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188315183202",
+      "endedAt": "2026-11-29T18:34:02.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 755,
+      "opponent": "RaulMyronczuk",
+      "opponentRating": 753,
+      "opening": "Sicilian Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/188227687664",
       "endedAt": "2026-11-28T16:09:37.000Z",
@@ -3278,17 +3293,6 @@
       "opponent": "riZKer",
       "opponentRating": 703,
       "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187528149090",
-      "endedAt": "2026-11-19T06:40:15.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 710,
-      "opponent": "brandz-121",
-      "opponentRating": 731,
-      "opening": "Caro Kann Defense"
     }
   ]
 }
