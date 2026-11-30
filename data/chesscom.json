@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 771,
+      "rating": 763,
       "best": 804,
       "win": 1805,
-      "loss": 1752,
+      "loss": 1753,
       "draw": 122
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3778,
+  "totalGames": 3779,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2882,7 +2882,7 @@
     },
     {
       "date": "2026-11-30",
-      "rating": 771
+      "rating": 763
     }
   ],
   "openings": [
@@ -2968,6 +2968,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188368579636",
+      "endedAt": "2026-11-30T12:38:31.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 763,
+      "opponent": "Hassh202511",
+      "opponentRating": 769,
+      "opening": "Alekhines Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/188345838420",
       "endedAt": "2026-11-30T05:21:39.000Z",
@@ -3286,17 +3297,6 @@
       "opponent": "mohsen221122",
       "opponentRating": 712,
       "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187669024592",
-      "endedAt": "2026-11-21T04:16:20.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 726,
-      "opponent": "moh-bakri",
-      "opponentRating": 726,
-      "opening": "Van t Kruijs Opening"
     }
   ]
 }
