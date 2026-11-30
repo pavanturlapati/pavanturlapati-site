@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 755,
+      "rating": 771,
       "best": 804,
-      "win": 1802,
-      "loss": 1751,
+      "win": 1805,
+      "loss": 1752,
       "draw": 122
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3774,
+  "totalGames": 3778,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2879,6 +2879,10 @@
     {
       "date": "2026-11-29",
       "rating": 755
+    },
+    {
+      "date": "2026-11-30",
+      "rating": 771
     }
   ],
   "openings": [
@@ -2933,8 +2937,8 @@
     {
       "name": "Nimzowitsch Defense",
       "color": "black",
-      "games": 317,
-      "win": 153,
+      "games": 318,
+      "win": 154,
       "loss": 155,
       "draw": 9
     },
@@ -2964,6 +2968,50 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188345838420",
+      "endedAt": "2026-11-30T05:21:39.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 771,
+      "opponent": "Mosayebamiri",
+      "opponentRating": 749,
+      "opening": "Nimzowitsch Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/188345651964",
+      "endedAt": "2026-11-30T05:02:46.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 763,
+      "opponent": "prdpkmr",
+      "opponentRating": 746,
+      "opening": "Queens Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/188341829454",
+      "endedAt": "2026-11-30T03:32:22.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 755,
+      "opponent": "sag3th3gr8t",
+      "opponentRating": 756,
+      "opening": "Queens Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/188341716934",
+      "endedAt": "2026-11-30T03:15:01.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 763,
+      "opponent": "sag3th3gr8t",
+      "opponentRating": 748,
+      "opening": "English Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/188315183202",
       "endedAt": "2026-11-29T18:34:02.000Z",
@@ -3249,50 +3297,6 @@
       "opponent": "moh-bakri",
       "opponentRating": 726,
       "opening": "Van t Kruijs Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187596878704",
-      "endedAt": "2026-11-20T04:55:27.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 718,
-      "opponent": "Scoulton",
-      "opponentRating": 681,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187596589008",
-      "endedAt": "2026-11-20T04:45:01.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 711,
-      "opponent": "ruhan24321902",
-      "opponentRating": 747,
-      "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187596397942",
-      "endedAt": "2026-11-20T04:37:08.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 718,
-      "opponent": "kingdavid2506",
-      "opponentRating": 707,
-      "opening": "Italian Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187528511596",
-      "endedAt": "2026-11-19T06:58:33.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "draw",
-      "rating": 710,
-      "opponent": "riZKer",
-      "opponentRating": 703,
-      "opening": "Queens Pawn Opening"
     }
   ]
 }
