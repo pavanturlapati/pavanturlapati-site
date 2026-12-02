@@ -7,8 +7,8 @@
     "rapid": {
       "rating": 763,
       "best": 804,
-      "win": 1805,
-      "loss": 1753,
+      "win": 1806,
+      "loss": 1754,
       "draw": 122
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3779,
+  "totalGames": 3781,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2883,6 +2883,10 @@
     {
       "date": "2026-11-30",
       "rating": 763
+    },
+    {
+      "date": "2026-12-02",
+      "rating": 763
     }
   ],
   "openings": [
@@ -2968,6 +2972,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188509988830",
+      "endedAt": "2026-12-02T06:19:55.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 763,
+      "opponent": "vipfisher",
+      "opponentRating": 731,
+      "opening": "Ruy Lopez Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/188509606996",
+      "endedAt": "2026-12-02T06:02:23.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 755,
+      "opponent": "AdrianObando",
+      "opponentRating": 767,
+      "opening": "Petrovs Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/188368579636",
       "endedAt": "2026-11-30T12:38:31.000Z",
@@ -3275,28 +3301,6 @@
       "opponent": "endrianto",
       "opponentRating": 745,
       "opening": "Scotch Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187671951256",
-      "endedAt": "2026-11-21T05:41:43.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 742,
-      "opponent": "Brutal024",
-      "opponentRating": 734,
-      "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187669438390",
-      "endedAt": "2026-11-21T04:28:51.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 734,
-      "opponent": "mohsen221122",
-      "opponentRating": 712,
-      "opening": "Nimzowitsch Defense"
     }
   ]
 }
