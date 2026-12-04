@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 763,
+      "rating": 779,
       "best": 804,
-      "win": 1806,
+      "win": 1808,
       "loss": 1754,
       "draw": 122
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3781,
+  "totalGames": 3783,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2887,6 +2887,10 @@
     {
       "date": "2026-12-02",
       "rating": 763
+    },
+    {
+      "date": "2026-12-04",
+      "rating": 779
     }
   ],
   "openings": [
@@ -2972,6 +2976,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188668071882",
+      "endedAt": "2026-12-04T02:12:33.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 779,
+      "opponent": "jomuj",
+      "opponentRating": 783,
+      "opening": "Philidor Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/188665481554",
+      "endedAt": "2026-12-04T01:09:14.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 771,
+      "opponent": "Kuyako12",
+      "opponentRating": 776,
+      "opening": "Van Geet Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/188509988830",
       "endedAt": "2026-12-02T06:19:55.000Z",
@@ -3279,28 +3305,6 @@
       "opponent": "pauldulude1",
       "opponentRating": 726,
       "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187740903824",
-      "endedAt": "2026-11-22T04:44:44.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 742,
-      "opponent": "Nickesh2",
-      "opponentRating": 716,
-      "opening": "Englund Gambit"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187733369834",
-      "endedAt": "2026-11-22T01:13:54.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 734,
-      "opponent": "endrianto",
-      "opponentRating": 745,
-      "opening": "Scotch Game"
     }
   ]
 }
