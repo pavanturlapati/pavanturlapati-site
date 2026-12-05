@@ -7,8 +7,8 @@
     "rapid": {
       "rating": 779,
       "best": 804,
-      "win": 1808,
-      "loss": 1754,
+      "win": 1809,
+      "loss": 1755,
       "draw": 122
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3783,
+  "totalGames": 3785,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2891,6 +2891,10 @@
     {
       "date": "2026-12-04",
       "rating": 779
+    },
+    {
+      "date": "2026-12-05",
+      "rating": 779
     }
   ],
   "openings": [
@@ -2953,9 +2957,9 @@
     {
       "name": "Queens Pawn Opening",
       "color": "black",
-      "games": 156,
+      "games": 157,
       "win": 85,
-      "loss": 70,
+      "loss": 71,
       "draw": 1
     },
     {
@@ -2976,6 +2980,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188802996222",
+      "endedAt": "2026-12-05T16:26:16.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 779,
+      "opponent": "pppawn69",
+      "opponentRating": 812,
+      "opening": "Queens Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/188795848762",
+      "endedAt": "2026-12-05T14:52:40.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 787,
+      "opponent": "agustusnand",
+      "opponentRating": 757,
+      "opening": "Caro Kann Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/188668071882",
       "endedAt": "2026-12-04T02:12:33.000Z",
@@ -3283,28 +3309,6 @@
       "opponent": "HenryG0007",
       "opponentRating": 747,
       "opening": "Colle System"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187741958640",
-      "endedAt": "2026-11-22T05:09:44.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 758,
-      "opponent": "Prashantnv",
-      "opponentRating": 729,
-      "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187741328924",
-      "endedAt": "2026-11-22T04:51:19.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 750,
-      "opponent": "pauldulude1",
-      "opponentRating": 726,
-      "opening": "Kings Pawn Opening"
     }
   ]
 }
