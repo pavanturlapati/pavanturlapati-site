@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 779,
+      "rating": 771,
       "best": 804,
       "win": 1809,
-      "loss": 1755,
+      "loss": 1756,
       "draw": 122
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3785,
+  "totalGames": 3786,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2895,6 +2895,10 @@
     {
       "date": "2026-12-05",
       "rating": 779
+    },
+    {
+      "date": "2026-12-06",
+      "rating": 771
     }
   ],
   "openings": [
@@ -2980,6 +2984,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188844877786",
+      "endedAt": "2026-12-06T04:44:07.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 771,
+      "opponent": "el_gamborimbo",
+      "opponentRating": 773,
+      "opening": "Queens Pawn Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/188802996222",
       "endedAt": "2026-12-05T16:26:16.000Z",
@@ -3298,17 +3313,6 @@
       "opponent": "rafaeltomaselli",
       "opponentRating": 752,
       "opening": "Scandinavian Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187782396048",
-      "endedAt": "2026-11-22T18:00:28.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 766,
-      "opponent": "HenryG0007",
-      "opponentRating": 747,
-      "opening": "Colle System"
     }
   ]
 }
