@@ -9,7 +9,7 @@
       "best": 804,
       "win": 1809,
       "loss": 1756,
-      "draw": 122
+      "draw": 123
     },
     "blitz": {
       "rating": 151,
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3786,
+  "totalGames": 3787,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2985,6 +2985,17 @@
   ],
   "games": [
     {
+      "url": "https://www.chess.com/game/live/188873930482",
+      "endedAt": "2026-12-06T13:39:44.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "draw",
+      "rating": 771,
+      "opponent": "Yuzi_bhai_1234",
+      "opponentRating": 789,
+      "opening": "Four Knights Game"
+    },
+    {
       "url": "https://www.chess.com/game/live/188844877786",
       "endedAt": "2026-12-06T04:44:07.000Z",
       "timeClass": "rapid",
@@ -3302,17 +3313,6 @@
       "opponent": "vedprakash102",
       "opponentRating": 780,
       "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187807238840",
-      "endedAt": "2026-11-23T02:37:50.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 774,
-      "opponent": "rafaeltomaselli",
-      "opponentRating": 752,
-      "opening": "Scandinavian Defense"
     }
   ]
 }
