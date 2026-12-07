@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 763,
+      "rating": 755,
       "best": 804,
       "win": 1809,
-      "loss": 1757,
+      "loss": 1758,
       "draw": 123
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3788,
+  "totalGames": 3789,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2902,7 +2902,7 @@
     },
     {
       "date": "2026-12-07",
-      "rating": 763
+      "rating": 755
     }
   ],
   "openings": [
@@ -2988,6 +2988,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188931837498",
+      "endedAt": "2026-12-07T06:03:05.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 755,
+      "opponent": "tallesbarbosa2",
+      "opponentRating": 780,
+      "opening": "Italian Game"
+    },
     {
       "url": "https://www.chess.com/game/live/188920620954",
       "endedAt": "2026-12-07T01:26:35.000Z",
@@ -3306,17 +3317,6 @@
       "opponent": "saheel_18",
       "opponentRating": 751,
       "opening": "Pirc Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187885126546",
-      "endedAt": "2026-11-24T04:37:04.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 759,
-      "opponent": "BrentJeoff",
-      "opponentRating": 797,
-      "opening": "Nimzowitsch Defense"
     }
   ]
 }
