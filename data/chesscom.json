@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 771,
+      "rating": 763,
       "best": 804,
       "win": 1809,
-      "loss": 1756,
+      "loss": 1757,
       "draw": 123
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3787,
+  "totalGames": 3788,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2899,6 +2899,10 @@
     {
       "date": "2026-12-06",
       "rating": 771
+    },
+    {
+      "date": "2026-12-07",
+      "rating": 763
     }
   ],
   "openings": [
@@ -2984,6 +2988,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/188920620954",
+      "endedAt": "2026-12-07T01:26:35.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 763,
+      "opponent": "hardcandy777",
+      "opponentRating": 786,
+      "opening": "Colle System"
+    },
     {
       "url": "https://www.chess.com/game/live/188873930482",
       "endedAt": "2026-12-06T13:39:44.000Z",
@@ -3301,17 +3316,6 @@
       "rating": 759,
       "opponent": "BrentJeoff",
       "opponentRating": 797,
-      "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187811168952",
-      "endedAt": "2026-11-23T04:27:49.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 766,
-      "opponent": "vedprakash102",
-      "opponentRating": 780,
       "opening": "Nimzowitsch Defense"
     }
   ]
