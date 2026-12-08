@@ -1,0 +1,11 @@
+This week's stories share a theme: AI claims about risk and capability, and who gets to verify them.
+
+- OpenAI and Anthropic say new crypto findings are not an immediate threat
+- DoorDash says hackers used AI to access customer data
+- Momentic's AI agents keep software tests current as products change
+
+Plus 7 more across AI, QSR and testing, each with the source and why it matters. Full edition below.
+
+https://pavanturlapati.com/weekly/2026-12-08/
+
+AI-generated from public sources.
