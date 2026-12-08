@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 755,
+      "rating": 747,
       "best": 804,
       "win": 1809,
-      "loss": 1758,
+      "loss": 1759,
       "draw": 123
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3789,
+  "totalGames": 3790,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2903,15 +2903,19 @@
     {
       "date": "2026-12-07",
       "rating": 755
+    },
+    {
+      "date": "2026-12-08",
+      "rating": 747
     }
   ],
   "openings": [
     {
       "name": "Kings Pawn Opening",
       "color": "white",
-      "games": 638,
+      "games": 639,
       "win": 340,
-      "loss": 279,
+      "loss": 280,
       "draw": 19
     },
     {
@@ -2988,6 +2992,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189018524426",
+      "endedAt": "2026-12-08T05:20:13.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 747,
+      "opponent": "begginerbots",
+      "opponentRating": 771,
+      "opening": "Kings Pawn Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/188931837498",
       "endedAt": "2026-12-07T06:03:05.000Z",
@@ -3306,17 +3321,6 @@
       "opponent": "usaahoff",
       "opponentRating": 761,
       "opening": "Italian Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187885435342",
-      "endedAt": "2026-11-24T04:53:59.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 751,
-      "opponent": "saheel_18",
-      "opponentRating": 751,
-      "opening": "Pirc Defense"
     }
   ]
 }
