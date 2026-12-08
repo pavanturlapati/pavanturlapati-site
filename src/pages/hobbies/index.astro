@@ -12,10 +12,10 @@ const latestFilm = [...films].sort((a, b) =>
 )[0];
 ---
 
-<Base title="Hobbies" description="Things I do for fun: making animated stories, learning chess, and watching movies.">
+<Base title="Hobbies" description="Things I do for fun: making animated stories, learning chess, watching movies, writing novels, and creating music.">
   <h1>Hobbies</h1>
   <p class="lede">Things I do for fun, away from work.</p>
-  <p>A place for the stories I make, the games I learn from, and the films I enjoy.</p>
+  <p>A place for the stories I make, the games I learn from, the films I enjoy, the novels I write, and the music I create.</p>
 
   <div class="hobby-cards">
     <section class="animation-card">
@@ -49,6 +49,23 @@ const latestFilm = [...films].sort((a, b) =>
         <p>My film diary, with ratings and reviews from Letterboxd.</p>
         <p class="meta">{films.length} films logged{latestFilm && ` · Latest: ${latestFilm.title}`}</p>
         <a href="/hobbies/movies/">Browse the film diary →</a>
+      </div>
+    </section>
+    <section>
+      <div class="card-body">
+        <span class="hobby-symbol" aria-hidden="true">📖</span>
+        <h2>Novels</h2>
+        <p>Stories of love, life, hope and human connections. A digital bookshelf and a dedicated novel-reading experience are in the works.</p>
+        <p class="meta">Coming soon</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card-body">
+        <span class="hobby-symbol" aria-hidden="true">♫</span>
+        <h2>Music</h2>
+        <p>A creative space for original songs, devotional compositions and instrumental music.</p>
+        <p class="meta">Coming soon</p>
       </div>
     </section>
   </div>
