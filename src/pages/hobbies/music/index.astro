@@ -7,6 +7,7 @@ const track = {
   base: "https://music.pavanturlapati.com/tracks/jai-jai-ram-janaki-ram/",
   duration: "5:03",
 };
+const lyrics = "रामाय रामभद्राय रामचन्द्राय वेधसे।\nरघुनाथाय नाथाय सीतायाः पतये नमः॥\nसरयू तट पर स्वर्णिम प्रभात,\nअवधपुरी में मंगल संचार।\nकौशल्या की पावन गोद में,\nअवतरित हुए धर्म साकार।\nगुरुचरणों में ज्ञान साधना,\nकौशिक यज्ञ की रक्षा, धर्माराधना।\nजय जय राम, जानकी राम।\nजय जय राम, जानकी राम॥\nशिवधनुष के भंजन से गूँजा,\nमिथिला का पावन प्रांगण।\nभूमिसुता संग रघुकुलभूषण,\nप्रेम और मर्यादा का बंधन।\nपितृवचन की रक्षा हेतु,\nराजमुकुट का त्याग किया।\nसंग जानकी, संग सौमित्रि,\nवन में धर्म का दीप जला।\nजय जय राम, जानकी राम।\nजय जय राम, जानकी राम॥\nस्वर्णमृग की माया से जागी,\nवैदेही के विरह की व्यथा।\nजटायु का त्याग, शबरी की भक्ति,\nबन गए अमर समर्पण कथा।\nरामनाम का बल धारण कर,\nसागर लाँघ गए हनुमान।\nमुद्रिका देकर जनकसुता को,\nजगा गए आशा का प्राण।\nशिला-शिला में दृढ़ संकल्प,\nलहर-लहर में विजय का स्वर।\nवानरदल के अथक परिश्रम से,\nसेतु बना सागर के ऊपर।\nधैर्य जहाँ, संकल्प वहाँ।\nसंकल्प जहाँ, सामर्थ्य वहाँ।\nसत्य जहाँ, श्रीराम वहाँ।\nश्रीराम जहाँ, विजय वहाँ।\nजय जय राम, जानकी राम।\nजय जय राम, जानकी राम॥\nसौमित्रि के जीवन की रक्षा,\nकर गए वीर पवनसुत हनुमान।\nदशमुख का अभिमान मिटाकर,\nधर्म की रक्षा कर गए राम।\nरामो विग्रहवान् धर्मः।\nरामो विग्रहवान् धर्मः॥\nजय जय राम, जानकी राम।\nजय जय राम, जानकी राम॥\nअवधपुरी में दीप जले,\nभरत के नयनों में प्रेम अपार।\nन्याय, करुणा, लोककल्याण,\nरामराज्य के शाश्वत आधार।\nकेवल मुख से नाम न गाएँ,\nराम हमारे आचरण में हों।\nकेवल पूजा तक भक्ति न हो,\nसेवा के हर चरण में हों।\nसत्य बने जब जीवन का व्रत,\nकरुणा बने सहज स्वभाव।\nनिष्काम कर्म बने आराधन,\nअन्तर्मन में प्रकटें राम।\nजय जय राम, जानकी राम।\nजय जय राम, जानकी राम॥\nरामो विग्रहवान् धर्मः।\n\nॐ शान्तिः शान्तिः शान्तिः॥";
 const description = "Original Hindi devotional music celebrating the story and enduring dharma of Sri Rama. Listen free to Pavan T Music.";
 ---
 <Base title="Pavan T Music" description={description} image={track.base + "cover.jpg"}>
@@ -22,6 +23,7 @@ const description = "Original Hindi devotional music celebrating the story and e
       <p lang="hi">श्रीराम की अमर धर्मगाथा — भक्ति, धर्म, पुरुषार्थ, आत्मचिन्तन और शान्ति।</p>
       <audio controls preload="metadata" src={track.base + "song.mp3"} aria-label={track.english}></audio>
       <p><a href={track.base + "song.mp3"} download>MP3 audio ↗</a> · <a href={track.base + "cover.jpg"}>Artwork ↗</a></p>
+      <details><summary>Read the written lyrics</summary><p class="meta">Composition text; sung repetitions may vary.</p><p class="lyrics" lang="hi">{lyrics}</p></details>
       <p class="meta">AI-assisted music production · © Pavan T</p>
     </div>
   </section>
@@ -32,5 +34,7 @@ const description = "Original Hindi devotional music celebrating the story and e
   .music-card img { display: block; width: 100%; height: auto; }
   .track { padding: 1.25rem; }
   .track h2 { margin-top: .5rem; margin-bottom: .25rem; }
+  .lyrics { white-space: pre-wrap; line-height: 1.8; }
+  details { margin: 1rem 0; }
   audio { width: 100%; margin: .75rem 0; }
 </style>
