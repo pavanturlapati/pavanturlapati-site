@@ -1,0 +1,36 @@
+---
+import Base from "../../../layouts/Base.astro";
+const track = {
+  title: "जय जय राम, जानकी राम",
+  english: "Jai Jai Ram, Janaki Ram",
+  artist: "Pavan T",
+  base: "https://music.pavanturlapati.com/tracks/jai-jai-ram-janaki-ram/",
+  duration: "5:03",
+};
+const description = "Original Hindi devotional music celebrating the story and enduring dharma of Sri Rama. Listen free to Pavan T Music.";
+---
+<Base title="Pavan T Music" description={description} image={track.base + "cover.jpg"}>
+  <h1>Pavan T Music</h1>
+  <p class="lede">Original songs, devotional compositions and instrumental music.</p>
+  <p>Music created for reflection, inspiration and the joy of listening. Free to enjoy, without monetization.</p>
+  <section class="music-card" aria-label="Music playlist">
+    <img src={track.base + "cover.jpg"} width="1600" height="900" alt="Lord Rama, Sita, Lakshmana and scenes from the Ramayana" />
+    <div class="track">
+      <p class="meta">Hindi / Sanskrit · Devotional · {track.duration}</p>
+      <h2 lang="hi">{track.title}</h2>
+      <p>{track.english} · {track.artist}</p>
+      <p lang="hi">श्रीराम की अमर धर्मगाथा — भक्ति, धर्म, पुरुषार्थ, आत्मचिन्तन और शान्ति।</p>
+      <audio controls preload="metadata" src={track.base + "song.mp3"} aria-label={track.english}></audio>
+      <p><a href={track.base + "song.mp3"} download>MP3 audio ↗</a> · <a href={track.base + "cover.jpg"}>Artwork ↗</a></p>
+      <p class="meta">AI-assisted music production · © Pavan T</p>
+    </div>
+  </section>
+  <p><a href="/hobbies/">← All hobbies</a></p>
+</Base>
+<style>
+  .music-card { margin: 2rem 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .music-card img { display: block; width: 100%; height: auto; }
+  .track { padding: 1.25rem; }
+  .track h2 { margin-top: .5rem; margin-bottom: .25rem; }
+  audio { width: 100%; margin: .75rem 0; }
+</style>
