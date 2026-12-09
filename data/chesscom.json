@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 747,
+      "rating": 755,
       "best": 804,
-      "win": 1810,
+      "win": 1811,
       "loss": 1760,
       "draw": 123
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3792,
+  "totalGames": 3793,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2910,7 +2910,7 @@
     },
     {
       "date": "2026-12-09",
-      "rating": 747
+      "rating": 755
     }
   ],
   "openings": [
@@ -2996,6 +2996,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189128763480",
+      "endedAt": "2026-12-09T11:21:24.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 755,
+      "opponent": "OlegTerek",
+      "opponentRating": 741,
+      "opening": "Four Knights Game"
+    },
     {
       "url": "https://www.chess.com/game/live/189108631486",
       "endedAt": "2026-12-09T05:09:06.000Z",
@@ -3314,17 +3325,6 @@
       "opponent": "terribleltigo",
       "opponentRating": 768,
       "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187962351692",
-      "endedAt": "2026-11-25T05:22:36.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 759,
-      "opponent": "Jock21",
-      "opponentRating": 722,
-      "opening": "Queens Pawn Opening"
     }
   ]
 }
