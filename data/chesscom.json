@@ -7,8 +7,8 @@
     "rapid": {
       "rating": 747,
       "best": 804,
-      "win": 1809,
-      "loss": 1759,
+      "win": 1810,
+      "loss": 1760,
       "draw": 123
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3790,
+  "totalGames": 3792,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2907,15 +2907,19 @@
     {
       "date": "2026-12-08",
       "rating": 747
+    },
+    {
+      "date": "2026-12-09",
+      "rating": 747
     }
   ],
   "openings": [
     {
       "name": "Kings Pawn Opening",
       "color": "white",
-      "games": 639,
+      "games": 640,
       "win": 340,
-      "loss": 280,
+      "loss": 281,
       "draw": 19
     },
     {
@@ -2992,6 +2996,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189108631486",
+      "endedAt": "2026-12-09T05:09:06.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 747,
+      "opponent": "Mohsin17a",
+      "opponentRating": 755,
+      "opening": "Kings Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/189108575424",
+      "endedAt": "2026-12-09T05:04:37.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 755,
+      "opponent": "mfeldkamp",
+      "opponentRating": 744,
+      "opening": "Richter Veresov Attack"
+    },
     {
       "url": "https://www.chess.com/game/live/189018524426",
       "endedAt": "2026-12-08T05:20:13.000Z",
@@ -3299,28 +3325,6 @@
       "opponent": "Jock21",
       "opponentRating": 722,
       "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187961600406",
-      "endedAt": "2026-11-25T05:05:27.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 751,
-      "opponent": "sureshptaut",
-      "opponentRating": 723,
-      "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187944214344",
-      "endedAt": "2026-11-24T21:31:35.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 743,
-      "opponent": "usaahoff",
-      "opponentRating": 761,
-      "opening": "Italian Game"
     }
   ]
 }
