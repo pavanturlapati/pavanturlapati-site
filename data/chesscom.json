@@ -7,8 +7,8 @@
     "rapid": {
       "rating": 755,
       "best": 804,
-      "win": 1811,
-      "loss": 1760,
+      "win": 1812,
+      "loss": 1761,
       "draw": 123
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3793,
+  "totalGames": 3795,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2917,8 +2917,8 @@
     {
       "name": "Kings Pawn Opening",
       "color": "white",
-      "games": 640,
-      "win": 340,
+      "games": 641,
+      "win": 341,
       "loss": 281,
       "draw": 19
     },
@@ -2957,9 +2957,9 @@
     {
       "name": "Kings Pawn Opening",
       "color": "black",
-      "games": 437,
+      "games": 438,
       "win": 195,
-      "loss": 225,
+      "loss": 226,
       "draw": 17
     },
     {
@@ -2996,6 +2996,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189185313244",
+      "endedAt": "2026-12-09T23:26:39.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 755,
+      "opponent": "IBANEZ_3_3",
+      "opponentRating": 750,
+      "opening": "Kings Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/189185121194",
+      "endedAt": "2026-12-09T23:19:13.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 763,
+      "opponent": "123456chessc",
+      "opponentRating": 753,
+      "opening": "Kings Pawn Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/189128763480",
       "endedAt": "2026-12-09T11:21:24.000Z",
@@ -3302,28 +3324,6 @@
       "rating": 751,
       "opponent": "Kongensvej",
       "opponentRating": 731,
-      "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188089534118",
-      "endedAt": "2026-11-26T19:59:59.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 743,
-      "opponent": "Oxathwa",
-      "opponentRating": 738,
-      "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/187963449936",
-      "endedAt": "2026-11-25T05:53:54.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 751,
-      "opponent": "terribleltigo",
-      "opponentRating": 768,
       "opening": "Nimzowitsch Defense"
     }
   ]
