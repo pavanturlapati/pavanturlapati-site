@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 755,
+      "rating": 763,
       "best": 804,
-      "win": 1812,
+      "win": 1813,
       "loss": 1761,
       "draw": 123
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3795,
+  "totalGames": 3796,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2911,14 +2911,18 @@
     {
       "date": "2026-12-09",
       "rating": 755
+    },
+    {
+      "date": "2026-12-10",
+      "rating": 763
     }
   ],
   "openings": [
     {
       "name": "Kings Pawn Opening",
       "color": "white",
-      "games": 641,
-      "win": 341,
+      "games": 642,
+      "win": 342,
       "loss": 281,
       "draw": 19
     },
@@ -2996,6 +3000,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189188501202",
+      "endedAt": "2026-12-10T00:38:45.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 763,
+      "opponent": "DrUdrr",
+      "opponentRating": 737,
+      "opening": "Kings Pawn Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/189185313244",
       "endedAt": "2026-12-09T23:26:39.000Z",
@@ -3314,17 +3329,6 @@
       "opponent": "Noobstergamer112",
       "opponentRating": 558,
       "opening": "French Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188104711848",
-      "endedAt": "2026-11-27T01:06:50.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 751,
-      "opponent": "Kongensvej",
-      "opponentRating": 731,
-      "opening": "Nimzowitsch Defense"
     }
   ]
 }
