@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 763,
+      "rating": 755,
       "best": 804,
       "win": 1813,
-      "loss": 1761,
+      "loss": 1762,
       "draw": 123
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3796,
+  "totalGames": 3797,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2914,7 +2914,7 @@
     },
     {
       "date": "2026-12-10",
-      "rating": 763
+      "rating": 755
     }
   ],
   "openings": [
@@ -2937,9 +2937,9 @@
     {
       "name": "Center Game",
       "color": "white",
-      "games": 124,
+      "games": 125,
       "win": 62,
-      "loss": 59,
+      "loss": 60,
       "draw": 3
     },
     {
@@ -3000,6 +3000,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189236508200",
+      "endedAt": "2026-12-10T14:41:48.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 755,
+      "opponent": "nasby94",
+      "opponentRating": 772,
+      "opening": "Center Game"
+    },
     {
       "url": "https://www.chess.com/game/live/189188501202",
       "endedAt": "2026-12-10T00:38:45.000Z",
@@ -3318,17 +3329,6 @@
       "opponent": "Noobstergamer112",
       "opponentRating": 582,
       "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188105411554",
-      "endedAt": "2026-11-27T01:25:04.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 739,
-      "opponent": "Noobstergamer112",
-      "opponentRating": 558,
-      "opening": "French Defense"
     }
   ]
 }
