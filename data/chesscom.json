@@ -9,7 +9,7 @@
       "best": 804,
       "win": 1813,
       "loss": 1762,
-      "draw": 123
+      "draw": 124
     },
     "blitz": {
       "rating": 151,
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3797,
+  "totalGames": 3798,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2915,6 +2915,10 @@
     {
       "date": "2026-12-10",
       "rating": 755
+    },
+    {
+      "date": "2026-12-11",
+      "rating": 755
     }
   ],
   "openings": [
@@ -2993,13 +2997,24 @@
     {
       "name": "Indian Game",
       "color": "black",
-      "games": 105,
+      "games": 106,
       "win": 42,
       "loss": 55,
-      "draw": 8
+      "draw": 9
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189285891758",
+      "endedAt": "2026-12-11T01:51:15.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "draw",
+      "rating": 755,
+      "opponent": "declan357",
+      "opponentRating": 753,
+      "opening": "Indian Game"
+    },
     {
       "url": "https://www.chess.com/game/live/189236508200",
       "endedAt": "2026-12-10T14:41:48.000Z",
@@ -3318,17 +3333,6 @@
       "opponent": "Noobstergamer112",
       "opponentRating": 603,
       "opening": "French Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188105898398",
-      "endedAt": "2026-11-27T01:34:36.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 727,
-      "opponent": "Noobstergamer112",
-      "opponentRating": 582,
-      "opening": "Nimzowitsch Defense"
     }
   ]
 }
