@@ -1,0 +1,24 @@
+name: Chess website validation
+on:
+  push:
+    branches: [chess-replay-phase1]
+    paths: ['.github/workflows/chess-website-validation.yml','src/components/ChessReplays.astro','data/chess-replays.json','src/pages/**']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - name: Verify two videos on both pages
+        run: |
+          for file in dist/index.html dist/hobbies/chess/index.html; do
+            grep -q 'oSfz8HvmWps' "$file"
+            grep -q 'mAe7xPa943w' "$file"
+          done
