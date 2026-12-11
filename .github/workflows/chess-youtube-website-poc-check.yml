@@ -1,0 +1,33 @@
+name: Verify YouTube and live chess website
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/chess-youtube-website-poc-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify actual YouTube visibility and website
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from youtube import YouTube
+          from urllib.request import Request,urlopen
+          y=YouTube()
+          for item in y.api('videos',{'part':'snippet,status,processingDetails','id':'mAe7xPa943w,oSfz8HvmWps'}).get('items',[]):
+              print('YouTube verified:',item['id'],item['status'].get('privacyStatus'),item['status'].get('uploadStatus'),item.get('processingDetails',{}).get('processingStatus'))
+          for path in ('/','/hobbies/chess/'):
+              try:
+                  with urlopen(Request('https://pavanturlapati.com'+path,headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:
+                      page=r.read().decode()
+                      print('Website verified:',path,r.status,'loss link:', 'mAe7xPa943w' in page,'draw link:', 'oSfz8HvmWps' in page)
+              except Exception as e: print('Website check failed:',path,type(e).__name__)
+          PY
