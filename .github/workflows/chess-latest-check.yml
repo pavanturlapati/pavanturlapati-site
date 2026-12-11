@@ -1,0 +1,27 @@
+name: Chess latest game check
+on:
+  push:
+    branches: [chess-replay-phase1]
+    paths: ['.github/workflows/chess-latest-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover latest completed games without publishing
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'scripts/chess-replay')
+          from daily import fetch, game_id, BASE, eligible
+          import datetime,json
+          now=int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+          archives=fetch(BASE+'/games/archives')['archives']
+          games=[g for url in sorted(archives)[-2:] for g in fetch(url)['games'] if eligible(g,now)]
+          games.sort(key=lambda g:g['end_time'],reverse=True)
+          for g in games[:5]:
+              print(json.dumps({'id':game_id(g),'ended':g['end_time'],'white':g['white']['username'],'black':g['black']['username']}))
+          PY
