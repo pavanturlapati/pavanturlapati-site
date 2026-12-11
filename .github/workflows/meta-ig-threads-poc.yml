@@ -1,0 +1,53 @@
+name: One-time Instagram and Threads chess POC
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/meta-ig-threads-poc.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish approved replay to Instagram and Threads
+        env:
+          FACEBOOK_ACCOUNT_ID: ${{ secrets.FACEBOOK_ACCOUNT_ID }}
+          FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          THREADS_ACCOUNT_ID: ${{ secrets.THREADS_ACCOUNT_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from meta import Meta,hosted
+          from urllib.request import Request,urlopen
+          from urllib.parse import urlparse
+          fb=Meta('facebook')
+          fb.preflight()
+          item=fb.api('3162488277419925',{'fields':'id,source'})
+          if item.get('id')!='3162488277419925': raise SystemExit('Unexpected video ID')
+          url=hosted(item.get('source',''))
+          if not urlparse(url).hostname.endswith(('.fbcdn.net','.facebook.com')): raise SystemExit('Unexpected source host')
+          try:
+              with urlopen(Request(url,headers={'Range':'bytes=0-31'}),timeout=30) as r:
+                  if 'ftyp' not in str(r.read(32)): raise ValueError()
+          except Exception:
+              raise SystemExit('Source not anonymously fetchable as MP4') from None
+          print('Approved MP4 source verified',flush=True)
+          caption='😩 I LOST! | Game ID: 189236508200 | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
+          failed=[]
+          for platform in ('instagram','threads'):
+              try:
+                  m=Meta(platform)
+                  result=m.publish_hosted(url,caption,lambda:print(platform,'publication intent',flush=True),lambda x:print(platform,'container:',x,flush=True))
+                  if not result.get('id'): raise RuntimeError('Missing publication ID')
+                  print(platform,'published ID:',result['id'],flush=True)
+              except Exception as e:
+                  print(platform,'failed:',type(e).__name__,flush=True)
+                  failed.append(platform)
+          if failed: raise SystemExit('Reconcile failed destinations before retry: '+','.join(failed))
+          PY
