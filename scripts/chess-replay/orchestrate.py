@@ -4,6 +4,9 @@ import json
 import subprocess
 import tempfile
 import time
+import os
+from contextlib import contextmanager
+from meta import Meta
 from pathlib import Path
 from daily import discover, pending, retrieve, seed, game_id, eligible, BASE, fetch
 from youtube import YouTube, metadata, KNOWN
@@ -29,6 +32,12 @@ def initial(manifest):
     for r in manifest:
         state['games'][r['gameId']]={'ended':r['ended'],'url':'https://www.chess.com/game/'+r['gameId'].replace(':','/'),
         'selection':'selected','destinations':{'youtube':'published'},'videoId':r['videoId']}
+    # POCs are historical, never backfill untested destinations.
+    for key,record in state['games'].items():
+        record['destinations'].update(facebook='disabled',instagram='disabled',threads='disabled',tiktok='disabled')
+        if key=='live:189236508200':
+            record['destinations'].update(facebook='published',instagram='published',threads='published',tiktok='published')
+            record['platformIds']={'facebook':'3162488277419925','instagram':'17998805774846309','threads':'18126001667318735','tiktok':'7718064999960268062'}
     return state
 
 def result_for(g):
@@ -57,47 +66,88 @@ def run(apply=False):
         save(STATE,updated);commit([STATE],'Record chess discovery')
     else:
         updated=state
-    # Reconcile uncertain uploads without resubmitting. A known video can be recovered after a crash.
+    # Independent destinations; never retry an ambiguous transfer automatically.
     uncertain=[k for k,v in updated['games'].items() if v['destinations'].get('youtube') in ('uncertain','accepted')]
     if not queue and not uncertain: return
-    yt=YouTube()
     available={game_id(g):g for g in games if eligible(g,now)}
+    def persist(message):
+        save(STATE,updated);commit([STATE,MANIFEST],message)
     def finalize(key,record,item):
+        nonlocal manifest
         vid=item['videoId']
         record['videoId']=vid
         record['destinations']['youtube']='published' if item.get('privacy')=='public' else 'accepted'
         if item.get('privacy')=='public':
-            nonlocal manifest
-            manifest=update_manifest(manifest,{'gameId':key,'videoId':vid,'ended':record['ended'],'opponent':record['opponent'],'result':record['result']})
+            manifest=update_manifest(manifest,{'gameId':key,'videoId':vid,'ended':record['ended'],'opponent':record.get('opponent',''),'result':record['result']})
             save(MANIFEST,manifest)
-        save(STATE,updated);commit([STATE,MANIFEST],'Record YouTube publication')
+        persist('Record YouTube publication')
     for key in uncertain:
-        item=yt.preflight(key)
-        if item['status']=='already_uploaded': finalize(key,updated['games'][key],item)
+        try:
+            item=YouTube().preflight(key)
+            if item['status']=='already_uploaded': finalize(key,updated['games'][key],item)
+        except Exception as e: print('YouTube reconciliation required:',key,type(e).__name__)
     for key in queue:
         record=updated['games'][key]
         g=available.get(key)
         if not g:
-            # Retry old pending games via the archive corresponding to completion.
             from datetime import datetime,timezone
             month=datetime.fromtimestamp(record['ended'],timezone.utc).strftime('%Y/%m')
             g=next((v for v in fetch(BASE+'/games/'+month)['games'] if game_id(v)==key),None)
         if not g: continue
         opponent,result=result_for(g)
         record.update(opponent=opponent,result=result)
-        existing=yt.preflight(key)
-        if existing['status']=='already_uploaded':
-            finalize(key,record,existing);continue
         from render import render,read_game
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/'game.pgn';p.write_text(g['pgn'],encoding='utf-8')
             video=Path(folder)/'game.mp4'
-            render(read_game(p,'ptspam'),'ptspam','/usr/games/stockfish',12,video)
-            def intent(_):
-                record['destinations']['youtube']='uncertain'
-                save(STATE,updated);commit([STATE],'Record upload intent')
-            item=yt.upload(key,video,metadata(key,opponent,result),intent)
-            finalize(key,record,item)
+            try: render(read_game(p,'ptspam'),'ptspam','/usr/games/stockfish',12,video)
+            except Exception as e:
+                print('Render failed:',key,type(e).__name__);continue
+            caption={'win':'😎 I WON!','loss':'😩 I LOST!','draw':'🤝 I DREW!'}[result]+' | Game ID: '+key.split(':')[1]+' | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
+            for platform in ('youtube','facebook','instagram','threads'):
+                if record['destinations'].get(platform) not in ('pending','retryable'): continue
+                def intent(*_):
+                    record['destinations'][platform]='uncertain'
+                    persist('Record '+platform+' upload intent')
+                def container(cid):
+                    record.setdefault('containers',{})[platform]=cid
+                    persist('Record '+platform+' media container')
+                try:
+                    if platform=='youtube':
+                        item=YouTube().upload(key,video,metadata(key,opponent,result),intent)
+                        finalize(key,record,item);continue
+                    m=Meta(platform)
+                    if platform=='facebook':
+                        response=m.publish_facebook(video,caption,intent,container)
+                        if not response.get('success'): raise RuntimeError('Not confirmed')
+                        pid=record['containers'][platform]
+                    elif platform=='instagram':
+                        pid=m.publish_instagram(video,caption,intent,container)['id']
+                    else:
+                        with stage(video,key) as url:
+                            pid=m.publish_hosted(url,caption,intent,container)['id']
+                            record.setdefault('platformIds',{})[platform]=pid
+                            record['destinations'][platform]='published'
+                            persist('Record threads publication')
+                        continue
+                    record.setdefault('platformIds',{})[platform]=pid
+                    record['destinations'][platform]='published'
+                    persist('Record '+platform+' publication')
+                except Exception as e:
+                    print(platform,'failed:',key,type(e).__name__,'state:',record['destinations'].get(platform))
+                    # Intent was persisted before any upload. Never retry an uncertain write.
+                    # A failed git push invalidates durable state: stop all further uploads.
+                    if isinstance(e,subprocess.CalledProcessError): raise
+
+@contextmanager
+def stage(video,key):
+    repo=os.environ['GITHUB_REPOSITORY']
+    tag='chess-stage-'+os.environ['GITHUB_RUN_ID']+'-'+key.replace(':','-')
+    subprocess.run(['gh','release','create',tag,str(video),'--repo',repo,'--target',os.environ['GITHUB_SHA'],'--title','Temporary chess replay','--notes','Temporary media for Threads','--prerelease','--latest=false'],check=True,stdout=subprocess.DEVNULL)
+    try:
+        yield 'https://github.com/'+repo+'/releases/download/'+tag+'/'+video.name
+    finally:
+        subprocess.run(['gh','release','delete',tag,'--repo',repo,'--yes','--cleanup-tag'],check=True,stdout=subprocess.DEVNULL)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--apply',action='store_true')
