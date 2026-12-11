@@ -1,0 +1,17 @@
+name: Chess daily dry run
+on:
+  push:
+    branches: [chess-replay-phase1]
+    paths: ['.github/workflows/chess-daily-dry-run.yml']
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts/chess-replay -p test_daily.py
+      - run: python3 -m unittest discover -s scripts/chess-replay -p test_youtube.py
+      - run: python3 -m unittest discover -s scripts/chess-replay -p test_orchestrate.py
+      - run: python3 scripts/chess-replay/orchestrate.py

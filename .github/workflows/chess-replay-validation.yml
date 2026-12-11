@@ -1,0 +1,35 @@
+name: Chess replay validation
+on:
+  pull_request:
+    paths:
+      - 'scripts/chess-replay/**'
+      - '.github/workflows/chess-replay-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chess-replay-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install free tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y stockfish ffmpeg fonts-dejavu-core libcairo2
+          python -m pip install -r scripts/chess-replay/requirements.txt
+      - name: Test outcomes and render with Stockfish
+        run: python -m unittest discover -s scripts/chess-replay -p 'test_*.py'
+      - name: Test latest two actual games (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python scripts/chess-replay/preview_latest.py
+          for file in replay-preview/*.mp4; do
+            ffprobe -v error -show_entries stream=codec_name,width,height -of json "$file"
+          done

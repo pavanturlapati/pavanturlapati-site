@@ -1,0 +1,23 @@
+name: YouTube connection check
+on:
+  push:
+    branches: [chess-replay-phase1]
+    paths: ['.github/workflows/chess-youtube-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/chess-replay-phase1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify channel and existing game
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python scripts/chess-replay/youtube.py --game live:189285891758 --authenticated
+          python scripts/chess-replay/youtube.py --game live:189236508200 --authenticated
