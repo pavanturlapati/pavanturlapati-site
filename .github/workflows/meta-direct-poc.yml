@@ -1,0 +1,91 @@
+name: One-time direct Instagram and staged Threads POC
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/meta-direct-poc.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare compatible silent MP4 from approved reel
+        id: prepare
+        env:
+          FACEBOOK_ACCOUNT_ID: ${{ secrets.FACEBOOK_ACCOUNT_ID }}
+          FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from meta import Meta,hosted
+          from urllib.request import urlopen
+          from urllib.parse import urlparse
+          fb=Meta('facebook')
+          fb.preflight()
+          url=hosted(fb.api('3162488277419925',{'fields':'source'})['source'])
+          if not urlparse(url).hostname.endswith(('.fbcdn.net','.facebook.com')): raise SystemExit('Unexpected source host')
+          try:
+              with urlopen(url,timeout=45) as r:
+                  data=r.read(100*1024*1024+1)
+              if len(data)>100*1024*1024: raise ValueError()
+              open('/tmp/approved.mp4','wb').write(data)
+          except Exception:
+              raise SystemExit('Source download failed') from None
+          PY
+          ffmpeg -v error -y -i /tmp/approved.mp4 -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v:0 -map 1:a:0 -c:v libx264 -pix_fmt yuv420p -profile:v high -r 30 -vf 'scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2' -c:a aac -b:a 128k -shortest -movflags +faststart /tmp/replay.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height -of compact /tmp/replay.mp4
+      - name: Instagram direct upload
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from meta import Meta,numeric
+          from urllib.parse import urlparse
+          from pathlib import Path
+          m=Meta('instagram')
+          m.preflight()
+          caption='😩 I LOST! | Game ID: 189236508200 | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
+          print('Instagram publication intent',flush=True)
+          result=m.api(m.id+'/media',{'media_type':'REELS','upload_type':'resumable','caption':caption},True)
+          cid=numeric(result['id'])
+          print('Instagram container:',cid,flush=True)
+          uri=result['uri']
+          p=urlparse(uri)
+          if p.scheme!='https' or p.netloc!='rupload.facebook.com' or not p.path.startswith('/ig-api-upload/'): raise SystemExit('Unexpected upload URI')
+          data=Path('/tmp/replay.mp4').read_bytes()
+          result=m.transport(uri,'POST',data,{'Authorization':'OAuth '+m.token,'offset':'0','file_size':str(len(data)),'Content-Type':'application/octet-stream'})
+          if not result.get('success'): raise SystemExit('Upload not confirmed')
+          m.wait_container(cid)
+          result=m.api(m.id+'/media_publish',{'creation_id':cid},True)
+          print('Instagram published ID:',numeric(result['id']),flush=True)
+          PY
+      - name: Threads temporary stage and publish
+        if: ${{ !cancelled() && steps.prepare.outcome != 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THREADS_ACCOUNT_ID: ${{ secrets.THREADS_ACCOUNT_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          test -s /tmp/replay.mp4
+          tag="chess-poc-stage-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/replay.mp4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Temporary chess replay POC" --notes "Temporary video for authorized publishing test" --prerelease --latest=false
+          trap 'gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag' EXIT
+          export STAGE_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/replay.mp4"
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          import os
+          from meta import Meta,numeric
+          from urllib.request import Request,urlopen
+          url=os.environ['STAGE_URL']
+          with urlopen(Request(url,headers={'Range':'bytes=0-31'}),timeout=30) as r:
+              if b'ftyp' not in r.read(32): raise SystemExit('Invalid staged MP4')
+          m=Meta('threads')
+          caption='😩 I LOST! | Game ID: 189236508200 | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
+          result=m.publish_hosted(url,caption,lambda:print('Threads publication intent',flush=True),lambda x:print('Threads container:',x,flush=True))
+          print('Threads published ID:',numeric(result['id']),flush=True)
+          PY
