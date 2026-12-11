@@ -14,7 +14,7 @@ import chess.svg
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
-W,H,FPS,S,X,Y = 720,1280,24,76,56,325
+W,H,FPS,S,X,Y = 720,1280,24,86,16,272
 FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 @functools.lru_cache(maxsize=32)
 def font(size):
@@ -119,11 +119,17 @@ def render(game,user,engine,depth,output):
             if final: accent={'WIN':'#6ee7ae','LOSS':'#ff6978','DRAW':'#f5d36c'}[outcome]
             for k in range(count):
                 image=Image.new('RGB',(W,H),'#101b2b'); d=ImageDraw.Draw(image)
-                center(d,51,'CHESS56  •  REAL GAME REPLAY',23,'#80e2b6')
-                center(d,112,game.headers['White']+'  vs  '+game.headers['Black'],28)
-                center(d,158,game.headers.get('WhiteElo','?')+'  •  '+game.headers.get('BlackElo','?'),24,'#a9bacb')
-                center(d,226,label,48,accent)
-                center(d,278,result if final else f'{previous.fullmove_number}  •  {previous.san(move)}' if move else 'Actual Chess.com game',27,'#d5e2ef')
+                title={'WIN':'I WON!','LOSS':'I LOST!','DRAW':'I DREW!'}[outcome]
+                title_color={'WIN':'#6ee7ae','LOSS':'#ff6978','DRAW':'#f5d36c'}[outcome]
+                d.ellipse((330,18,390,78),fill='#f5d36c')
+                for ex in (347,373): d.ellipse((ex-3,36,ex+3,43),fill='#30271d')
+                if outcome=='WIN': d.arc((344,40,376,65),0,180,fill='#30271d',width=4)
+                elif outcome=='LOSS': d.arc((344,52,376,73),180,360,fill='#30271d',width=4)
+                else: d.line((349,57,371,57),fill='#30271d',width=4)
+                center(d,117,title,60,title_color)
+                reaction={'BLUNDER':'BLUNDER!','TURNING POINT':'TURNING POINT!','CHECKMATE':'CHECKMATE!'}
+                center(d,190,reaction.get(label,''),42,accent)
+                center(d,241,result if final else f'{previous.fullmove_number}  •  {previous.san(move)}' if move else '',27,'#d5e2ef')
                 for r in range(8):
                     for f in range(8):
                         d.rectangle((X+f*S,Y+r*S,X+(f+1)*S,Y+(r+1)*S),fill='#f0e5cf' if (r+f)%2==0 else '#79988a')
@@ -140,14 +146,15 @@ def render(game,user,engine,depth,output):
                     for sq,piece in board.piece_map().items(): image.paste(sprites[piece.symbol()],xy(sq),sprites[piece.symbol()])
                 score=scores[ply] if white else -scores[ply]
                 before=scores[max(0,ply-1)] if white else -scores[max(0,ply-1)]
-                center(d,992,'MY EVAL  '+(format_score(before)+' → ' if ply in critical and not final else '')+format_score(score),28,accent)
+                center(d,987,'MY EVAL  '+(format_score(before)+' → ' if ply in critical and not final else '')+format_score(score),28,accent)
                 d.rounded_rectangle((56,1022,664,1042),10,fill='#ff6978')
                 d.rounded_rectangle((56,1022,max(57,56+608*equity(score)),1042),10,fill='#6ee7ae')
                 if ply in critical and best[ply-1] and not final:
                     center(d,1080,'Better move: '+previous.san(best[ply-1]),26,'#6ee7ae')
                 else: center(d,1080,f'{ply} / {len(moves)} plies',25,'#a9bacb')
-                center(d,1130,'Full game analysis',28)
-                center(d,1180,'pavanturlapati.com/hobbies/chess/',25,'#6ee7ae')
+                if final:
+                    center(d,1130,'Full game analysis',28)
+                    center(d,1180,'pavanturlapati.com/hobbies/chess/',25,'#6ee7ae')
                 d.rounded_rectangle((56,1230,664,1240),5,fill='#304459')
                 d.rounded_rectangle((56,1230,56+608*(tick+k+1)/total,1240),5,fill='#6ee7ae')
                 proc.stdin.write(image.tobytes())
