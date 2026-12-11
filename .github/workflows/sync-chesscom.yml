@@ -1,36 +1,61 @@
 name: Sync Chess.com
-
-# Pulls ratings and recent games into data/chesscom.json a few times a day.
-# If anything changed, it commits the file and triggers a fresh deploy.
 on:
   schedule:
-    - cron: "43 5,11,17,23 * * *"
+    - cron: "43 4 * * *"
   workflow_dispatch:
-
 permissions:
   contents: write
   actions: write
-
+concurrency:
+  group: chess-production
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-
+      - name: Record starting revision
+        run: echo "START_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Fetch Chess.com data
         run: node scripts/sync-chesscom.mjs
-
-      - name: Commit and redeploy if changed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit statistics if changed
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain data/chesscom.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/chesscom.json
             git commit -m "Sync Chess.com"
             git push
-            gh workflow run deploy.yml
-          else
-            echo "No new Chess.com activity."
+          fi
+      - name: Plan video publications
+        id: plan
+        if: github.ref == 'refs/heads/main' && vars.CHESS_PUBLISH == 'true'
+        run: |
+          result=$(python3 scripts/chess-replay/orchestrate.py)
+          echo "$result"
+          echo "render=$(python3 -c 'import json,sys; print(str(bool(json.loads(sys.argv[1])["pending"])).lower())' "$result")" >> "$GITHUB_OUTPUT"
+      - name: Install free rendering tools only when needed
+        if: steps.plan.outputs.render == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y stockfish ffmpeg fonts-dejavu-core libcairo2
+          python3 -m venv /tmp/chess-replay-env
+          /tmp/chess-replay-env/bin/pip install -r scripts/chess-replay/requirements.txt
+          echo "/tmp/chess-replay-env/bin" >> "$GITHUB_PATH"
+      - name: Publish or reconcile
+        if: github.ref == 'refs/heads/main' && vars.CHESS_PUBLISH == 'true'
+        env:
+          CHESS_PUBLISH: ${{ vars.CHESS_PUBLISH }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 scripts/chess-replay/orchestrate.py --apply
+      - name: Redeploy if site content changed
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$START_SHA" ] && ! git diff --quiet "$START_SHA" HEAD -- data/chesscom.json data/chess-replays.json; then
+            gh workflow run deploy.yml --ref main
           fi
