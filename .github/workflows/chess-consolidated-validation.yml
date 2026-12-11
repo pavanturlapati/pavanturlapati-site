@@ -1,0 +1,18 @@
+name: Validate consolidated chess publishing
+on:
+  push:
+    branches: [chess-daily-consolidated]
+    paths: ['.github/workflows/chess-consolidated-validation.yml','scripts/chess-replay/**']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m compileall -q scripts/chess-replay
+      - run: python3 -m unittest discover -s scripts/chess-replay -p 'test_daily.py'
+      - run: python3 -m unittest discover -s scripts/chess-replay -p 'test_youtube.py'
+      - run: python3 -m unittest discover -s scripts/chess-replay -p 'test_orchestrate.py'
+      - run: python3 scripts/chess-replay/orchestrate.py

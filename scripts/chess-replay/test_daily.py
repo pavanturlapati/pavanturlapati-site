@@ -11,7 +11,7 @@ class SelectionTests(unittest.TestCase):
     def test_one_and_rerun(self):
         state=discover(seed(10),[game(1,11)],20)
         self.assertEqual(pending(state),['live:1'])
-        state['games']['live:1']['destinations']['youtube']='published'
+        state['games']['live:1']['destinations'].update(youtube='published',facebook='published',instagram='published',threads='published')
         self.assertEqual(pending(discover(state,[game(1,11)],30)),[])
     def test_latest_two_and_skip(self):
         state=discover(seed(10),[game(1,11),game(2,12),game(3,13)],20)
@@ -23,7 +23,7 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(pending(discover(state,[],30)),['live:1'])
     def test_uncertain_not_reposted(self):
         state=discover(seed(10),[game(1,11)],20)
-        state['games']['live:1']['destinations']['youtube']='uncertain'
+        state['games']['live:1']['destinations'].update(youtube='uncertain',facebook='uncertain',instagram='uncertain',threads='uncertain')
         self.assertEqual(pending(state),[])
     def test_seed_excludes_history(self):
         self.assertEqual(pending(discover(seed(20),[game(1,19)],30)),[])

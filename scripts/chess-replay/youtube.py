@@ -27,9 +27,9 @@ def marker(key):
 def metadata(key,opponent,result):
     link=marker(key)
     if result not in ('win','loss','draw'): raise ValueError('Invalid result')
-    return {'snippet':{'title':f'Chess56 | {result.title()} vs {opponent} | Game replay'[:100],
+    return {'snippet':{'title':{'win':'😎 I WON!','loss':'😩 I LOST!','draw':'🤝 I DREW!'}[result],
                        'description':f'Full chess game replay with Stockfish highlights.\n{link}\nhttps://pavanturlapati.com/hobbies/chess/',
-                       'categoryId':'20','tags':['Chess56','Chess','Chess replay']},
+                       'categoryId':'20','tags':['Chess','Chess replay']},
             'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False}}
 
 class YouTube:
