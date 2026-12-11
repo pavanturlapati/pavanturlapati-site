@@ -41,7 +41,7 @@ def discover(state, games, now):
         key=game_id(g)
         records[key]={'ended':g['end_time'],'url':g['url'],
                       'selection':'selected' if i<2 else 'skipped',
-                      'destinations':{d:'disabled' if d!='youtube' else 'pending' for d in DESTINATIONS} if i<2 else {}}
+                      'destinations':{d:'disabled' if d=='tiktok' else 'pending' for d in DESTINATIONS} if i<2 else {}}
     result['watermark']=now
     return result
 
