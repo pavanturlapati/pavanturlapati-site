@@ -1,0 +1,38 @@
+name: Stage approved replay for TikTok POC
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/tiktok-poc-stage.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage approved media only
+        env:
+          FACEBOOK_ACCOUNT_ID: ${{ secrets.FACEBOOK_ACCOUNT_ID }}
+          FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from meta import Meta,hosted
+          from urllib.request import urlopen
+          from urllib.parse import urlparse
+          m=Meta('facebook')
+          m.preflight()
+          url=hosted(m.api('3162488277419925',{'fields':'source'})['source'])
+          if not urlparse(url).hostname.endswith(('.fbcdn.net','.facebook.com')): raise SystemExit('Unexpected source host')
+          try:
+              with urlopen(url,timeout=45) as r:
+                  data=r.read(100*1024*1024+1)
+              if len(data)>100*1024*1024 or b'ftyp' not in data[:32]: raise ValueError()
+              open('/tmp/replay.mp4','wb').write(data)
+          except Exception:
+              raise SystemExit('Source download failed') from None
+          PY
+          gh release create chess-tiktok-poc-189236508200 /tmp/replay.mp4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Temporary TikTok replay POC" --notes "Temporary approved video for import" --prerelease --latest=false

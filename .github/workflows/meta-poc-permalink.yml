@@ -1,0 +1,25 @@
+name: Read approved Instagram permalink
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/meta-poc-permalink.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public link
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from meta import Meta
+          m=Meta('instagram')
+          m.preflight()
+          print('Public permalink:',m.api('17998805774846309',{'fields':'permalink'})['permalink'])
+          PY

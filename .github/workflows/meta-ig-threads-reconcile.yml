@@ -1,0 +1,36 @@
+name: Read-only Meta POC reconciliation
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/meta-ig-threads-reconcile.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check container status
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          THREADS_ACCOUNT_ID: ${{ secrets.THREADS_ACCOUNT_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from meta import Meta
+          import re
+          for platform,container,fields in [('instagram','18204203842377200','status_code,status'),('threads','18215123650366735','status,error_message')]:
+              m=Meta(platform)
+              try:
+                  data=m.api(container,{'fields':fields})
+                  for key in ('status_code','status','error_message'):
+                      value=str(data.get(key,''))
+                      value=re.sub(r'https?://\S+','[URL removed]',value)
+                      value=value.replace(m.token,'[redacted]')
+                      print(platform,key,value[:300])
+              except RuntimeError as e:
+                  print(platform,str(e))
+          PY

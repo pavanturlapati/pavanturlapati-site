@@ -1,0 +1,15 @@
+name: Clean temporary TikTok POC media
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/tiktok-poc-cleanup.yml']
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: gh release delete chess-tiktok-poc-189236508200 --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
