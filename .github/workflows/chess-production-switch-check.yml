@@ -1,0 +1,16 @@
+name: Check production publishing switch
+on:
+  push:
+    branches: [chess-daily-consolidated]
+    paths: ['.github/workflows/chess-production-switch-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          CHESS_PUBLISH: ${{ vars.CHESS_PUBLISH }}
+        run: |
+          if [ "$CHESS_PUBLISH" = true ]; then echo "Production publishing enabled"; else echo "Production publishing disabled"; fi
