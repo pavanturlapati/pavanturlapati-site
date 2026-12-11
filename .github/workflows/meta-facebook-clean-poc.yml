@@ -1,0 +1,47 @@
+name: One-time clean Facebook chess replay POC
+on:
+  push:
+    branches: [chess-meta-integration]
+    paths: ['.github/workflows/meta-facebook-clean-poc.yml']
+permissions:
+  contents: read
+concurrency:
+  group: chess-facebook-clean-poc-189236508200
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render reviewed game
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq stockfish ffmpeg
+          python3 -m pip install -r scripts/chess-replay/requirements.txt
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from preview_latest import fetch
+          from render import render,read_game
+          from pathlib import Path
+          games=fetch('https://api.chess.com/pub/player/ptspam/games/2026/12')['games']
+          g=next(g for g in games if g['url'].rstrip('/').endswith('/189236508200'))
+          p=Path('/tmp/poc.pgn')
+          p.write_text(g['pgn'])
+          render(read_game(p,'ptspam'),'ptspam','/usr/games/stockfish',12,Path('/tmp/poc.mp4'))
+          PY
+      - name: Publish exactly one Facebook reel
+        env:
+          FACEBOOK_ACCOUNT_ID: ${{ secrets.FACEBOOK_ACCOUNT_ID }}
+          FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
+        run: |
+          cd scripts/chess-replay
+          python3 - <<'PY'
+          from meta import Meta
+          import json
+          m=Meta('facebook')
+          result=m.publish_facebook('/tmp/poc.mp4','😩 I LOST! | Revised replay POC | Game ID: 189236508200 | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay',lambda:print('One-time publication intent: 189236508200',flush=True),lambda x:print('Facebook video ID:',x,flush=True))
+          print('Publish accepted:',bool(result.get('success')))
+          if not result.get('success'): raise SystemExit('Publication not confirmed; reconcile before retry')
+          PY
