@@ -40,14 +40,15 @@
       "destinations": {
         "facebook": "published",
         "instagram": "published",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797217943,
       "opponent": "kabeamon",
       "platformIds": {
         "facebook": "1206528812059748",
-        "instagram": "17969014635253269"
+        "instagram": "17969014635253269",
+        "threads": "18132889546859446"
       },
       "result": "win",
       "selection": "selected",
