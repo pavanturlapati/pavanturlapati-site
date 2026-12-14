@@ -1,0 +1,41 @@
+name: Validate chess production activation
+on:
+  push:
+    branches: [chess-production-activation]
+    paths: ['.github/workflows/chess-production-activation-validation.yml','scripts/chess-replay/**']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Selection and adapter tests
+        run: |
+          python3 -m compileall -q scripts/chess-replay
+          python3 -m unittest discover -s scripts/chess-replay -p test_daily.py
+          python3 -m unittest discover -s scripts/chess-replay -p test_youtube.py
+          python3 -m unittest discover -s scripts/chess-replay -p test_orchestrate.py
+      - name: Run production plan without uploads
+        run: python3 scripts/chess-replay/orchestrate.py
+      - name: Install local rendering tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq stockfish ffmpeg fonts-dejavu-core libcairo2
+          python3 -m venv /tmp/chess-replay-env
+          /tmp/chess-replay-env/bin/pip install -r scripts/chess-replay/requirements.txt
+      - name: Render offline fixture and verify MP4
+        run: |
+          cat >/tmp/chess-test.pgn <<'PGN'
+          [Event "Offline smoke test"]
+          [White "ptspam"]
+          [Black "fixture"]
+          [Result "0-1"]
+
+          1. f3 e5 2. g4 Qh4# 0-1
+          PGN
+          /tmp/chess-replay-env/bin/python scripts/chess-replay/render.py /tmp/chess-test.pgn --depth 8 --output /tmp/chess-test.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height -of compact /tmp/chess-test.mp4
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 /tmp/chess-test.mp4)" = "720,1280"
+          test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 /tmp/chess-test.mp4)" = "aac"
