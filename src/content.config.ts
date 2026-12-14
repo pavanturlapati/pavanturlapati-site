@@ -109,4 +109,16 @@ const weekly = defineCollection({
   }),
 });
 
-export const collections = { articles, journal, quotes, notes, projects, animation, weekly };
+const stories = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/stories" }),
+  schema: z.strictObject({
+    title: z.string().min(1),
+    subtitle: z.string(),
+    description: z.string().min(1),
+    number: z.number().int().positive(),
+    pdf: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { stories, articles, journal, quotes, notes, projects, animation, weekly };

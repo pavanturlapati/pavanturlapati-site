@@ -83,6 +83,7 @@ export const nav: readonly (NavLink | NavGroup)[] = [
   {
     label: "Personal",
     children: [
+      { label: "Stories", href: "/stories/" },
       { label: "Journal", href: "/journal/" },
       { label: "Opinion", href: "/opinion/" },
       { label: "Quotes", href: "/quotes/" },

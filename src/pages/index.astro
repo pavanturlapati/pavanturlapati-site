@@ -21,6 +21,9 @@ const [articles, journal, notes, projects, weekly] = await Promise.all([
   getWeekly(),
 ]);
 
+import { publishedStories, storyUrl } from "../lib/stories";
+const latestStory = (await publishedStories()).at(-1);
+
 type Item = {
   kind: string;
   date: Date;
@@ -186,5 +189,12 @@ const elsewhere: Item[] = [
       </section>
     )
   }
+  {latestStory && <section class="home-section">
+    <div class="section-head"><h2>Stories</h2><a class="muted" href="/stories/">All stories →</a></div>
+    <div class="entry"><div class="meta">Perfectly Human · Pavan T</div>
+      <h3><a href={storyUrl(latestStory)}>{latestStory.data.title}</a></h3>
+      <p>{latestStory.data.description}</p>
+    </div>
+  </section>}
   <ChessReplays compact />
 </Base>

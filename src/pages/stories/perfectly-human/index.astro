@@ -1,0 +1,17 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { publishedStories, storyUrl } from "../../../lib/stories";
+const stories = await publishedStories();
+---
+<Base title="Perfectly Human" description="Funny little stories about the strange things we do. A collection by Pavan T.">
+  <a href="/stories/">← Stories</a>
+  <h1>Perfectly Human</h1>
+  <p>Funny little stories about the strange things we do.</p>
+  <p class="meta">By Pavan T</p>
+  <ul class="entries">{stories.map(s => <li class="entry">
+    <div class="meta">Story {String(s.data.number).padStart(2,"0")}</div>
+    <h2><a href={storyUrl(s)}>{s.data.title}</a></h2>
+    <p>{s.data.description}</p>
+    <a href={storyUrl(s)}>Read the story →</a>
+  </li>)}</ul>
+</Base>
