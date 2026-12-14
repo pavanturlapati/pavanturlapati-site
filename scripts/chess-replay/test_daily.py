@@ -6,6 +6,9 @@ def game(i,t):
             'end_time':t,'white':{'username':'ptspam'},'black':{'username':'opponent'}}
 
 class SelectionTests(unittest.TestCase):
+    def test_four_destinations_only(self):
+        state=discover(seed(10),[game(1,11)],20)
+        self.assertEqual(set(state['games']['live:1']['destinations']),{'youtube','facebook','instagram','threads'})
     def test_empty(self):
         self.assertEqual(pending(discover(seed(10),[],20)),[])
     def test_one_and_rerun(self):
