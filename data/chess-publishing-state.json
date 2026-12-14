@@ -37,7 +37,7 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "pending",
+        "instagram": "uncertain",
         "threads": "pending",
         "youtube": "published"
       },
