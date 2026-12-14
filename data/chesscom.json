@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 755,
+      "rating": 763,
       "best": 804,
-      "win": 1813,
+      "win": 1814,
       "loss": 1762,
       "draw": 124
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3798,
+  "totalGames": 3799,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2919,6 +2919,10 @@
     {
       "date": "2026-12-11",
       "rating": 755
+    },
+    {
+      "date": "2026-12-14",
+      "rating": 763
     }
   ],
   "openings": [
@@ -2973,8 +2977,8 @@
     {
       "name": "Nimzowitsch Defense",
       "color": "black",
-      "games": 318,
-      "win": 154,
+      "games": 319,
+      "win": 155,
       "loss": 155,
       "draw": 9
     },
@@ -3004,6 +3008,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189578897456",
+      "endedAt": "2026-12-14T03:12:23.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 763,
+      "opponent": "kabeamon",
+      "opponentRating": 728,
+      "opening": "Nimzowitsch Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/189285891758",
       "endedAt": "2026-12-11T01:51:15.000Z",
@@ -3322,17 +3337,6 @@
       "opponent": "SIBOI71",
       "opponentRating": 696,
       "opening": "Three Knights Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188106241582",
-      "endedAt": "2026-11-27T01:46:53.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 716,
-      "opponent": "Noobstergamer112",
-      "opponentRating": 603,
-      "opening": "French Defense"
     }
   ]
 }
