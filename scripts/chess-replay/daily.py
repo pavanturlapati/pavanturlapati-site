@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 
 USER = 'ptspam'
 BASE = 'https://api.chess.com/pub/player/' + USER
-DESTINATIONS = ('youtube', 'instagram', 'facebook', 'threads', 'tiktok')
+DESTINATIONS = ('youtube', 'instagram', 'facebook', 'threads')
 
 def fetch(url):
     with urlopen(Request(url, headers={'User-Agent':'PT chess replay (https://pavanturlapati.com)'}), timeout=30) as response:
@@ -41,13 +41,13 @@ def discover(state, games, now):
         key=game_id(g)
         records[key]={'ended':g['end_time'],'url':g['url'],
                       'selection':'selected' if i<2 else 'skipped',
-                      'destinations':{d:'disabled' if d=='tiktok' else 'pending' for d in DESTINATIONS} if i<2 else {}}
+                      'destinations':{d:'pending' for d in DESTINATIONS} if i<2 else {}}
     result['watermark']=now
     return result
 
 def pending(state):
     return sorted((key for key,v in state['games'].items() if v['selection']=='selected'
-                   and any(s in ('pending','retryable') for s in v['destinations'].values())),
+                   and any(v['destinations'].get(d) in ('pending','retryable') for d in DESTINATIONS)),
                   key=lambda key:(state['games'][key]['ended'],key))[:2]
 
 def retrieve(state, now):
