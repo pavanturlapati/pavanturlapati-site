@@ -34,7 +34,8 @@ def initial(manifest):
         'selection':'selected','destinations':{'youtube':'published'},'videoId':r['videoId']}
     # POCs are historical, never backfill untested destinations.
     for key,record in state['games'].items():
-        record['destinations'].update(facebook='disabled',instagram='disabled',threads='disabled',tiktok='disabled')
+        record['destinations'].update(facebook='disabled',instagram='disabled',threads='disabled')
+        # Retain historical POC receipt only; TikTok is never an active destination.
         if key=='live:189236508200':
             record['destinations'].update(facebook='published',instagram='published',threads='published',tiktok='published')
             record['platformIds']={'facebook':'3162488277419925','instagram':'17998805774846309','threads':'18126001667318735','tiktok':'7718064999960268062'}
