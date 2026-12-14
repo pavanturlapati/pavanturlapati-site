@@ -1,0 +1,48 @@
+{
+  "games": {
+    "live:189236508200": {
+      "destinations": {
+        "facebook": "published",
+        "instagram": "published",
+        "threads": "published",
+        "tiktok": "published",
+        "youtube": "published"
+      },
+      "ended": 1796913708,
+      "platformIds": {
+        "facebook": "3162488277419925",
+        "instagram": "17998805774846309",
+        "threads": "18126001667318735",
+        "tiktok": "7718064999960268062"
+      },
+      "selection": "selected",
+      "url": "https://www.chess.com/game/live/189236508200",
+      "videoId": "mAe7xPa943w"
+    },
+    "live:189285891758": {
+      "destinations": {
+        "facebook": "disabled",
+        "instagram": "disabled",
+        "threads": "disabled",
+        "youtube": "published"
+      },
+      "ended": 1796953875,
+      "selection": "selected",
+      "url": "https://www.chess.com/game/live/189285891758",
+      "videoId": "oSfz8HvmWps"
+    },
+    "live:189578897456": {
+      "destinations": {
+        "facebook": "pending",
+        "instagram": "pending",
+        "threads": "pending",
+        "youtube": "pending"
+      },
+      "ended": 1797217943,
+      "selection": "selected",
+      "url": "https://www.chess.com/game/live/189578897456"
+    }
+  },
+  "version": 1,
+  "watermark": 1797218110
+}
