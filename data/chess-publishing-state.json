@@ -36,13 +36,14 @@
         "facebook": "pending",
         "instagram": "pending",
         "threads": "pending",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797217943,
       "opponent": "kabeamon",
       "result": "win",
       "selection": "selected",
-      "url": "https://www.chess.com/game/live/189578897456"
+      "url": "https://www.chess.com/game/live/189578897456",
+      "videoId": "5552_EtdHlY"
     }
   },
   "version": 1,
