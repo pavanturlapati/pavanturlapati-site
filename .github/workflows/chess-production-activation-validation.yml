@@ -1,7 +1,7 @@
 name: Validate chess production activation
 on:
   push:
-    branches: [chess-production-activation]
+    branches: [chess-production-activation, chess-four-destinations]
     paths: ['.github/workflows/chess-production-activation-validation.yml','scripts/chess-replay/**']
 permissions:
   contents: read

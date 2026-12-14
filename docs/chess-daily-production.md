@@ -21,10 +21,12 @@ Production video publishing is enabled on main. Set the repository Actions varia
 | Facebook | Page Reels API binary upload |
 | Instagram | Direct resumable MP4 upload with Page access token |
 | Threads | Temporary public GitHub release asset, then container polling and publishing; release/tag removed after use |
-| TikTok | Separate vidIQ approval, not called by this workflow |
+
 
 7. Store per-game/per-platform intent, container and publication IDs in `data/chess-publishing-state.json`, committing before irreversible upload and after acceptance. Never blindly retry uncertain writes. YouTube uncertain records are reconciled by looking for existing uploads; other uncertain records require manual reconciliation. Errors are recorded and the job signals failure after processing independent destinations where possible; a Git persistence failure stops further publishing.
 8. Update `data/chess-replays.json` to the latest two public YouTube replay IDs. Existing website components display links on the homepage and chess page. The workflow dispatches deployment if statistics or the replay manifest changed.
+
+TikTok is excluded entirely from production. No vidIQ integration, approval, or subscription is needed for this workflow. Historical POC publication receipts are retained only for audit.
 
 ## Operations
 
