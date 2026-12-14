@@ -38,14 +38,15 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "pending",
         "youtube": "published"
       },
       "ended": 1797217943,
       "opponent": "kabeamon",
       "platformIds": {
-        "facebook": "1206528812059748"
+        "facebook": "1206528812059748",
+        "instagram": "17969014635253269"
       },
       "result": "win",
       "selection": "selected",
