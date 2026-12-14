@@ -6,6 +6,8 @@ import tempfile
 import time
 import os
 from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import Lock
 from meta import Meta
 from pathlib import Path
 from daily import discover, pending, retrieve, seed, game_id, eligible, BASE, fetch
@@ -52,6 +54,90 @@ def update_manifest(manifest,row):
     by_id={r['gameId']:r for r in manifest}
     by_id[row['gameId']]=row
     return sorted(by_id.values(),key=lambda r:r['ended'],reverse=True)[:2]
+
+class PersistenceError(RuntimeError):
+    """Stop admitting new uploads when the durable journal cannot be written."""
+
+
+def publish_destinations(key,record,video,caption,opponent,result,persist,finalize):
+    # One immutable MP4 per game. Only ledger/manifest mutations and git operations
+    # are serialized; the network calls (including media processing waits) overlap.
+    platforms=[p for p in ('youtube','facebook','instagram','threads')
+               if record['destinations'].get(p) in ('pending','retryable')]
+    if not platforms: return []
+    journal_lock=Lock()
+    journal_failed=False
+
+    def write(action):
+        nonlocal journal_failed
+        with journal_lock:
+            if journal_failed:
+                raise PersistenceError('Publication journal unavailable')
+            try:
+                action()
+            except Exception as exc:
+                journal_failed=True
+                raise PersistenceError('Publication journal write failed') from exc
+
+    def worker(platform):
+        cid=None
+        def intent(*_):
+            def change():
+                record['destinations'][platform]='uncertain'
+                persist('Record '+platform+' upload intent')
+            write(change)
+        def container(value):
+            nonlocal cid
+            cid=value
+            def change():
+                record.setdefault('containers',{})[platform]=value
+                persist('Record '+platform+' media container')
+            write(change)
+        def published(pid):
+            def change():
+                record.setdefault('platformIds',{})[platform]=pid
+                record['destinations'][platform]='published'
+                persist('Record '+platform+' publication')
+            write(change)
+        try:
+            if platform=='youtube':
+                item=YouTube().upload(key,video,metadata(key,opponent,result),intent)
+                write(lambda: finalize(key,record,item))
+                return
+            m=Meta(platform)
+            if platform=='facebook':
+                response=m.publish_facebook(video,caption,intent,container)
+                if not response.get('success'): raise RuntimeError('Not confirmed')
+                published(cid)
+            elif platform=='instagram':
+                published(m.publish_instagram(video,caption,intent,container)['id'])
+            else:
+                with stage(video,key) as url:
+                    published(m.publish_hosted(url,caption,intent,container)['id'])
+        except PersistenceError:
+            # Other already-admitted requests may still finish, but their durable
+            # uncertain intent prevents an automatic duplicate on a later run.
+            raise
+        except Exception as exc:
+            with journal_lock:
+                status=record['destinations'].get(platform)
+            print(platform,'failed:',key,type(exc).__name__,'state:',status)
+            return (key,platform)
+
+    failures=[]
+    fatal=None
+    with ThreadPoolExecutor(max_workers=len(platforms),thread_name_prefix='chess-publish') as pool:
+        futures=[pool.submit(worker,p) for p in platforms]
+        for future in as_completed(futures):
+            try:
+                failure=future.result()
+                if failure: failures.append(failure)
+            except PersistenceError as exc:
+                fatal=exc
+    # Join all workers before removing the video or starting another game.
+    if fatal: raise fatal
+    return failures
+
 
 def run(apply=False):
     now=int(time.time())
@@ -111,41 +197,7 @@ def run(apply=False):
             except Exception as e:
                 print('Render failed:',key,type(e).__name__);failures.append((key,'render'));continue
             caption={'win':'😎 I WON!','loss':'😩 I LOST!','draw':'🤝 I DREW!'}[result]+' | Game ID: '+key.split(':')[1]+' | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
-            for platform in ('youtube','facebook','instagram','threads'):
-                if record['destinations'].get(platform) not in ('pending','retryable'): continue
-                def intent(*_):
-                    record['destinations'][platform]='uncertain'
-                    persist('Record '+platform+' upload intent')
-                def container(cid):
-                    record.setdefault('containers',{})[platform]=cid
-                    persist('Record '+platform+' media container')
-                try:
-                    if platform=='youtube':
-                        item=YouTube().upload(key,video,metadata(key,opponent,result),intent)
-                        finalize(key,record,item);continue
-                    m=Meta(platform)
-                    if platform=='facebook':
-                        response=m.publish_facebook(video,caption,intent,container)
-                        if not response.get('success'): raise RuntimeError('Not confirmed')
-                        pid=record['containers'][platform]
-                    elif platform=='instagram':
-                        pid=m.publish_instagram(video,caption,intent,container)['id']
-                    else:
-                        with stage(video,key) as url:
-                            pid=m.publish_hosted(url,caption,intent,container)['id']
-                            record.setdefault('platformIds',{})[platform]=pid
-                            record['destinations'][platform]='published'
-                            persist('Record threads publication')
-                        continue
-                    record.setdefault('platformIds',{})[platform]=pid
-                    record['destinations'][platform]='published'
-                    persist('Record '+platform+' publication')
-                except Exception as e:
-                    print(platform,'failed:',key,type(e).__name__,'state:',record['destinations'].get(platform))
-                    # Intent was persisted before any upload. Never retry an uncertain write.
-                    # A failed git push invalidates durable state: stop all further uploads.
-                    if isinstance(e,subprocess.CalledProcessError): raise
-                    failures.append((key,platform))
+            failures.extend(publish_destinations(key,record,video,caption,opponent,result,persist,finalize))
     if failures:
         raise SystemExit('Chess publishing needs attention: '+json.dumps(failures))
 

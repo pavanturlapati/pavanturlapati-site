@@ -1,7 +1,7 @@
 name: Validate consolidated chess publishing
 on:
   push:
-    branches: [chess-daily-consolidated]
+    branches: [chess-daily-consolidated, chess-parallel-publishing]
     paths: ['.github/workflows/chess-consolidated-validation.yml','scripts/chess-replay/**']
 permissions:
   contents: read
