@@ -1,0 +1,46 @@
+# Daily chess replay production
+
+## Operating model
+
+One scheduled workflow, `.github/workflows/sync-chesscom.yml`, runs at **04:43 UTC** every day (11:43 PM EST / 12:43 AM EDT), and can also run manually on main. GitHub schedules are best-effort. No ChatGPT session, AI video generator, LLM, voice service, or paid rendering API is needed.
+
+Production video publishing is enabled on main. Set the repository Actions variable **CHESS_PUBLISH_PAUSED=true** to pause video uploads; statistics synchronization continues. Remove it or set it to false to resume. The previous CHESS_PUBLISH opt-in variable is superseded by this explicit pause switch. The Python entrypoint still requires main and CHESS_PUBLISH=true, which the guarded workflow passes internally.
+
+## Pipeline
+
+1. Synchronize Chess.com statistics and commit changes.
+2. Fetch publicly available completed standard chess games for the configured player. Parse PGN data and game result.
+3. Select at most the two newest previously unseen games since the discovery watermark. Older games in that batch are marked skipped; historical POCs are seeded from the manifest, including already published Meta IDs. On first activation, games since the latest recorded replay are eligible. Pending games can be retried in a later batch, up to two per run; already published destinations are not repeated. No new or pending games means no video generation.
+4. Install open-source rendering dependencies only when the plan has pending games: python-chess, Stockfish, CairoSVG, Pillow, FFmpeg.
+5. Analyze completed moves using local Stockfish (depth 12; modern Stockfish uses NNUE chess evaluation, not generative AI). Fixed evaluation-drop rules select up to three spaced critical moves. Render each game once with the approved board-first 720x1280 design; normal moves are fast, critical moves and responses pause longer. Result title and expressions are drawn by code. No names or ratings appear in the video; no music or speech. A silent AAC track is used for compatibility. Duration depends on game length.
+6. Use the same MP4 for all four direct API destinations. Template text shows the outcome and game ID (public cross-reference) and links to the chess page. No AI-generated narration, music or imagery.
+
+| Destination | Method |
+| --- | --- |
+| YouTube | OAuth refresh token and resumable Data API upload; verify existing marker to avoid duplicates |
+| Facebook | Page Reels API binary upload |
+| Instagram | Direct resumable MP4 upload with Page access token |
+| Threads | Temporary public GitHub release asset, then container polling and publishing; release/tag removed after use |
+| TikTok | Separate vidIQ approval, not called by this workflow |
+
+7. Store per-game/per-platform intent, container and publication IDs in `data/chess-publishing-state.json`, committing before irreversible upload and after acceptance. Never blindly retry uncertain writes. YouTube uncertain records are reconciled by looking for existing uploads; other uncertain records require manual reconciliation. Errors are recorded and the job signals failure after processing independent destinations where possible; a Git persistence failure stops further publishing.
+8. Update `data/chess-replays.json` to the latest two public YouTube replay IDs. Existing website components display links on the homepage and chess page. The workflow dispatches deployment if statistics or the replay manifest changed.
+
+## Operations
+
+- Watch [Sync Chess.com Actions runs](https://github.com/pavanturlapati/pavanturlapati-site/actions/workflows/sync-chesscom.yml).
+- A GitHub run can fail after one or more posts succeeded; inspect persisted destination states before retrying.
+- If a run is interrupted during Threads staging, inspect and remove only its temporary chess-stage release/tag after reconciling publication. Normal completion cleans it up.
+- Secrets remain in GitHub Actions secrets; do not print or commit their values. Meta tokens may need renewal; the API enforces permissions and quotas.
+- Public standard GitHub-hosted runners and existing API quotas are the intended zero-additional-cost path. No paid AI or permanent MP4 storage is required.
+- Separate detailed game analysis remains on the existing website; the video is only a short replay.
+
+## Inputs and outputs
+
+`scripts/chess-replay/daily.py`: discovery, selection and deduplication.
+`scripts/chess-replay/render.py`: local analysis and rendering.
+`scripts/chess-replay/youtube.py` and `meta.py`: direct API adapters.
+`scripts/chess-replay/orchestrate.py`: durable state, rendering and publishing.
+`data/chess-publishing-state.json`: operational ledger.
+`data/chess-replays.json`: latest public YouTube links.
+`src/components/ChessReplays.astro`: website replay section.

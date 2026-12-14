@@ -69,6 +69,7 @@ def run(apply=False):
     # Independent destinations; never retry an ambiguous transfer automatically.
     uncertain=[k for k,v in updated['games'].items() if v['destinations'].get('youtube') in ('uncertain','accepted')]
     if not queue and not uncertain: return
+    failures=[]
     available={game_id(g):g for g in games if eligible(g,now)}
     def persist(message):
         save(STATE,updated);commit([STATE,MANIFEST],message)
@@ -85,7 +86,10 @@ def run(apply=False):
         try:
             item=YouTube().preflight(key)
             if item['status']=='already_uploaded': finalize(key,updated['games'][key],item)
-        except Exception as e: print('YouTube reconciliation required:',key,type(e).__name__)
+        except Exception as e:
+            if isinstance(e,subprocess.CalledProcessError): raise
+            print('YouTube reconciliation required:',key,type(e).__name__)
+            failures.append((key,'youtube reconciliation'))
     for key in queue:
         record=updated['games'][key]
         g=available.get(key)
@@ -93,16 +97,18 @@ def run(apply=False):
             from datetime import datetime,timezone
             month=datetime.fromtimestamp(record['ended'],timezone.utc).strftime('%Y/%m')
             g=next((v for v in fetch(BASE+'/games/'+month)['games'] if game_id(v)==key),None)
-        if not g: continue
+        if not g:
+            failures.append((key,'game retrieval'));continue
         opponent,result=result_for(g)
         record.update(opponent=opponent,result=result)
-        from render import render,read_game
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/'game.pgn';p.write_text(g['pgn'],encoding='utf-8')
             video=Path(folder)/'game.mp4'
-            try: render(read_game(p,'ptspam'),'ptspam','/usr/games/stockfish',12,video)
+            try:
+                from render import render,read_game
+                render(read_game(p,'ptspam'),'ptspam','/usr/games/stockfish',12,video)
             except Exception as e:
-                print('Render failed:',key,type(e).__name__);continue
+                print('Render failed:',key,type(e).__name__);failures.append((key,'render'));continue
             caption={'win':'😎 I WON!','loss':'😩 I LOST!','draw':'🤝 I DREW!'}[result]+' | Game ID: '+key.split(':')[1]+' | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
             for platform in ('youtube','facebook','instagram','threads'):
                 if record['destinations'].get(platform) not in ('pending','retryable'): continue
@@ -138,6 +144,9 @@ def run(apply=False):
                     # Intent was persisted before any upload. Never retry an uncertain write.
                     # A failed git push invalidates durable state: stop all further uploads.
                     if isinstance(e,subprocess.CalledProcessError): raise
+                    failures.append((key,platform))
+    if failures:
+        raise SystemExit('Chess publishing needs attention: '+json.dumps(failures))
 
 @contextmanager
 def stage(video,key):

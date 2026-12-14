@@ -28,9 +28,10 @@ jobs:
             git commit -m "Sync Chess.com"
             git push
           fi
+      # Enabled by default on main; set CHESS_PUBLISH_PAUSED=true to stop video publishing.
       - name: Plan video publications
         id: plan
-        if: github.ref == 'refs/heads/main' && vars.CHESS_PUBLISH == 'true'
+        if: github.ref == 'refs/heads/main' && vars.CHESS_PUBLISH_PAUSED != 'true'
         run: |
           result=$(python3 scripts/chess-replay/orchestrate.py)
           echo "$result"
@@ -44,7 +45,7 @@ jobs:
           /tmp/chess-replay-env/bin/pip install -r scripts/chess-replay/requirements.txt
           echo "/tmp/chess-replay-env/bin" >> "$GITHUB_PATH"
       - name: Publish or reconcile
-        if: github.ref == 'refs/heads/main' && vars.CHESS_PUBLISH == 'true'
+        if: github.ref == 'refs/heads/main' && vars.CHESS_PUBLISH_PAUSED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           FACEBOOK_ACCOUNT_ID: ${{ secrets.FACEBOOK_ACCOUNT_ID }}
@@ -53,7 +54,7 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           THREADS_ACCOUNT_ID: ${{ secrets.THREADS_ACCOUNT_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          CHESS_PUBLISH: ${{ vars.CHESS_PUBLISH }}
+          CHESS_PUBLISH: 'true'
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
