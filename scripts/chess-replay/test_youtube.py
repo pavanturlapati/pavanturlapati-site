@@ -2,24 +2,33 @@ import json
 import os
 import unittest
 from unittest.mock import patch
-from youtube import YouTube, CHANNEL, metadata, marker
+from youtube import YouTube, CHESS_HANDLE, MUSIC_CHANNEL_ID, metadata, marker
+
+CHANNEL='UC_TEST_CHESS'
 
 class YouTubeTests(unittest.TestCase):
     def test_metadata(self):
         self.assertIn(marker('live:42'),metadata('live:42','opponent','win')['snippet']['description'])
         self.assertRaises(ValueError,marker,'bad')
-    def client(self,channel=CHANNEL,items=None):
+    def client(self,channel=CHANNEL,items=None,expected=CHANNEL):
         def transport(url,method='GET',data=None,headers=None):
             if 'oauth2' in url: body={'access_token':'fake'}
-            elif '/channels?' in url: body={'items':[{'id':channel,'contentDetails':{'relatedPlaylists':{'uploads':'test'}}}]}
+            elif '/channels?' in url:
+                if 'forHandle=' in url: body={'items':[{'id':expected}]}
+                else: body={'items':[{'id':channel,'contentDetails':{'relatedPlaylists':{'uploads':'test'}}}]}
             elif '/playlistItems?' in url: body={'items':[{'snippet':{'resourceId':{'kind':'youtube#video','videoId':'v'}}}]}
             elif '/videos?' in url: body={'items':items or []}
             else: raise AssertionError('Unexpected network operation')
             return {},json.dumps(body).encode()
-        with patch.dict(os.environ,{f'YOUTUBE_{k}':'fake' for k in ('CLIENT_ID','CLIENT_SECRET','REFRESH_TOKEN')}):
+        with patch.dict(os.environ,{'YOUTUBE_CLIENT_ID':'fake','YOUTUBE_CLIENT_SECRET':'fake','CHESS_YOUTUBE_REFRESH_TOKEN':'fake'}):
             return YouTube(transport)
     def test_wrong_channel(self):
         with self.assertRaises(RuntimeError): self.client('wrong')
+    def test_music_channel_always_blocked(self):
+        with self.assertRaises(RuntimeError): self.client(MUSIC_CHANNEL_ID,expected=MUSIC_CHANNEL_ID)
+    def test_no_fallback_to_music_token(self):
+        with patch.dict(os.environ,{'YOUTUBE_CLIENT_ID':'fake','YOUTUBE_CLIENT_SECRET':'fake','YOUTUBE_REFRESH_TOKEN':'music','CHESS_YOUTUBE_REFRESH_TOKEN':''}):
+            with self.assertRaises(RuntimeError): YouTube(lambda *a,**k: self.fail('Should not contact API'))
     def test_duplicate(self):
         c=self.client(items=[{'id':'v','snippet':{'description':marker('live:42')},'status':{'privacyStatus':'public'}}])
         self.assertEqual(c.preflight('live:42')['videoId'],'v')
