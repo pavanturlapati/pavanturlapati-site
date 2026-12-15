@@ -112,14 +112,15 @@
       "destinations": {
         "facebook": "published",
         "instagram": "published",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797304373,
       "opponent": "waffles-pancakes2552",
       "platformIds": {
         "facebook": "1632147614864011",
-        "instagram": "18230835133337732"
+        "instagram": "18230835133337732",
+        "threads": "18159202642527736"
       },
       "result": "loss",
       "selection": "selected",
