@@ -1,0 +1,31 @@
+name: Validate chess metrics-only website
+on:
+  push:
+    branches: [chess-website-metrics-only]
+    paths: [.github/workflows/chess-metrics-only-validation.yml]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - name: Verify metrics remain and video cards are gone
+        run: |
+          grep -q 'Rapid rating over time' dist/hobbies/chess/index.html
+          grep -q 'Openings I play most' dist/hobbies/chess/index.html
+          for f in dist/index.html dist/hobbies/chess/index.html; do
+            if grep -q 'Latest chess replays' "$f"; then echo "Unexpected chess video section"; exit 1; fi
+          done
+      - name: Test publication logic
+        run: |
+          python3 -m compileall -q scripts/chess-replay
+          python3 -m unittest discover -s scripts/chess-replay -p test_daily.py
+          python3 -m unittest discover -s scripts/chess-replay -p test_youtube.py
+          python3 -m unittest discover -s scripts/chess-replay -p test_orchestrate.py
