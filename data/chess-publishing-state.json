@@ -110,13 +110,16 @@
         "threads": "18215708398366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797304373,
       "opponent": "waffles-pancakes2552",
+      "platformIds": {
+        "facebook": "1632147614864011"
+      },
       "result": "loss",
       "selection": "selected",
       "url": "https://www.chess.com/game/live/189680700234",
