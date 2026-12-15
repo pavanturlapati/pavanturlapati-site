@@ -87,7 +87,7 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "published",
         "youtube": "published"
       },
@@ -95,6 +95,7 @@
       "opponent": "Elfante26",
       "platformIds": {
         "facebook": "1197481876292692",
+        "instagram": "18065666150546686",
         "threads": "18066322451799892"
       },
       "result": "loss",
