@@ -1,0 +1,27 @@
+name: Apply metrics-only website after migration
+on:
+  push:
+    branches: [chess-metrics-merge-after-migration]
+    paths: [.github/workflows/chess-metrics-merge-after-migration.yml]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: chess-production
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Confirm migration is no longer running and merge validated PR
+        run: |
+          test "$(gh run view 49677925958 --json status --jq .status)" = completed
+          gh pr merge 10 --merge --match-head-commit e7e8ba1ee55b1f1cfe57198332e9c9be384e8426
+          test "$(gh pr view 10 --json state --jq .state)" = MERGED
+          gh workflow run deploy.yml --ref main
