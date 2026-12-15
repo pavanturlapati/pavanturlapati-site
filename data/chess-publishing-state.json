@@ -88,13 +88,14 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797290552,
       "opponent": "Elfante26",
       "result": "loss",
       "selection": "selected",
-      "url": "https://www.chess.com/game/live/189668720814"
+      "url": "https://www.chess.com/game/live/189668720814",
+      "videoId": "N3KB4lSg3So"
     },
     "live:189680700234": {
       "destinations": {
