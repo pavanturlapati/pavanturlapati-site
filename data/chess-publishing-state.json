@@ -81,12 +81,14 @@
     },
     "live:189668720814": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797290552,
+      "opponent": "Elfante26",
+      "result": "loss",
       "selection": "selected",
       "url": "https://www.chess.com/game/live/189668720814"
     },
