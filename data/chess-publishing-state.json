@@ -86,13 +86,16 @@
         "threads": "18215708374366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797290552,
       "opponent": "Elfante26",
+      "platformIds": {
+        "facebook": "1197481876292692"
+      },
       "result": "loss",
       "selection": "selected",
       "url": "https://www.chess.com/game/live/189668720814",
