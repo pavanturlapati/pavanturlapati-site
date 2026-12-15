@@ -1,4 +1,4 @@
-"""YouTube preflight and resumable publishing adapter; never invoked by a schedule yet."""
+"""Chess-only YouTube preflight and resumable publishing adapter."""
 import argparse
 import json
 import os
@@ -9,7 +9,8 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 API='https://www.googleapis.com/youtube/v3/'
-CHANNEL='UCFU8YEWra4gVVKbsffQLWqw'
+MUSIC_CHANNEL_ID='UCFU8YEWra4gVVKbsffQLWqw'
+CHESS_HANDLE='@ptchess56'
 KNOWN={'live:189285891758':'oSfz8HvmWps','live:189236508200':'mAe7xPa943w'}
 
 def request(url, method='GET', data=None, headers=None):
@@ -35,13 +36,20 @@ def metadata(key,opponent,result):
 class YouTube:
     def __init__(self, transport=request):
         self.transport=transport
-        credentials={k:os.environ['YOUTUBE_'+k.upper()] for k in ('client_id','client_secret','refresh_token')}
+        credentials={k:os.environ.get('YOUTUBE_'+k.upper(),'') for k in ('client_id','client_secret')}
+        credentials['refresh_token']=os.environ.get('CHESS_YOUTUBE_REFRESH_TOKEN','')
+        if not all(credentials.values()): raise RuntimeError('Chess YouTube authorization not configured')
         _,body=transport('https://oauth2.googleapis.com/token','POST',
             urlencode(dict(credentials,grant_type='refresh_token')).encode(),
             {'Content-Type':'application/x-www-form-urlencoded'})
         self.auth={'Authorization':'Bearer '+json.loads(body)['access_token']}
         items=self.api('channels',{'part':'id,contentDetails','mine':'true'}).get('items',[])
-        if [c['id'] for c in items]!=[CHANNEL]: raise RuntimeError('Unexpected YouTube channel')
+        expected=self.api('channels',{'part':'id','forHandle':CHESS_HANDLE}).get('items',[])
+        ids=[c['id'] for c in items]
+        target=[c['id'] for c in expected]
+        if len(ids)!=1 or ids!=target or MUSIC_CHANNEL_ID in ids:
+            raise RuntimeError('Unexpected YouTube channel; chess uploads are blocked')
+        self.channel=ids[0]
         self.playlist=items[0]['contentDetails']['relatedPlaylists']['uploads']
 
     def api(self, resource, params):
@@ -74,7 +82,7 @@ class YouTube:
         item=self.find(key)
         if item:
             return {'status':'already_uploaded','videoId':item['id'],'privacy':item.get('status',{}).get('privacyStatus')}
-        return {'status':'ready','channel':CHANNEL}
+        return {'status':'ready','channel':self.channel}
 
     def upload(self,key,video,payload,record_intent):
         # The caller must durably persist intent before this method may transfer bytes.
