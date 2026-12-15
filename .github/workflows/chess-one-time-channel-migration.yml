@@ -1,0 +1,72 @@
+name: One-time chess channel migration
+on:
+  push:
+    branches: [chess-one-time-channel-migration]
+    paths: [.github/workflows/chess-one-time-channel-migration.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: chess-production
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: github.run_attempt == 1 && github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: migration-code
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Validate and install free rendering tools
+        run: |
+          python3 -m py_compile migration-code/scripts/chess-replay/migrate_channel.py
+          sudo apt-get update -qq
+          sudo apt-get install -y stockfish ffmpeg fonts-dejavu-core libcairo2
+          python3 -m venv /tmp/chess-migration-venv
+          /tmp/chess-migration-venv/bin/pip install -r site/scripts/chess-replay/requirements.txt
+      - name: Regenerate, silently upload and verify five old chess games
+        working-directory: site
+        env:
+          CHESS_MIGRATION: 'true'
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CHESS_YOUTUBE_CLIENT_ID: ${{ secrets.CHESS_YOUTUBE_CLIENT_ID }}
+          CHESS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CHESS_YOUTUBE_CLIENT_SECRET }}
+          CHESS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.CHESS_YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          /tmp/chess-migration-venv/bin/python ../migration-code/scripts/chess-replay/migrate_channel.py upload
+      - name: Deploy and wait for website success
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          gh workflow run deploy.yml --ref main
+          id=""
+          for i in {1..30}; do
+            id=$(gh api "repos/$GH_REPO/actions/workflows/deploy.yml/runs?head_sha=$sha&event=workflow_dispatch" --jq '.workflow_runs[0].id // empty')
+            if [ -n "$id" ]; then break; fi
+            sleep 5
+          done
+          test -n "$id"
+          gh run watch "$id" --exit-status --interval 10
+      - name: Unlist only verified original chess uploads
+        working-directory: site
+        env:
+          CHESS_MIGRATION: 'true'
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CHESS_YOUTUBE_CLIENT_ID: ${{ secrets.CHESS_YOUTUBE_CLIENT_ID }}
+          CHESS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CHESS_YOUTUBE_CLIENT_SECRET }}
+          CHESS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.CHESS_YOUTUBE_REFRESH_TOKEN }}
+        run: /tmp/chess-migration-venv/bin/python ../migration-code/scripts/chess-replay/migrate_channel.py unlist
