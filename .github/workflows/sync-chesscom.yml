@@ -64,6 +64,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$START_SHA" ] && ! git diff --quiet "$START_SHA" HEAD -- data/chesscom.json data/chess-replays.json; then
+          if [ -n "$START_SHA" ] && ! git diff --quiet "$START_SHA" HEAD -- data/chesscom.json; then
             gh workflow run deploy.yml --ref main
           fi
