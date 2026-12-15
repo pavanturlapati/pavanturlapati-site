@@ -30,7 +30,7 @@ TikTok is excluded entirely from production. No vidIQ integration, approval, or 
 
 ## YouTube channel migration
 
-Only @ptchess56 is permitted for new chess uploads. The workflow reuses the existing OAuth client ID and secret but requires the separately authorized `CHESS_YOUTUBE_REFRESH_TOKEN` repository secret. No fallback to the music token is allowed. The adapter compares the authenticated channel ID to the public handle lookup and explicitly denies the old music channel. Missing or invalid authorization leaves YouTube pending and does not prevent independent Meta destinations from publishing; the run reports the failure for follow-up. Verify the new connection with the read-only YouTube connection check before relying on the next scheduled upload. Historical video IDs and links remain unchanged; no automatic reupload or deletion of earlier videos.
+Only @ptchess56 is permitted for new chess uploads. The workflow requires three separate repository secrets: `CHESS_YOUTUBE_CLIENT_ID`, `CHESS_YOUTUBE_CLIENT_SECRET`, and `CHESS_YOUTUBE_REFRESH_TOKEN`. No fallback to the music credentials is allowed. The adapter compares the authenticated channel ID to the public handle lookup and explicitly denies the old music channel. Missing or invalid authorization leaves YouTube pending and does not prevent independent Meta destinations from publishing; the run reports the failure for follow-up. Verify the new connection with the read-only YouTube connection check before relying on the next scheduled upload. Historical video IDs and links remain unchanged; no automatic reupload or deletion of earlier videos.
 
 ## Operations
 

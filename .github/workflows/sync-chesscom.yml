@@ -55,8 +55,8 @@ jobs:
           THREADS_ACCOUNT_ID: ${{ secrets.THREADS_ACCOUNT_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           CHESS_PUBLISH: 'true'
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CHESS_YOUTUBE_CLIENT_ID: ${{ secrets.CHESS_YOUTUBE_CLIENT_ID }}
+          CHESS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CHESS_YOUTUBE_CLIENT_SECRET }}
           CHESS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.CHESS_YOUTUBE_REFRESH_TOKEN }}
         run: python3 scripts/chess-replay/orchestrate.py --apply
       - name: Redeploy if site content changed

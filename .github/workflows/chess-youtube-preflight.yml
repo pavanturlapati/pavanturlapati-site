@@ -12,8 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify chess channel without posting
         env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CHESS_YOUTUBE_CLIENT_ID: ${{ secrets.CHESS_YOUTUBE_CLIENT_ID }}
+          CHESS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CHESS_YOUTUBE_CLIENT_SECRET }}
           CHESS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.CHESS_YOUTUBE_REFRESH_TOKEN }}
         run: |
           python3 -c "import sys; sys.path.insert(0, 'scripts/chess-replay'); from youtube import YouTube, CHESS_HANDLE; print('Verified chess channel:', CHESS_HANDLE, YouTube().channel)"

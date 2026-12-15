@@ -36,7 +36,7 @@ def metadata(key,opponent,result):
 class YouTube:
     def __init__(self, transport=request):
         self.transport=transport
-        credentials={k:os.environ.get('YOUTUBE_'+k.upper(),'') for k in ('client_id','client_secret')}
+        credentials={k:os.environ.get('CHESS_YOUTUBE_'+k.upper(),'') for k in ('client_id','client_secret')}
         credentials['refresh_token']=os.environ.get('CHESS_YOUTUBE_REFRESH_TOKEN','')
         if not all(credentials.values()): raise RuntimeError('Chess YouTube authorization not configured')
         _,body=transport('https://oauth2.googleapis.com/token','POST',
