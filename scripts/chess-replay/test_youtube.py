@@ -20,14 +20,17 @@ class YouTubeTests(unittest.TestCase):
             elif '/videos?' in url: body={'items':items or []}
             else: raise AssertionError('Unexpected network operation')
             return {},json.dumps(body).encode()
-        with patch.dict(os.environ,{'YOUTUBE_CLIENT_ID':'fake','YOUTUBE_CLIENT_SECRET':'fake','CHESS_YOUTUBE_REFRESH_TOKEN':'fake'}):
+        with patch.dict(os.environ,{'CHESS_YOUTUBE_CLIENT_ID':'fake','CHESS_YOUTUBE_CLIENT_SECRET':'fake','CHESS_YOUTUBE_REFRESH_TOKEN':'fake'}):
             return YouTube(transport)
     def test_wrong_channel(self):
         with self.assertRaises(RuntimeError): self.client('wrong')
     def test_music_channel_always_blocked(self):
         with self.assertRaises(RuntimeError): self.client(MUSIC_CHANNEL_ID,expected=MUSIC_CHANNEL_ID)
+    def test_no_fallback_to_music_client(self):
+        with patch.dict(os.environ,{'YOUTUBE_CLIENT_ID':'music','YOUTUBE_CLIENT_SECRET':'music','CHESS_YOUTUBE_CLIENT_ID':'','CHESS_YOUTUBE_CLIENT_SECRET':'','CHESS_YOUTUBE_REFRESH_TOKEN':'fake'}):
+            with self.assertRaises(RuntimeError): YouTube(lambda *a,**k: self.fail('Should not contact API'))
     def test_no_fallback_to_music_token(self):
-        with patch.dict(os.environ,{'YOUTUBE_CLIENT_ID':'fake','YOUTUBE_CLIENT_SECRET':'fake','YOUTUBE_REFRESH_TOKEN':'music','CHESS_YOUTUBE_REFRESH_TOKEN':''}):
+        with patch.dict(os.environ,{'CHESS_YOUTUBE_CLIENT_ID':'fake','CHESS_YOUTUBE_CLIENT_SECRET':'fake','YOUTUBE_REFRESH_TOKEN':'music','CHESS_YOUTUBE_REFRESH_TOKEN':''}):
             with self.assertRaises(RuntimeError): YouTube(lambda *a,**k: self.fail('Should not contact API'))
     def test_duplicate(self):
         c=self.client(items=[{'id':'v','snippet':{'description':marker('live:42')},'status':{'privacyStatus':'public'}}])
