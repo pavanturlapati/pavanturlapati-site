@@ -105,12 +105,14 @@
     },
     "live:189680700234": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797304373,
+      "opponent": "waffles-pancakes2552",
+      "result": "loss",
       "selection": "selected",
       "url": "https://www.chess.com/game/live/189680700234"
     }
