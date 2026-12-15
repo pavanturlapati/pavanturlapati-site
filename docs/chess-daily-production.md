@@ -17,7 +17,7 @@ Production video publishing is enabled on main. Set the repository Actions varia
 
 | Destination | Method |
 | --- | --- |
-| YouTube | OAuth refresh token and resumable Data API upload; verify existing marker to avoid duplicates |
+| YouTube | Dedicated @ptchess56 authorization and resumable Data API upload; verify authenticated channel and existing marker to avoid duplicates |
 | Facebook | Page Reels API binary upload |
 | Instagram | Direct resumable MP4 upload with Page access token |
 | Threads | Temporary public GitHub release asset, then container polling and publishing; release/tag removed after use |
@@ -27,6 +27,10 @@ Production video publishing is enabled on main. Set the repository Actions varia
 8. Update `data/chess-replays.json` to the latest two public YouTube replay IDs. Existing website components display links on the homepage and chess page. After all social workers for all selected games have finished, the workflow dispatches deployment if statistics or the replay manifest changed (even if an independent platform failed). Only confirmed public YouTube videos enter the manifest.
 
 TikTok is excluded entirely from production. No vidIQ integration, approval, or subscription is needed for this workflow. Historical POC publication receipts are retained only for audit.
+
+## YouTube channel migration
+
+Only @ptchess56 is permitted for new chess uploads. The workflow reuses the existing OAuth client ID and secret but requires the separately authorized `CHESS_YOUTUBE_REFRESH_TOKEN` repository secret. No fallback to the music token is allowed. The adapter compares the authenticated channel ID to the public handle lookup and explicitly denies the old music channel. Missing or invalid authorization leaves YouTube pending and does not prevent independent Meta destinations from publishing; the run reports the failure for follow-up. Verify the new connection with the read-only YouTube connection check before relying on the next scheduled upload. Historical video IDs and links remain unchanged; no automatic reupload or deletion of earlier videos.
 
 ## Operations
 
