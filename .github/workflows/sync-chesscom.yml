@@ -57,7 +57,7 @@ jobs:
           CHESS_PUBLISH: 'true'
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CHESS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.CHESS_YOUTUBE_REFRESH_TOKEN }}
         run: python3 scripts/chess-replay/orchestrate.py --apply
       - name: Redeploy if site content changed
         if: always() && github.ref == 'refs/heads/main'
