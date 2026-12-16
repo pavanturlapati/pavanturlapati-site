@@ -7,6 +7,8 @@ import math
 import subprocess
 from pathlib import Path
 
+from story_hook import choose_hook
+
 import chess
 import chess.engine
 import chess.pgn
@@ -91,7 +93,17 @@ def render(game,user,engine,depth,output):
     white=game.headers['White'].casefold()==user.casefold()
     result=game.headers['Result']
     outcome='DRAW' if result=='1/2-1/2' else 'WIN' if (result=='1-0')==white else 'LOSS'
+    events=[{'ply':i+1,'san':boards[i].san(move),'player':boards[i].turn==white,
+             'before':equity(scores[i] if white else -scores[i]),
+             'after':equity(scores[i+1] if white else -scores[i+1]),
+             'best':best[i] is None or best[i]==move,'mate':boards[i+1].is_checkmate()}
+            for i,move in enumerate(moves)]
+    hook=choose_hook(outcome,events)
     critical=highlights(boards,scores,best,moves)
+    if hook['ply'] is not None:
+        p=hook['ply']
+        label='CHECKMATE' if events[p-1]['mate'] else 'BLUNDER' if hook['move'].endswith('??') else 'TURNING POINT'
+        critical={p:label,**dict([(k,v) for k,v in critical.items() if abs(k-p)>2][:2])}
     scenes=timeline(moves,critical)
     total=sum(n for _,n in scenes)
     sprites={}
@@ -119,7 +131,7 @@ def render(game,user,engine,depth,output):
             if final: accent={'WIN':'#6ee7ae','LOSS':'#ff6978','DRAW':'#f5d36c'}[outcome]
             for k in range(count):
                 image=Image.new('RGB',(W,H),'#101b2b'); d=ImageDraw.Draw(image)
-                title={'WIN':'I WON!','LOSS':'I LOST!','DRAW':'I DREW!'}[outcome]
+                title=hook['headline'].upper()
                 title_color={'WIN':'#6ee7ae','LOSS':'#ff6978','DRAW':'#f5d36c'}[outcome]
                 d.ellipse((330,18,390,78),fill='#f5d36c')
                 for ex in (347,373): d.ellipse((ex-3,36,ex+3,43),fill='#30271d')
@@ -128,7 +140,13 @@ def render(game,user,engine,depth,output):
                 else: d.line((349,57,371,57),fill='#30271d',width=4)
                 center(d,117,title,60,title_color)
                 reaction={'BLUNDER':'BLUNDER!','TURNING POINT':'TURNING POINT!','CHECKMATE':'CHECKMATE!'}
-                center(d,190,reaction.get(label,''),42,accent)
+                if not ply or final:
+                    subtitle=hook['move']+('  ·  '+hook['kind'].upper() if hook['kind'] else '')
+                elif ply==hook['ply']:
+                    subtitle=hook['move']+'  ·  '+hook['kind'].upper()
+                else:
+                    subtitle=reaction.get(label,'') or hook['move']
+                center(d,190,subtitle,42,accent)
                 center(d,241,result if final else f'{previous.fullmove_number}  •  {previous.san(move)}' if move else '',27,'#d5e2ef')
                 for r in range(8):
                     for f in range(8):
@@ -149,7 +167,7 @@ def render(game,user,engine,depth,output):
                 center(d,987,'MY EVAL  '+(format_score(before)+' → ' if ply in critical and not final else '')+format_score(score),28,accent)
                 d.rounded_rectangle((56,1022,664,1042),10,fill='#ff6978')
                 d.rounded_rectangle((56,1022,max(57,56+608*equity(score)),1042),10,fill='#6ee7ae')
-                if ply in critical and best[ply-1] and not final:
+                if ply in critical and best[ply-1] and best[ply-1]!=move and not final:
                     center(d,1080,'Better move: '+previous.san(best[ply-1]),26,'#6ee7ae')
                 else: center(d,1080,f'{ply} / {len(moves)} plies',25,'#a9bacb')
                 if final:
@@ -164,7 +182,7 @@ def render(game,user,engine,depth,output):
         temp.replace(output)
     except BaseException:
         proc.kill(); proc.wait(); temp.unlink(missing_ok=True); raise
-    return {'outcome':outcome,'plies':len(moves),'highlights':critical,'duration':total/FPS,'output':str(output)}
+    return {'outcome':outcome,'plies':len(moves),'highlights':critical,'hook':hook,'duration':total/FPS,'output':str(output)}
 
 def main():
     p=argparse.ArgumentParser()
