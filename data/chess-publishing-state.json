@@ -153,6 +153,9 @@
       }
     },
     "live:189724649326": {
+      "containers": {
+        "facebook": "1138718995449033"
+      },
       "destinations": {
         "facebook": "uncertain",
         "instagram": "uncertain",
