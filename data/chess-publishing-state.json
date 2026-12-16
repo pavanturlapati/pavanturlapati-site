@@ -19,8 +19,9 @@
       "url": "https://www.chess.com/game/live/189236508200",
       "videoId": "mAe7xPa943w",
       "youtubeMigration": {
+        "newVideoId": "Bzg9-6rJoh4",
         "oldVideoId": "mAe7xPa943w",
-        "state": "uncertain"
+        "state": "accepted"
       }
     },
     "live:189285891758": {
