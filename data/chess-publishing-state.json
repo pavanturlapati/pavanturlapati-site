@@ -147,8 +147,9 @@
       "url": "https://www.chess.com/game/live/189680700234",
       "videoId": "Vw83bAX5OXI",
       "youtubeMigration": {
+        "newVideoId": "FY0XUSjSQGA",
         "oldVideoId": "Vw83bAX5OXI",
-        "state": "uncertain"
+        "state": "accepted"
       }
     }
   },
