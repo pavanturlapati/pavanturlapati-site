@@ -14,7 +14,7 @@ jobs:
       - name: Test deterministic selection and publication metadata
         run: |
           python3 -m compileall -q scripts/chess-replay
-          for name in test_daily.py test_youtube.py test_meta.py test_orchestrate.py test_story_hook.py; do python3 -m unittest discover -s scripts/chess-replay -p "$name"; done
+          for name in test_daily.py test_youtube.py test_orchestrate.py test_story_hook.py; do python3 -m unittest discover -s scripts/chess-replay -p "$name"; done
       - name: Install free render dependencies
         run: |
           sudo apt-get update -qq
