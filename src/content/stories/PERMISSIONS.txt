@@ -1,0 +1,11 @@
+# Perfectly Human · Story permissions
+
+Pavan T publishes this collection at https://pavanturlapati.com/stories/perfectly-human/.
+
+The Markdown files in this directory contain published stories. This repository grants no additional license to republish, translate, narrate, adapt or distribute protected story material. Permissions under applicable law and GitHub’s terms remain unaffected. This notice applies only to story content.
+
+Share the original story URL. For other uses, follow the permission link at the end of the story and describe the intended use, publication, language and audience.
+
+## Publication files
+
+Keep private drafts, editorial notes and PDF masters outside this public repository. Files committed here can remain accessible in Git history after removal. Only the approved web edition belongs in this directory.

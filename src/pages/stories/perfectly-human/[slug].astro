@@ -1,4 +1,5 @@
 ---
+import { site } from "../../../config";
 import Base from "../../../layouts/Base.astro";
 import { render } from "astro:content";
 import { publishedStories, storyUrl } from "../../../lib/stories";
@@ -12,6 +13,10 @@ export async function getStaticPaths() {
 }
 const { story, previous, next } = Astro.props;
 const { data } = story;
+const source = new URL(storyUrl(story), site.url).href;
+const permission = "mailto:" + site.email + "?subject=" +
+  encodeURIComponent("Permission request for " + data.title) +
+  "&body=" + encodeURIComponent("Story: " + source + "\n\nProposed use and publication:\n");
 const { Content } = await render(story);
 const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
 ---
@@ -33,9 +38,13 @@ const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
       <div class="watermark" aria-hidden="true"><span>Pavan T</span></div>
       <Content />
     </div>
-    <aside class="rights meta">
+    <aside class="rights meta" aria-label="Story credits and permissions">
       © {data.copyrightYear && <span itemprop="copyrightYear">{data.copyrightYear}</span>} <span itemprop="copyrightHolder">Pavan T</span>. All rights reserved.
-      Please share the story link. For permission to republish, contact Pavan T.
+      <p>You're welcome to share <a itemprop="url" href={source}>the original story link</a>.
+      To reprint, translate, narrate or adapt this story,
+      <a href={permission}>request permission from Pavan T</a>.
+      Uses permitted by law, including fair use, are unaffected.</p>
+      <span class="print-source">{source}</span>
     </aside>
     <nav aria-label="Story navigation">
       {previous && <p><a href={storyUrl(previous)}>← {previous.data.title}</a></p>}
@@ -52,7 +61,10 @@ const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
   }
   .watermark span {transform:rotate(-22deg);white-space:nowrap}
   .rights {margin:2rem 0;padding-top:1rem;border-top:1px solid var(--line);line-height:1.6}
+  .print-source {display:none}
   @media print {
+    .print-source {display:block;overflow-wrap:anywhere}
+    .rights {break-inside:avoid}
     .watermark {position:fixed;left:0;right:0;top:50%;color:black;opacity:.09}
     #tools,#progress,#feedback,article nav {display:none}
   }
