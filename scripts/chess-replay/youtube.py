@@ -25,10 +25,10 @@ def marker(key):
         raise ValueError('Invalid game ID')
     return 'https://www.chess.com/game/'+key.replace(':','/')
 
-def metadata(key,opponent,result):
+def metadata(key,opponent,result,title=None):
     link=marker(key)
     if result not in ('win','loss','draw'): raise ValueError('Invalid result')
-    return {'snippet':{'title':{'win':'😎 I WON!','loss':'😩 I LOST!','draw':'🤝 I DREW!'}[result],
+    return {'snippet':{'title':title or {'win':'😎 I WON!','loss':'😩 I LOST!','draw':'🤝 I DREW!'}[result],
                        'description':f'Full chess game replay with Stockfish highlights.\n{link}\nhttps://pavanturlapati.com/hobbies/chess/',
                        'categoryId':'20','tags':['Chess','Chess replay']},
             'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False}}
