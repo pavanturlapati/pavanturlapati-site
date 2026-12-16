@@ -63,7 +63,11 @@
       "result": "win",
       "selection": "selected",
       "url": "https://www.chess.com/game/live/189578897456",
-      "videoId": "5552_EtdHlY"
+      "videoId": "5552_EtdHlY",
+      "youtubeMigration": {
+        "oldVideoId": "5552_EtdHlY",
+        "state": "uncertain"
+      }
     },
     "live:189605170716": {
       "destinations": {},
