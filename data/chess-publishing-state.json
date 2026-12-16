@@ -65,8 +65,9 @@
       "url": "https://www.chess.com/game/live/189578897456",
       "videoId": "5552_EtdHlY",
       "youtubeMigration": {
+        "newVideoId": "PQ7UFYqr7f0",
         "oldVideoId": "5552_EtdHlY",
-        "state": "uncertain"
+        "state": "accepted"
       }
     },
     "live:189605170716": {
