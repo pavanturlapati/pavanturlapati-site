@@ -116,7 +116,6 @@ const stories = defineCollection({
     subtitle: z.string(),
     description: z.string().min(1),
     number: z.number().int().positive(),
-    copyrightYear: z.number().int().optional(),
     draft: z.boolean().default(false),
   }),
 });

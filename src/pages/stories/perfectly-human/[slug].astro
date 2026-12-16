@@ -1,5 +1,4 @@
 ---
-import { site } from "../../../config";
 import Base from "../../../layouts/Base.astro";
 import { render } from "astro:content";
 import { publishedStories, storyUrl } from "../../../lib/stories";
@@ -13,19 +12,15 @@ export async function getStaticPaths() {
 }
 const { story, previous, next } = Astro.props;
 const { data } = story;
-const source = new URL(storyUrl(story), site.url).href;
-const permission = "mailto:" + site.email + "?subject=" +
-  encodeURIComponent("Permission request for " + data.title) +
-  "&body=" + encodeURIComponent("Story: " + source + "\n\nProposed use and publication:\n");
 const { Content } = await render(story);
 const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
 ---
 <Base title={data.title} description={data.description} type="article">
-  <article itemscope itemtype="https://schema.org/CreativeWork">
+  <article>
     <div class="meta"><a href="/stories/">Stories</a> / <a href="/stories/perfectly-human/">Perfectly Human</a> / {String(data.number).padStart(2,"0")}</div>
-    <h1 itemprop="headline">{data.title}</h1>
+    <h1>{data.title}</h1>
     <p><em>{data.subtitle}</em></p>
-    <p class="meta">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Pavan T</span></span> · {minutes} min read</p>
+    <p class="meta">By Pavan T · {minutes} min read</p>
     <div id="tools">
       <button id="smaller" aria-label="Decrease text size">A−</button>
       <button id="larger" aria-label="Increase text size">A+</button>
@@ -34,18 +29,8 @@ const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
     </div>
     <span id="feedback" role="status"></span>
     <div id="progress" aria-hidden="true"></div>
-    <div class="prose" id="story" itemprop="text">
-      <div class="watermark" aria-hidden="true"><span>Pavan T</span></div>
-      <Content />
-    </div>
-    <aside class="rights meta" aria-label="Story credits and permissions">
-      © {data.copyrightYear && <span itemprop="copyrightYear">{data.copyrightYear}</span>} <span itemprop="copyrightHolder">Pavan T</span>. All rights reserved.
-      <p>You're welcome to share <a itemprop="url" href={source}>the original story link</a>.
-      To reprint, translate, narrate or adapt this story,
-      <a href={permission}>request permission from Pavan T</a>.
-      Uses permitted by law, including fair use, are unaffected.</p>
-      <span class="print-source">{source}</span>
-    </aside>
+    <div class="prose" id="story"><Content /></div>
+    <p class="meta">© Pavan T</p>
     <nav aria-label="Story navigation">
       {previous && <p><a href={storyUrl(previous)}>← {previous.data.title}</a></p>}
       <a href="/stories/perfectly-human/">Back to Perfectly Human</a>
@@ -54,20 +39,6 @@ const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
   </article>
 </Base>
 <style>
-  .watermark {
-    position:sticky;top:45vh;height:0;pointer-events:none;user-select:none;
-    display:flex;justify-content:center;align-items:center;opacity:.064;
-    color:var(--ink);font:italic bold clamp(3rem,11vw,5rem)/1 Georgia,serif;
-  }
-  .watermark span {transform:rotate(-22deg);white-space:nowrap}
-  .rights {margin:2rem 0;padding-top:1rem;border-top:1px solid var(--line);line-height:1.6}
-  .print-source {display:none}
-  @media print {
-    .print-source {display:block;overflow-wrap:anywhere}
-    .rights {break-inside:avoid}
-    .watermark {position:fixed;left:0;right:0;top:50%;color:black;opacity:.09}
-    #tools,#progress,#feedback,article nav {display:none}
-  }
   #story {font-size:1.15rem;line-height:1.75;overflow-wrap:anywhere}
   #story :global(p){font-size:inherit;line-height:inherit;margin:1em 0}
   #story :global(hr){width:4rem;margin:2.4rem auto;border:none;border-top:2px solid var(--line)}
