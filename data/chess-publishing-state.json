@@ -154,13 +154,22 @@
     },
     "live:189724649326": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797345070,
+      "opponent": "sada-shiva",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "Why I Lost",
+        "kind": "My blunder",
+        "move": "g3??",
+        "ply": 19,
+        "title": "\ud83d\ude29 Why I Lost \u2014 g3??"
+      },
       "url": "https://www.chess.com/game/live/189724649326"
     }
   },
