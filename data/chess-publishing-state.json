@@ -151,8 +151,19 @@
         "oldVideoId": "Vw83bAX5OXI",
         "state": "verified"
       }
+    },
+    "live:189724649326": {
+      "destinations": {
+        "facebook": "pending",
+        "instagram": "pending",
+        "threads": "pending",
+        "youtube": "pending"
+      },
+      "ended": 1797345070,
+      "selection": "selected",
+      "url": "https://www.chess.com/game/live/189724649326"
     }
   },
   "version": 1,
-  "watermark": 1797310178
+  "watermark": 1797396347
 }
