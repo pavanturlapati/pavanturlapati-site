@@ -161,7 +161,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797345070,
       "opponent": "sada-shiva",
@@ -174,7 +174,8 @@
         "ply": 19,
         "title": "\ud83d\ude29 Why I Lost \u2014 g3??"
       },
-      "url": "https://www.chess.com/game/live/189724649326"
+      "url": "https://www.chess.com/game/live/189724649326",
+      "videoId": "pp-vr4ajLDA"
     }
   },
   "version": 1,
