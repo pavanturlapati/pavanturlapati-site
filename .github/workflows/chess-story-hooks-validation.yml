@@ -1,0 +1,38 @@
+name: Validate chess story hooks
+on:
+  push:
+    branches: [chess-story-hooks]
+    paths: [.github/workflows/chess-story-hooks-validation.yml]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test deterministic selection and publication metadata
+        run: |
+          python3 -m compileall -q scripts/chess-replay
+          python3 -m unittest discover -s scripts/chess-replay -p 'test_*.py'
+      - name: Install free render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq stockfish ffmpeg fonts-dejavu-core libcairo2
+          python3 -m venv /tmp/chess-hook-env
+          /tmp/chess-hook-env/bin/pip install -r scripts/chess-replay/requirements.txt
+      - name: Offline render with actual engine hook
+        run: |
+          cat >/tmp/chess-hook.pgn <<'PGN'
+          [Event "Offline test"]
+          [White "ptspam"]
+          [Black "fixture"]
+          [Result "0-1"]
+
+          1. f3 e5 2. g4 Qh4# 0-1
+          PGN
+          /tmp/chess-hook-env/bin/python scripts/chess-replay/render.py /tmp/chess-hook.pgn --depth 8 --output /tmp/chess-hook.mp4 > /tmp/chess-hook.json
+          cat /tmp/chess-hook.json
+          python3 -c "import json; h=json.load(open('/tmp/chess-hook.json'))['hook']; assert h['ply'] and h['move'] and 'Lost' in h['title'] or 'Losing' in h['title']"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 /tmp/chess-hook.mp4)" = "720,1280"
+          test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 /tmp/chess-hook.mp4)" = "aac"
