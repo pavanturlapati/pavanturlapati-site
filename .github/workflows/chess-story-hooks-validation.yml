@@ -14,13 +14,15 @@ jobs:
       - name: Test deterministic selection and publication metadata
         run: |
           python3 -m compileall -q scripts/chess-replay
-          python3 -m unittest discover -s scripts/chess-replay -p 'test_*.py'
+          for name in test_daily.py test_youtube.py test_meta.py test_orchestrate.py test_story_hook.py; do python3 -m unittest discover -s scripts/chess-replay -p "$name"; done
       - name: Install free render dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq stockfish ffmpeg fonts-dejavu-core libcairo2
           python3 -m venv /tmp/chess-hook-env
           /tmp/chess-hook-env/bin/pip install -r scripts/chess-replay/requirements.txt
+      - name: Run complete suite with rendering dependencies
+        run: /tmp/chess-hook-env/bin/python -m unittest discover -s scripts/chess-replay -p 'test_*.py'
       - name: Offline render with actual engine hook
         run: |
           cat >/tmp/chess-hook.pgn <<'PGN'
@@ -33,6 +35,6 @@ jobs:
           PGN
           /tmp/chess-hook-env/bin/python scripts/chess-replay/render.py /tmp/chess-hook.pgn --depth 8 --output /tmp/chess-hook.mp4 > /tmp/chess-hook.json
           cat /tmp/chess-hook.json
-          python3 -c "import json; h=json.load(open('/tmp/chess-hook.json'))['hook']; assert h['ply'] and h['move'] and 'Lost' in h['title'] or 'Losing' in h['title']"
+          python3 -c "import json; h=json.load(open('/tmp/chess-hook.json'))['hook']; assert h['ply'] and h['move'] and ('Lost' in h['title'] or 'Losing' in h['title'])"
           test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 /tmp/chess-hook.mp4)" = "720,1280"
           test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 /tmp/chess-hook.mp4)" = "aac"
