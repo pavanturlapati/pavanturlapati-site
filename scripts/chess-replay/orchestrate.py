@@ -101,7 +101,7 @@ def publish_destinations(key,record,video,caption,opponent,result,persist,finali
             write(change)
         try:
             if platform=='youtube':
-                item=YouTube().upload(key,video,metadata(key,opponent,result),intent)
+                item=YouTube().upload(key,video,metadata(key,opponent,result,title=record.get('storyHook',{}).get('title')),intent)
                 write(lambda: finalize(key,record,item))
                 return
             m=Meta(platform)
@@ -188,10 +188,11 @@ def run(apply=False):
             video=Path(folder)/'game.mp4'
             try:
                 from render import render,read_game
-                render(read_game(p,'ptspam'),'ptspam','/usr/games/stockfish',12,video)
+                rendered=render(read_game(p,'ptspam'),'ptspam','/usr/games/stockfish',12,video)
+                record['storyHook']=rendered['hook']
             except Exception as e:
                 print('Render failed:',key,type(e).__name__);failures.append((key,'render'));continue
-            caption={'win':'😎 I WON!','loss':'😩 I LOST!','draw':'🤝 I DREW!'}[result]+' | Game ID: '+key.split(':')[1]+' | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
+            caption=record['storyHook']['title']+' | Game ID: '+key.split(':')[1]+' | Full analysis: https://pavanturlapati.com/hobbies/chess/ #Chess #ChessReplay'
             failures.extend(publish_destinations(key,record,video,caption,opponent,result,persist,finalize))
     if failures:
         raise SystemExit('Chess publishing needs attention: '+json.dumps(failures))
