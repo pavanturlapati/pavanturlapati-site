@@ -15,7 +15,7 @@ const { data } = story;
 const { Content } = await render(story);
 const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
 ---
-<Base title={data.title} description={data.description} type="article">
+<Base image={`/og/perfectly-human-${story.id}.png`} title={data.title} description={data.description} type="article">
   <article>
     <div class="meta"><a href="/stories/">Stories</a> / <a href="/stories/perfectly-human/">Perfectly Human</a> / {String(data.number).padStart(2,"0")}</div>
     <h1>{data.title}</h1>

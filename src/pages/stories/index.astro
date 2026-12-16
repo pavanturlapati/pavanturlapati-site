@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { publishedStories, storyUrl } from "../../lib/stories";
 const latest = (await publishedStories()).at(-1);
 ---
-<Base title="Stories" description="Short fiction by Pavan T. Explore Perfectly Human, a collection of family comedies.">
+<Base image="/og/stories.png" title="Stories" description="Short fiction by Pavan T. Explore Perfectly Human, a collection of family comedies.">
   <h1>Stories</h1>
   <p class="meta">Short fiction by Pavan T</p>
   <section class="home-section">
