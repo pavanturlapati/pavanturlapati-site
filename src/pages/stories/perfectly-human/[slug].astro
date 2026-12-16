@@ -30,7 +30,7 @@ const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
     <span id="feedback" role="status"></span>
     <div id="progress" aria-hidden="true"></div>
     <div class="prose" id="story"><Content /></div>
-    <p class="meta">© Pavan T</p>
+    <p class="meta">-- Pavan T</p>
     <nav aria-label="Story navigation">
       {previous && <p><a href={storyUrl(previous)}>← {previous.data.title}</a></p>}
       <a href="/stories/perfectly-human/">Back to Perfectly Human</a>
