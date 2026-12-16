@@ -23,14 +23,14 @@ Production video publishing is enabled on main. Set the repository Actions varia
 | Threads | Temporary public GitHub release asset, then container polling and publishing; release/tag removed after use |
 
 
-7. Store per-game/per-platform intent, container and publication IDs in `data/chess-publishing-state.json`, committing before irreversible upload and after acceptance. Never blindly retry uncertain writes. YouTube uncertain records are reconciled by looking for existing uploads; other uncertain records require manual reconciliation. Errors are recorded and the job signals failure after processing independent destinations where possible; a Git persistence failure blocks new upload intents and stops subsequent games after in-flight workers finish. Requests whose intent was already committed may still finish; their uncertain receipts must be reconciled. All state/manifest mutations and Git writes are serialized by a lock.
-8. Update `data/chess-replays.json` to the latest two public YouTube replay IDs. Existing website components display links on the homepage and chess page. After all social workers for all selected games have finished, the workflow dispatches deployment if statistics or the replay manifest changed (even if an independent platform failed). Only confirmed public YouTube videos enter the manifest.
+7. Store per-game/per-platform intent, container and publication IDs in `data/chess-publishing-state.json`, committing before irreversible upload and after acceptance. Never blindly retry uncertain writes. YouTube uncertain records are reconciled by looking for existing uploads; other uncertain records require manual reconciliation. Errors are recorded and the job signals failure after processing independent destinations where possible; a Git persistence failure blocks new upload intents and stops subsequent games after in-flight workers finish. Requests whose intent was already committed may still finish; their uncertain receipts must be reconciled. All ledger mutations and Git writes are serialized by a lock.
+8. The website displays chess statistics and analysis only, without chess video cards or links to individual YouTube replays. The daily workflow no longer writes the replay manifest; video IDs remain in the publishing ledger for duplicate prevention. After social publishing completes, website deployment is triggered only by changed chess statistics (even if an independent platform failed).
 
 TikTok is excluded entirely from production. No vidIQ integration, approval, or subscription is needed for this workflow. Historical POC publication receipts are retained only for audit.
 
 ## YouTube channel migration
 
-Only @ptchess56 is permitted for new chess uploads. The workflow requires three separate repository secrets: `CHESS_YOUTUBE_CLIENT_ID`, `CHESS_YOUTUBE_CLIENT_SECRET`, and `CHESS_YOUTUBE_REFRESH_TOKEN`. No fallback to the music credentials is allowed. The adapter compares the authenticated channel ID to the public handle lookup and explicitly denies the old music channel. Missing or invalid authorization leaves YouTube pending and does not prevent independent Meta destinations from publishing; the run reports the failure for follow-up. Verify the new connection with the read-only YouTube connection check before relying on the next scheduled upload. Historical video IDs and links remain unchanged; no automatic reupload or deletion of earlier videos.
+Only @ptchess56 is permitted for new chess uploads. The workflow requires three separate repository secrets: `CHESS_YOUTUBE_CLIENT_ID`, `CHESS_YOUTUBE_CLIENT_SECRET`, and `CHESS_YOUTUBE_REFRESH_TOKEN`. No fallback to the music credentials is allowed. The adapter compares the authenticated channel ID to the public handle lookup and explicitly denies the old music channel. Missing or invalid authorization leaves YouTube pending and does not prevent independent Meta destinations from publishing; the run reports the failure for follow-up. Verify the new connection with the read-only YouTube connection check before relying on the next scheduled upload. Historical publication receipts remain in the ledger. The separate one-time migration is not part of daily publishing.
 
 ## Operations
 
@@ -48,5 +48,5 @@ Only @ptchess56 is permitted for new chess uploads. The workflow requires three 
 `scripts/chess-replay/youtube.py` and `meta.py`: direct API adapters.
 `scripts/chess-replay/orchestrate.py`: durable state, rendering and publishing.
 `data/chess-publishing-state.json`: operational ledger.
-`data/chess-replays.json`: latest public YouTube links.
-`src/components/ChessReplays.astro`: website replay section.
+`data/chess-replays.json`: legacy replay manifest retained for historical reference and initial ledger fallback; not used by the website or updated by daily publishing.
+The chess page and homepage no longer render the legacy replay component.

@@ -60,7 +60,7 @@ class PersistenceError(RuntimeError):
 
 
 def publish_destinations(key,record,video,caption,opponent,result,persist,finalize):
-    # One immutable MP4 per game. Only ledger/manifest mutations and git operations
+    # One immutable MP4 per game. Only ledger mutations and git operations
     # are serialized; the network calls (including media processing waits) overlap.
     platforms=[p for p in ('youtube','facebook','instagram','threads')
                if record['destinations'].get(p) in ('pending','retryable')]
@@ -141,8 +141,7 @@ def publish_destinations(key,record,video,caption,opponent,result,persist,finali
 
 def run(apply=False):
     now=int(time.time())
-    manifest=json.loads(MANIFEST.read_text())
-    state=json.loads(STATE.read_text()) if STATE.exists() else initial(manifest)
+    state=json.loads(STATE.read_text()) if STATE.exists() else initial(json.loads(MANIFEST.read_text()))
     games=retrieve(state,now)
     updated=discover(state,games,now)
     queue=pending(updated)
@@ -159,15 +158,11 @@ def run(apply=False):
     failures=[]
     available={game_id(g):g for g in games if eligible(g,now)}
     def persist(message):
-        save(STATE,updated);commit([STATE,MANIFEST],message)
+        save(STATE,updated);commit([STATE],message)
     def finalize(key,record,item):
-        nonlocal manifest
         vid=item['videoId']
         record['videoId']=vid
         record['destinations']['youtube']='published' if item.get('privacy')=='public' else 'accepted'
-        if item.get('privacy')=='public':
-            manifest=update_manifest(manifest,{'gameId':key,'videoId':vid,'ended':record['ended'],'opponent':record.get('opponent',''),'result':record['result']})
-            save(MANIFEST,manifest)
         persist('Record YouTube publication')
     for key in uncertain:
         try:
