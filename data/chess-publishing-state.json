@@ -116,7 +116,11 @@
       "result": "loss",
       "selection": "selected",
       "url": "https://www.chess.com/game/live/189668720814",
-      "videoId": "N3KB4lSg3So"
+      "videoId": "N3KB4lSg3So",
+      "youtubeMigration": {
+        "oldVideoId": "N3KB4lSg3So",
+        "state": "uncertain"
+      }
     },
     "live:189680700234": {
       "containers": {
