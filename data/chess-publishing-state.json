@@ -160,14 +160,15 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797345070,
       "opponent": "sada-shiva",
       "platformIds": {
-        "facebook": "1138718995449033"
+        "facebook": "1138718995449033",
+        "instagram": "18149951719608867"
       },
       "result": "loss",
       "selection": "selected",
