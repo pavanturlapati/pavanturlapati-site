@@ -16,22 +16,27 @@ const { Content } = await render(story);
 const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
 ---
 <Base title={data.title} description={data.description} type="article">
-  <article>
+  <article itemscope itemtype="https://schema.org/CreativeWork">
     <div class="meta"><a href="/stories/">Stories</a> / <a href="/stories/perfectly-human/">Perfectly Human</a> / {String(data.number).padStart(2,"0")}</div>
-    <h1>{data.title}</h1>
+    <h1 itemprop="headline">{data.title}</h1>
     <p><em>{data.subtitle}</em></p>
-    <p class="meta">By Pavan T · {minutes} min read</p>
+    <p class="meta">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Pavan T</span></span> · {minutes} min read</p>
     <div id="tools">
       <button id="smaller" aria-label="Decrease text size">A−</button>
       <button id="larger" aria-label="Increase text size">A+</button>
       <button id="share" hidden>Share</button>
       <button id="copy">Copy link</button>
-      {data.pdf && <a href={data.pdf} download>Download PDF</a>}
     </div>
     <span id="feedback" role="status"></span>
     <div id="progress" aria-hidden="true"></div>
-    <div class="prose" id="story"><Content /></div>
-    <p class="meta">© Pavan T</p>
+    <div class="prose" id="story" itemprop="text">
+      <div class="watermark" aria-hidden="true"><span>Pavan T</span></div>
+      <Content />
+    </div>
+    <aside class="rights meta">
+      © {data.copyrightYear && <span itemprop="copyrightYear">{data.copyrightYear}</span>} <span itemprop="copyrightHolder">Pavan T</span>. All rights reserved.
+      Please share the story link. For permission to republish, contact Pavan T.
+    </aside>
     <nav aria-label="Story navigation">
       {previous && <p><a href={storyUrl(previous)}>← {previous.data.title}</a></p>}
       <a href="/stories/perfectly-human/">Back to Perfectly Human</a>
@@ -40,6 +45,17 @@ const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
   </article>
 </Base>
 <style>
+  .watermark {
+    position:sticky;top:45vh;height:0;pointer-events:none;user-select:none;
+    display:flex;justify-content:center;align-items:center;opacity:.064;
+    color:var(--ink);font:italic bold clamp(3rem,11vw,5rem)/1 Georgia,serif;
+  }
+  .watermark span {transform:rotate(-22deg);white-space:nowrap}
+  .rights {margin:2rem 0;padding-top:1rem;border-top:1px solid var(--line);line-height:1.6}
+  @media print {
+    .watermark {position:fixed;left:0;right:0;top:50%;color:black;opacity:.09}
+    #tools,#progress,#feedback,article nav {display:none}
+  }
   #story {font-size:1.15rem;line-height:1.75;overflow-wrap:anywhere}
   #story :global(p){font-size:inherit;line-height:inherit;margin:1em 0}
   #story :global(hr){width:4rem;margin:2.4rem auto;border:none;border-top:2px solid var(--line)}

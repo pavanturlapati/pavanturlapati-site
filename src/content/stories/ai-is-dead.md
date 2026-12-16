@@ -3,7 +3,7 @@ title: "AI IS DEAD!!"
 subtitle: "And humanity is finally intelligent again."
 description: "At 7:32 on a Sunday morning, AI disappears. Daniel’s family breaks out the sparkling cider. By lunchtime, Grandpa can’t sit down long enough to finish a sandwich."
 number: 1
-pdf: "/stories/perfectly-human/AI_Is_Dead_Final.pdf"
+copyrightYear: 2026
 ---
 
 At 6:30 on Sunday morning, Daniel asked his phone whether another fifteen minutes of sleep would affect his productivity.
