@@ -10,6 +10,10 @@ class YouTubeTests(unittest.TestCase):
     def test_metadata(self):
         self.assertIn(marker('live:42'),metadata('live:42','opponent','win')['snippet']['description'])
         self.assertRaises(ValueError,marker,'bad')
+    def test_story_title(self):
+        p=metadata('live:42','opponent','loss',title='😩 Why I Lost — Qb5??')
+        self.assertEqual(p['snippet']['title'],'😩 Why I Lost — Qb5??')
+        self.assertIn(marker('live:42'),p['snippet']['description'])
     def client(self,channel=CHANNEL,items=None,expected=CHANNEL):
         def transport(url,method='GET',data=None,headers=None):
             if 'oauth2' in url: body={'access_token':'fake'}
