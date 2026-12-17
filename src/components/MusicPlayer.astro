@@ -1,0 +1,113 @@
+---
+import { musicChannel } from "../config";
+---
+<dialog id="music-player" aria-labelledby="song-title">
+  <div class="panel">
+    <header>
+      <div aria-live="polite">
+        <h2 id="song-title"></h2>
+        <span id="genre"></span>
+      </div>
+      <form method="dialog"><button aria-label="Close player" autofocus>×</button></form>
+    </header>
+    <div id="screen"></div>
+    <div class="controls">
+      <button id="previous">‹ Previous</button>
+      <button id="next">Next ›</button>
+    </div>
+    <div class="links">
+      <a id="watch" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a href={musicChannel+"?sub_confirmation=1"}>Subscribe ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#music-player")!;
+  const screen = dialog.querySelector("#screen")!;
+  const songs = [...document.querySelectorAll<HTMLAnchorElement>("#music [data-video]")];
+  let current = 0;
+
+  function selectSong(index: number) {
+    current = (index + songs.length) % songs.length;
+    const song = songs[current];
+    const title = song.querySelector("h3")!.textContent || "Music video";
+    dialog.querySelector("#song-title")!.textContent = title;
+    dialog.querySelector("#genre")!.textContent = song.querySelector("small")!.textContent;
+    dialog.querySelector<HTMLAnchorElement>("#watch")!.href = song.href;
+
+    // Only the native YouTube play button starts playback.
+    const frame = document.createElement("iframe");
+    frame.title = title;
+    frame.src = "https://www.youtube-nocookie.com/embed/" + song.dataset.video + "?autoplay=0&playsinline=1";
+    frame.allow = "encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    screen.replaceChildren(frame);
+  }
+
+  songs.forEach((song, index) => song.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+    event.preventDefault();
+    selectSong(index);
+    dialog.showModal();
+  }));
+  dialog.querySelector("#previous")!.addEventListener("click", () => selectSong(current - 1));
+  dialog.querySelector("#next")!.addEventListener("click", () => selectSong(current + 1));
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => screen.replaceChildren());
+</script>
+
+<style>
+  :global(html:has(#music-player[open])) { overflow: hidden }
+  dialog {
+    width: min(94vw, 56rem);
+    max-width: none;
+    max-height: 95dvh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    background: #101f34;
+    color: #fffaf0;
+    font: 1rem/1.4 system-ui;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgb(3 10 22 / 82%) }
+  header, .controls, .links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: 1rem;
+  }
+  h2 { margin: 0; font: bold clamp(1.2rem,4vw,1.7rem)/1.2 Georgia,serif }
+  span { font-size: .9rem; color: #c4d7df }
+  button {
+    cursor: pointer;
+    color: inherit;
+    background: transparent;
+    border: 1px solid #78929d;
+    border-radius: .5rem;
+    min-width: 44px;
+    min-height: 44px;
+    font: inherit;
+    padding: 0 .8rem;
+  }
+  form button { font-size: 1.6rem }
+  button:hover { background: #00696b }
+  :focus-visible { outline-color: white }
+  #screen :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    min-height: 200px;
+    max-height: 65dvh;
+    border: 0;
+    background: black;
+  }
+  .links { padding-top: 0; flex-wrap: wrap }
+  a { color: #97e7de; font-size: .92rem }
+</style>

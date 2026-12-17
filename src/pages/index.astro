@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import MusicPlayer from "../components/MusicPlayer.astro";
 import { musicChannel, site, vedantaUrl } from "../config";
 import { projects, videos } from "../lib/portfolio";
 import { getAnimation, getArticles, getChess, getFilms, getJournal, getQuotes, getVedantaPosts, getWeekly } from "../lib/content";
@@ -38,7 +39,7 @@ const writing = [
   <section class="band" id="music">
     <div class="heading"><h2>Music videos</h2><a href={musicChannel}><i>▶</i> View channel ↗</a></div>
     <div class="tiles">
-      {videos.map(([id,title,genre]) => <a href={"https://www.youtube.com/watch?v="+id}>
+      {videos.map(([id,title,genre]) => <a data-video={id} aria-haspopup="dialog" href={"https://www.youtube.com/watch?v="+id} target="_blank" rel="noopener noreferrer">
         <div class="cover"><img width="320" height="180" src={"/"+id+".jpg"} alt=""/></div>
         <h3>{title}</h3><small>{genre}</small>
       </a>)}
@@ -79,6 +80,7 @@ const writing = [
     <div class="home-links"><a href={"mailto:"+site.email}>Email me ↗</a><a href="/resume/">View résumé →</a></div>
   </section>
 </div>
+<MusicPlayer />
 </Base>
 <script>
   const thought = document.querySelector<HTMLElement>("[data-thought]");
