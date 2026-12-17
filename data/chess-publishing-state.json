@@ -210,7 +210,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797455335,
       "opponent": "mohaaaa934433",
@@ -223,7 +223,8 @@
         "ply": 72,
         "title": "\ud83d\ude29 How I Lost \u2014 Rxd1#"
       },
-      "url": "https://www.chess.com/game/live/189867848574"
+      "url": "https://www.chess.com/game/live/189867848574",
+      "videoId": "Toke9vLsUqs"
     },
     "live:189892569898": {
       "destinations": {
