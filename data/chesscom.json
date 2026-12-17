@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 739,
+      "rating": 731,
       "best": 804,
-      "win": 1816,
-      "loss": 1767,
+      "win": 1818,
+      "loss": 1770,
       "draw": 124
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3806,
+  "totalGames": 3811,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2927,14 +2927,22 @@
     {
       "date": "2026-12-15",
       "rating": 739
+    },
+    {
+      "date": "2026-12-16",
+      "rating": 723
+    },
+    {
+      "date": "2026-12-17",
+      "rating": 731
     }
   ],
   "openings": [
     {
       "name": "Kings Pawn Opening",
       "color": "white",
-      "games": 645,
-      "win": 343,
+      "games": 646,
+      "win": 344,
       "loss": 283,
       "draw": 19
     },
@@ -2981,8 +2989,8 @@
     {
       "name": "Nimzowitsch Defense",
       "color": "black",
-      "games": 320,
-      "win": 155,
+      "games": 321,
+      "win": 156,
       "loss": 156,
       "draw": 9
     },
@@ -3012,6 +3020,61 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/189892569898",
+      "endedAt": "2026-12-17T04:08:31.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 731,
+      "opponent": "jordaorz",
+      "opponentRating": 700,
+      "opening": "Nimzowitsch Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/189867848574",
+      "endedAt": "2026-12-16T21:08:55.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 723,
+      "opponent": "mohaaaa934433",
+      "opponentRating": 727,
+      "opening": "Reti Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/189863462504",
+      "endedAt": "2026-12-16T20:08:45.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 731,
+      "opponent": "Paradox951",
+      "opponentRating": 751,
+      "opening": "Queens Gambit"
+    },
+    {
+      "url": "https://www.chess.com/game/live/189796227874",
+      "endedAt": "2026-12-16T07:04:25.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 739,
+      "opponent": "Ben_Henda",
+      "opponentRating": 719,
+      "opening": "Kings Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/189795446996",
+      "endedAt": "2026-12-16T06:53:17.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 731,
+      "opponent": "Abdulaziz-1028",
+      "opponentRating": 743,
+      "opening": "Philidor Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/189724649326",
       "endedAt": "2026-12-15T14:31:10.000Z",
@@ -3052,7 +3115,7 @@
       "color": "white",
       "result": "win",
       "rating": 763,
-      "opponent": "yellowmysterypogger",
+      "opponent": "ElBigF",
       "opponentRating": 767,
       "opening": "Queens Pawn Opening"
     },
@@ -3286,61 +3349,6 @@
       "opponent": "Kuyako12",
       "opponentRating": 776,
       "opening": "Van Geet Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188509988830",
-      "endedAt": "2026-12-02T06:19:55.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 763,
-      "opponent": "vipfisher",
-      "opponentRating": 731,
-      "opening": "Ruy Lopez Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188509606996",
-      "endedAt": "2026-12-02T06:02:23.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 755,
-      "opponent": "AdrianObando",
-      "opponentRating": 767,
-      "opening": "Petrovs Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188368579636",
-      "endedAt": "2026-11-30T12:38:31.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 763,
-      "opponent": "Hassh202511",
-      "opponentRating": 769,
-      "opening": "Alekhines Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188345838420",
-      "endedAt": "2026-11-30T05:21:39.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 771,
-      "opponent": "Mosayebamiri",
-      "opponentRating": 749,
-      "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188345651964",
-      "endedAt": "2026-11-30T05:02:46.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 763,
-      "opponent": "prdpkmr",
-      "opponentRating": 746,
-      "opening": "Queens Pawn Opening"
     }
   ]
 }
