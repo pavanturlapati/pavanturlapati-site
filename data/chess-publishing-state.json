@@ -210,13 +210,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797455335,
       "opponent": "mohaaaa934433",
       "platformIds": {
-        "facebook": "1439533791290101"
+        "facebook": "1439533791290101",
+        "threads": "17898539091621625"
       },
       "result": "loss",
       "selection": "selected",
