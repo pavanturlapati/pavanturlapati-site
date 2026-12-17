@@ -203,13 +203,22 @@
     },
     "live:189867848574": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797455335,
+      "opponent": "mohaaaa934433",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "How I Lost",
+        "kind": "Opponent checkmate",
+        "move": "Rxd1#",
+        "ply": 72,
+        "title": "\ud83d\ude29 How I Lost \u2014 Rxd1#"
+      },
       "url": "https://www.chess.com/game/live/189867848574"
     },
     "live:189892569898": {
