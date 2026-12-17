@@ -78,18 +78,19 @@ export type NavGroup = { label: string; children: readonly NavLink[] };
 
 /** Primary navigation. A group renders as a dropdown. */
 export const nav: readonly (NavLink | NavGroup)[] = [
+  { label: "Expertise", href: "/#expertise" },
   { label: "Projects", href: "/projects/" },
-  { label: "Creative Studio", children: [
-    { label: "Music videos", href: "/music/" },
-    { label: "Animation", href: "/hobbies/animation/" },
-    { label: "Stories", href: "/stories/" },
-  ] },
   { label: "Writing", children: [
     { label: "Articles", href: "/articles/" },
     { label: "Weekly Mashup", href: "/weekly/" },
     { label: "Opinion", href: "/opinion/" },
     { label: "Journal", href: "/journal/" },
     { label: "Quotes", href: "/quotes/" },
+  ] },
+  { label: "Creative Studio", children: [
+    { label: "Music videos", href: "/music/" },
+    { label: "Animation", href: "/hobbies/animation/" },
+    { label: "Stories", href: "/stories/" },
   ] },
   { label: "Beyond Work", children: [
     { label: "Chess", href: "/hobbies/chess/" },

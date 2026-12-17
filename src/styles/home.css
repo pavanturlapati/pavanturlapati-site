@@ -9,11 +9,10 @@ main:has(.home) { padding:0; overflow:clip }
 .home p { font-weight:400; margin:.45rem 0 }
 .home small { font-size:.9rem; font-weight:500; opacity:.86 }
 .intro,.tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem }
-.intro { grid-template-columns:1fr 1fr; align-items:center; gap:0 }
-.intro > div { padding-block:2rem }
-.intro img { width:100%; height:auto; align-self:end; mask-image:linear-gradient(to right,transparent,black 12%,black 90%,transparent) }
-.intro strong { font-size:clamp(1rem,1.65vw,1.32rem) }
-.intro p { max-width:35ch; font-size:1.18rem }
+.intro { grid-template-columns:1.1fr 1fr; align-items:center; gap:0 }
+.intro > div { padding-block:clamp(2rem,4vw,3.5rem) }
+.intro strong { font-size:clamp(1.14rem,2.15vw,1.72rem) }
+.intro p { max-width:44ch; font-size:1.15rem; margin-top:.85rem }
 .home h1 span,.home .heading a,.thought a,.feature small { color:var(--accent) }
 .home section { padding:2rem 0; border-top:1px solid var(--line) }
 .home .band { background:#101f34; color:#fffaf0; box-shadow:0 0 0 100vmax #101f34; clip-path:inset(0 -100vmax); border:none }
@@ -21,7 +20,7 @@ main:has(.home) { padding:0; overflow:clip }
 .heading,.home-links { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1.35rem }
 .heading { justify-content:space-between; margin-bottom:1.4rem }
 .home-links { margin-top:1.4rem }
-.home .cta,.feature b { background:#00696b; color:white; border-radius:.5rem; padding:.85rem 1.1rem }
+.home .explore,.feature b { background:#00696b; color:white; border-radius:.5rem; padding:.85rem 1.1rem }
 .home i { display:inline-block; background:#dc301c; color:white; border-radius:.3rem; font: .75rem/1.55 sans-serif; padding:0 .48rem; margin-right:.25rem }
 .tiles img,.print { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:.65rem; object-fit:cover }
 .cover { position:relative }
@@ -45,17 +44,22 @@ a:hover .cover::after { background:#bb301c }
 .thought blockquote { max-width:35ch; margin:1rem auto; font:italic 2rem/1.3 Georgia }
 @media(max-width:48rem){
   .intro,.tiles { grid-template-columns:1fr }
-  .intro img { max-width:30rem; margin:auto }
-  .intro > div { padding-bottom:.5rem }
+  .intro > div { padding-block:2rem }
   .feature { padding:1rem }
   .feature b { font-size:1.3rem; padding:.7rem; min-width:2.7rem }
   .home section { padding-block:1.6rem }
   .print { aspect-ratio:1.55 }
 }
-@media(prefers-color-scheme:light){ .intro img { mix-blend-mode:multiply } }
-@media(prefers-color-scheme:dark){ .intro img { mask-image:radial-gradient(ellipse,black 48%,transparent 74%) } }
 @media(max-width:30rem){
   .home .heading a,.home-links {font-size:.875rem}
   .home-links {gap:.85rem}
-  .home .cta {padding:.7rem .8rem}
+  .home .explore {padding:.7rem .8rem}
+}
+#creative { padding-top:2.3rem }
+#creative > h2::after { content:""; display:block; width:3rem; height:3px; margin-top:.9rem; background:#f58c47 }
+#creative #music { padding-top:1.5rem; box-shadow:none; clip-path:none }
+#creative #music h2 { font-size:1.6rem }
+@media(max-width:30rem) {
+  .intro .home-links { gap:.55rem; font-size:.81rem }
+  .intro .home-links .outline,.intro .home-links .explore { padding:.65rem .62rem }
 }
