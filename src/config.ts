@@ -54,7 +54,9 @@ export const quoteCategories = [
 /** How many quotes the Quotes page shows at a time. */
 export const quoteSetSize = 5;
 
+export const musicChannel = "https://www.youtube.com/@ptmusic56";
 export const socials = [
+  { label: "YouTube", href: musicChannel },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/pavanturlapati/",
@@ -76,19 +78,25 @@ export type NavGroup = { label: string; children: readonly NavLink[] };
 
 /** Primary navigation. A group renders as a dropdown. */
 export const nav: readonly (NavLink | NavGroup)[] = [
-  { label: "Articles", href: "/articles/" },
   { label: "Projects", href: "/projects/" },
-  { label: "Weekly", href: "/weekly/" },
+  { label: "Creative Studio", children: [
+    { label: "Music videos", href: "/#music" },
+    { label: "Animation", href: "/hobbies/animation/" },
+    { label: "Stories", href: "/stories/" },
+  ] },
+  { label: "Writing", children: [
+    { label: "Articles", href: "/articles/" },
+    { label: "Weekly Mashup", href: "/weekly/" },
+    { label: "Opinion", href: "/opinion/" },
+    { label: "Journal", href: "/journal/" },
+    { label: "Quotes", href: "/quotes/" },
+  ] },
+  { label: "Beyond Work", children: [
+    { label: "Chess", href: "/hobbies/chess/" },
+    { label: "Vedanta", href: vedantaUrl, external: true },
+    { label: "Movies", href: "/hobbies/movies/" },
+    { label: "All hobbies", href: "/hobbies/" },
+  ] },
   { label: "Résumé", href: "/resume/" },
-  {
-    label: "Personal",
-    children: [
-      { label: "Stories", href: "/stories/" },
-      { label: "Journal", href: "/journal/" },
-      { label: "Opinion", href: "/opinion/" },
-      { label: "Quotes", href: "/quotes/" },
-      { label: "Hobbies", href: "/hobbies/" },
-    ],
-  },
-  { label: "Vedanta", href: vedantaUrl, external: true },
+  { label: "Let’s connect", href: "/#connect" },
 ];

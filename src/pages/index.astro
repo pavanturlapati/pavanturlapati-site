@@ -1,198 +1,89 @@
 ---
 import Base from "../layouts/Base.astro";
-import {
-  getArticles,
-  getFilms,
-  getJournal,
-  getNotes,
-  getProjects,
-  getVedantaPosts,
-  getWeekly,
-} from "../lib/content";
-import { excerpt, formatDate, stars } from "../lib/format";
-import { site } from "../config";
-
-const [articles, journal, notes, projects, weekly] = await Promise.all([
-  getArticles(),
-  getJournal(),
-  getNotes(),
-  getProjects(),
-  getWeekly(),
-]);
-
+import { musicChannel, site, vedantaUrl } from "../config";
+import { projects, videos } from "../lib/portfolio";
+import { getAnimation, getArticles, getChess, getFilms, getJournal, getQuotes, getVedantaPosts, getWeekly } from "../lib/content";
 import { publishedStories, storyUrl } from "../lib/stories";
-const latestStory = (await publishedStories()).at(-1);
+import { stars } from "../lib/format";
+import "../styles/home.css";
 
-type Item = {
-  kind: string;
-  date: Date;
-  title: string;
-  href: string;
-  summary?: string;
-  external?: boolean;
-};
-
-// Only the three most recent reviews with text appear here; every watch is
-// on /hobbies/movies/.
-const reviews = getFilms()
-  .filter((film) => film.kind === "review" && film.review)
-  .slice(0, 3);
-
-// Tech content leads. Everything else goes in a small, compact "Elsewhere"
-// list at the bottom, with at most one item per category and three overall.
-const PROJECT_LIMIT = 3;
-const ARTICLE_LIMIT = 4;
-const WEEKLY_LIMIT = 2;
-const ELSEWHERE_LIMIT = 3;
-
-const toItem = {
-  article: (entry: (typeof articles)[number]): Item => ({
-    kind: "Article",
-    date: entry.data.date,
-    title: entry.data.title,
-    href: `/articles/${entry.id}/`,
-    summary: entry.data.description,
-  }),
-  project: (entry: (typeof projects)[number]): Item => ({
-    kind: "Project",
-    date: entry.data.date,
-    title: entry.data.title,
-    href: `/projects/${entry.id}/`,
-    summary: entry.data.description,
-  }),
-};
-
-const featuredProjects = projects.slice(0, PROJECT_LIMIT).map(toItem.project);
-const featuredArticles = articles.slice(0, ARTICLE_LIMIT).map(toItem.article);
-const featuredWeekly: Item[] = weekly.slice(0, WEEKLY_LIMIT).map((entry) => ({
-  kind: "Weekly",
-  date: entry.data.date,
-  title: entry.data.title,
-  href: `/weekly/${entry.id}/`,
-  summary: entry.data.description,
-}));
-
-const newestFirst = (a: Item, b: Item) => b.date.getTime() - a.date.getTime();
-const firstOf = (items: Item[]) => items.sort(newestFirst).slice(0, 1);
-
-const elsewhere: Item[] = [
-  ...firstOf(
-    journal.map((entry) => ({
-      kind: "Journal",
-      date: entry.data.date,
-      title: entry.data.title,
-      href: `/journal/${entry.id}/`,
-    })),
-  ),
-  ...firstOf(
-    notes.map((entry) => ({
-      kind: "Opinion",
-      date: entry.data.date,
-      title: excerpt(entry.body ?? "", 110),
-      href: `/opinion/${entry.id}/`,
-    })),
-  ),
-  ...firstOf(
-    reviews.map((film) => ({
-      kind: "Film",
-      date: new Date(film.publishedAt),
-      title: `${film.title}${film.year ? ` (${film.year})` : ""} ${stars(film.rating)}`.trim(),
-      href: "/hobbies/movies/",
-    })),
-  ),
-  ...firstOf(
-    getVedantaPosts().map((post) => ({
-      kind: "Vedanta",
-      date: new Date(post.publishedAt),
-      title: post.title,
-      href: post.url,
-      external: true,
-    })),
-  ),
-]
-  .sort(newestFirst)
-  .slice(0, ELSEWHERE_LIMIT);
+const [episodes, articles, journal, weekly, stories, quotes] = await Promise.all([
+  getAnimation(), getArticles(), getJournal(), getWeekly(), publishedStories(), getQuotes()
+]);
+const story = stories.at(-1);
+const film = getFilms()[0];
+const chess = getChess();
+const interests = [
+  ["Chess", "/hobbies/chess/", chess.ratings.rapid ? "Rapid rating · " + chess.ratings.rapid.rating : "Recent games and openings"],
+  ["Vedanta", vedantaUrl, getVedantaPosts()[0]?.title || "My study journal"],
+  ["Cinema", "/hobbies/movies/", film ? film.title + " " + stars(film.rating) : "My movie diary"],
+];
+const writing = [
+  ["Weekly Mashup", "weekly", weekly[0]],
+  ["Article", "articles", articles[0]],
+  ["Journal", "journal", journal[0]],
+] as const;
 ---
-
-<Base>
-  <h1>{site.name}</h1>
-  <p class="lede">{site.tagline}</p>
-  <p>
-    Looking for a conversation about a role or mentoring? Have a look at my{" "}
-    <a href="/resume/">résumé</a> or <a href={`mailto:${site.email}`}>email me</a>.
-  </p>
-
-  {
-    [
-      { heading: "Projects", href: "/projects/", items: featuredProjects },
-      {
-        heading: "Weekly Mashup",
-        href: "/weekly/",
-        label: "All editions",
-        items: featuredWeekly,
-      },
-      { heading: "Articles", href: "/articles/", items: featuredArticles },
-    ]
-      .filter((section) => section.items.length > 0)
-      .map((section) => (
-        <section class="home-section">
-          <div class="section-head">
-            <h2>{section.heading}</h2>
-            <a class="muted" href={section.href}>
-              {section.label ?? `All ${section.heading.toLowerCase()}`} →
-            </a>
-          </div>
-          <ul class="entries">
-            {section.items.map((item) => (
-              <li class="entry">
-                <div class="meta">
-                  <time datetime={item.date.toISOString()}>
-                    {formatDate(item.date)}
-                  </time>
-                </div>
-                <h3>
-                  <a href={item.href}>{item.title}</a>
-                </h3>
-                {item.summary && <p>{excerpt(item.summary, 180)}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-  }
-
-  {
-    elsewhere.length > 0 && (
-      <section class="home-section">
-        <div class="section-head">
-          <h2>Elsewhere</h2>
-        </div>
-        <ul class="compact-list">
-          {elsewhere.map((item) => (
-            <li>
-              <span class="badge">{item.kind}</span>
-              <a
-                href={item.href}
-                {...(item.external
-                  ? { rel: "noopener", target: "_blank" }
-                  : {})}
-              >
-                {item.title}
-              </a>
-              <time class="meta" datetime={item.date.toISOString()}>
-                {formatDate(item.date)}
-              </time>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-  {latestStory && <section class="home-section">
-    <div class="section-head"><h2>Stories</h2><a class="muted" href="/stories/">All stories →</a></div>
-    <div class="entry"><div class="meta">Perfectly Human · Pavan T</div>
-      <h3><a href={storyUrl(latestStory)}>{latestStory.data.title}</a></h3>
-      <p>{latestStory.data.description}</p>
+<Base wide description="Pavan Turlapati’s quality engineering projects, music videos, animation, writing and study notes.">
+<div class="home">
+  <div class="intro">
+    <div>
+      <h1>Hi, I’m Pavan<span>.</span></h1>
+      <strong>Quality engineering leader & digital creator</strong>
+      <p>I build AI tools, make music videos and tell stories through animation.</p>
+      <div class="home-links"><a class="cta" href="/projects/">Explore projects ↗</a><a href="#music"><i>▶</i> Watch my videos</a></div>
     </div>
+    <img src="/studio.webp" width="1536" height="1024" alt="" fetchpriority="high"/>
+  </div>
+  <section class="band" id="music">
+    <div class="heading"><h2>Music videos</h2><a href={musicChannel}><i>▶</i> View channel ↗</a></div>
+    <div class="tiles">
+      {videos.map(([id,title,genre]) => <a href={"https://www.youtube.com/watch?v="+id}>
+        <div class="cover"><img width="320" height="180" src={"/"+id+".jpg"} alt=""/></div>
+        <h3>{title}</h3><small>{genre}</small>
+      </a>)}
+    </div>
+  </section>
+  <section>
+    <div class="heading"><h2>Featured projects</h2><a href="/projects/">All projects →</a></div>
+    <div class="tiles pair">
+      {projects.slice(0,4).map(([title,category,description,slug],index) =>
+        <a class="feature" href={slug ? "/projects/"+slug+"/" : "/projects/#project-"+index}>
+          <b aria-hidden="true">{["✓","⚛","✦","♞"][index]}</b>
+          <div><small>{category}</small><h3>{title} ↗</h3><p>{description}</p></div>
+        </a>)}
+    </div>
+  </section>
+  <section>
+    <div class="heading"><h2>Animation & stories</h2><a href="/stories/">All stories →</a></div>
+    <div class="tiles">
+      {episodes.slice(0,2).map(e => <a href={"/hobbies/animation/"+e.id+"/"}><img loading="lazy" src={e.data.image} alt=""/><h3>{e.data.title}</h3></a>)}
+      {story && <a class="paper" href={storyUrl(story)}><small>Perfectly Human · Story {story.data.number}</small><h3>{story.data.title}</h3><p>{story.data.description}</p></a>}
+    </div>
+  </section>
+  <section>
+    <div class="heading"><h2>Writing & insights</h2><a href="/articles/">All articles →</a></div>
+    <div class="tiles">{writing.map(([label,path,entry]) => entry && <a href={"/"+path+"/"+entry.id+"/"}><small>{label}</small><h3>{entry.data.title}</h3></a>)}</div>
+  </section>
+  <section>
+    <div class="heading"><h2>Beyond work</h2><a href="/hobbies/">All hobbies →</a></div>
+    <div class="tiles">{interests.map(([name,url,caption],i) => <a href={url}>
+      <div class="print" style={{backgroundPosition:i*50+"% center"}}></div><h3>{name} ↗</h3><p>{caption}</p>
+    </a>)}</div>
+  </section>
+  {quotes.length > 0 && <section class="thought"><a href="/quotes/">Thought of the day →</a>
+    <blockquote data-thought data-quotes={JSON.stringify(quotes.map(q=>q.text))}>{quotes[0].text}</blockquote>
   </section>}
+  <section id="connect" class="band"><h2>Let’s connect</h2>
+    <p>Interested in working together or talking about mentoring?</p>
+    <div class="home-links"><a href={"mailto:"+site.email}>Email me ↗</a><a href="/resume/">View résumé →</a></div>
+  </section>
+</div>
 </Base>
+<script>
+  const thought = document.querySelector<HTMLElement>("[data-thought]");
+  if (thought?.dataset.quotes) {
+    const quotes: string[] = JSON.parse(thought.dataset.quotes);
+    thought.textContent = quotes[Math.floor(Date.now()/86400000) % quotes.length];
+  }
+</script>

@@ -947,3 +947,19 @@ p {
     display: none;
   }
 }
+
+:root { --accent:#00686c; --ink:#102039; }
+@media(prefers-color-scheme:dark) {
+  :root { --accent:#7edbd6; --ink:#f7f3eb; }
+}
+.site-header .shell { max-width:76rem; align-items:center }
+.brand { font: bold 1.45rem Georgia,serif; letter-spacing:-.04em }
+.brand::before { content:"PT"; color:var(--accent); font: bold italic 2rem Georgia; letter-spacing:-.16em; padding-right:1rem; border-right:1px solid var(--line); margin-right:.8rem }
+.site-nav ul { font-weight:600; align-items:center; row-gap:.65rem }
+.site-nav .nav-sub { align-items:stretch }
+.site-nav a,.nav-group summary { color:var(--ink) }
+.site-nav a[href="/#connect"] { display:inline-block; color:var(--accent); border:1px solid; padding:.2rem .75rem; border-radius:.4rem }
+@media(max-width:46rem) {
+  .site-nav ul { font-size:.86rem; gap:.45rem .85rem }
+  .site-nav .nav-sub {position:static; min-width:0}
+}
