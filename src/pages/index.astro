@@ -14,7 +14,6 @@ const icons: Record<string, string> = { Automation: "✓", Education: "⚛", Pro
 const [episodes, articles, journal, weekly, stories, quotes] = await Promise.all([
   getAnimation(), getArticles(), getJournal(), getWeekly(), publishedStories(), getQuotes()
 ]);
-const story = stories.at(-1);
 const film = getFilms()[0];
 const chess = getChess();
 const interests = [
@@ -54,13 +53,31 @@ const writing = [
       })}
     </Carousel>
   </section>
-  <section>
-    <div class="heading"><h2>Animation & stories</h2><a href="/stories/">All stories →</a></div>
-    <div class="tiles">
-      {episodes.slice(0,2).map(e => <a href={"/hobbies/animation/"+e.id+"/"}><img loading="lazy" src={e.data.image} alt=""/><h3>{e.data.title}</h3></a>)}
-      {story && <a class="paper" href={storyUrl(story)}><small>Perfectly Human · Story {story.data.number}</small><h3>{story.data.title}</h3><p>{story.data.description}</p></a>}
-    </div>
-  </section>
+  {episodes.length > 0 && <section id="animation" aria-label="Animation" aria-roledescription="carousel">
+    <div class="heading"><h2>Animation</h2><a href="/hobbies/animation/">All animations →</a></div>
+    <Carousel id="episode-cards" label="animations">
+      {episodes.map(({ id, data }) => (
+        <a href={`/hobbies/animation/${id}/`}>
+          <div class="cover"><img loading="lazy" src={data.image} alt="" /></div>
+          <h3>{data.title}</h3>
+          <small>Watch episode · {data.duration}</small>
+        </a>
+      ))}
+    </Carousel>
+  </section>}
+  {stories.length > 0 && <section id="stories" aria-label="Stories" aria-roledescription="carousel">
+    <div class="heading"><h2>Stories</h2><a href="/stories/">All stories →</a></div>
+    <Carousel id="story-cards" label="stories">
+      {stories.slice().reverse().map(story => (
+        <a class="paper" href={storyUrl(story)}>
+          <small>Perfectly Human · Story {story.data.number}</small>
+          <h3>{story.data.title}</h3>
+          <p>{story.data.description}</p>
+          <span>Read the story →</span>
+        </a>
+      ))}
+    </Carousel>
+  </section>}
   <section>
     <div class="heading"><h2>Writing & insights</h2><a href="/articles/">All articles →</a></div>
     <div class="tiles">{writing.map(([label,path,entry]) => entry && <a href={"/"+path+"/"+entry.id+"/"}><small>{label}</small><h3>{entry.data.title}</h3></a>)}</div>
