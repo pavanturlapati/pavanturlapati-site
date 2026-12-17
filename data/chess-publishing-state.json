@@ -240,7 +240,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797480511,
       "opponent": "jordaorz",
@@ -253,7 +253,8 @@
         "ply": 39,
         "title": "\ud83d\ude31 I Won After This Blunder \u2014 Kb1??"
       },
-      "url": "https://www.chess.com/game/live/189892569898"
+      "url": "https://www.chess.com/game/live/189892569898",
+      "videoId": "Bs0Do0pbOJk"
     }
   },
   "version": 1,
