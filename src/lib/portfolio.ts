@@ -1,3 +1,5 @@
+import { getProjects } from "./content";
+
 // Only public destinations belong here. Private work is described in place.
 export const projects = [
   ["AI-Powered Jira Test Runner", "Automation", "An agent follows plain-English Jira tests in a browser and records screenshots at each step.", "jira-computer-use-test-runner", "openai-computeruse"],
@@ -13,3 +15,12 @@ export const projects = [
   ["The Little Robot and the Lost Star", "Creative", "A behind-the-scenes look at making a short robot adventure.", "little-robot-and-the-lost-star"],
   ["Weekly Mashup", "Automation", "An automated weekly bulletin covering AI, restaurant technology and testing.", "weekly-mashup"],
 ];
+
+export async function getPortfolio() {
+  const entries = await getProjects();
+  const cards = projects.filter(p => !p[3] || entries.some(e=>e.id===p[3]));
+  for (const entry of entries) {
+    if (!cards.some(p=>p[3]===entry.id)) cards.push([entry.data.title,"Other",entry.data.description,entry.id]);
+  }
+  return cards;
+}

@@ -1,4 +1,5 @@
 ---
+import Carousel from "./Carousel.astro";
 import MusicPlayer from "./MusicPlayer.astro";
 import videos from "../../data/music.json";
 import { musicChannel } from "../config";
@@ -11,113 +12,13 @@ const { carousel = false } = Astro.props;
     {carousel ? <a href="/music/">View all {videos.length} videos →</a> :
       <a href={musicChannel}><i>▶</i> View channel ↗</a>}
   </div>
-  <div class:list={["tiles", { rail: carousel }]} id="tracks">
+  <Carousel id="tracks" label="videos" enabled={carousel}>
     {videos.map(({id,title,subtitle}, index) =>
       <a data-video={id} aria-haspopup="dialog" href={"https://www.youtube.com/watch?v="+id} target="_blank" rel="noopener noreferrer">
         <div class="cover"><img width="320" height="180" loading={index<3?"eager":"lazy"} src={"/"+id+".jpg"} alt=""/></div>
         <h3>{title}</h3><small>{subtitle}</small>
       </a>
     )}
-  </div>
-  {carousel && <div class="pager" hidden>
-    <button aria-label="Previous videos" aria-controls="tracks">←</button>
-    <div class="dots"></div>
-    <button aria-label="Next videos" aria-controls="tracks">→</button>
-    <output aria-live="polite"></output>
-  </div>}
+  </Carousel>
 </section>
 <MusicPlayer />
-
-<script>
-  function setup(rail: HTMLElement) {
-    const pager = document.querySelector<HTMLElement>("#music .pager")!;
-    const [prev,next] = pager.querySelectorAll("button");
-    const dots = pager.querySelector(".dots")!;
-    const status = pager.querySelector("output")!;
-    const cards = Array.from(rail.children) as HTMLElement[];
-    let stops: number[] = [];
-    let current = 0;
-    const jump = (index: number) => rail.scrollTo({ left: stops[index] });
-
-    function update() {
-      const active = stops.reduce((best, x, i) =>
-        Math.abs(x - rail.scrollLeft) < Math.abs(stops[best] - rail.scrollLeft) ? i : best, 0);
-      if (current === active) return;
-      current = active;
-      prev.disabled = current === 0;
-      next.disabled = current === stops.length - 1;
-      status.textContent = (current + 1) + " / " + stops.length;
-      const start = Math.max(0, Math.min(current - 2, stops.length - 5));
-      Array.from(dots.children).forEach((dot,i) => {
-        dot.toggleAttribute("hidden",i < start || i >= start + 5);
-        dot.setAttribute("aria-current", String(i === current));
-      });
-    }
-
-    function measure() {
-      const count = Number(getComputedStyle(rail).getPropertyValue("--count"));
-      const end = rail.scrollWidth - rail.clientWidth;
-      pager.hidden = end <= 1;
-      stops = [];
-      dots.replaceChildren();
-      for (let i=0; i<cards.length; i+=count) {
-        const offset = Math.min(cards[i].offsetLeft - cards[0].offsetLeft, end);
-        if (offset === stops.at(-1)) break;
-        const index = stops.push(offset) - 1;
-        const dot = document.createElement("button");
-        dot.setAttribute("aria-label", "Video group " + (index + 1));
-        dot.onclick = () => jump(index);
-        dots.append(dot);
-      }
-      current = -1;
-      update();
-    }
-
-    prev.onclick = () => jump(current - 1);
-    next.onclick = () => jump(current + 1);
-    rail.addEventListener("scroll", update, {passive:true});
-    new ResizeObserver(measure).observe(rail);
-  }
-  const rail = document.querySelector<HTMLElement>("#tracks.rail");
-  if (rail) setup(rail);
-</script>
-
-<style>
-  #tracks.rail {
-    --count: 3;
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: #597483 transparent;
-    padding-bottom: .75rem;
-  }
-  .rail a {
-    flex: 0 0 calc((100% - 2rem) / 3);
-    min-width: 0;
-    scroll-snap-align: start;
-    outline-offset: -3px;
-  }
-  .pager:not([hidden]), .dots { display:flex; align-items:center; justify-content:center }
-  .pager { margin-top:.8rem; gap:.65rem; flex-wrap:wrap }
-  .pager button { background:none; color:white; cursor:pointer }
-  .pager > button { border:1px solid #8ca5b9; border-radius:50%; width:44px; height:44px; font-size:1.35rem }
-  .pager button:disabled { opacity:.38; cursor:default }
-  .pager button:focus-visible { outline-color:white }
-  .dots :global(button) { border:0; padding:0; width:27px; height:42px; background:none; cursor:pointer }
-  .dots :global(button)::after { content:""; display:block; margin:auto; width:8px; height:8px; border-radius:50%; background:#8398ad }
-  .dots :global(button[aria-current=true])::after { background:#8de5dc; width:13px; height:13px }
-  output { font-size:.85rem; font-variant-numeric:tabular-nums }
-  @media(max-width:60rem) {
-    #tracks.rail { --count:2 }
-    .rail a { flex-basis:calc((100% - 1rem) / 2) }
-  }
-  @media(max-width:40rem) {
-    #tracks.rail { --count:1 }
-    .rail a { flex-basis:86% }
-    .pager { gap:.35rem }
-    .dots :global(button) { width:24px }
-  }
-  @media(prefers-reduced-motion:no-preference) { .rail { scroll-behavior:smooth } }
-</style>

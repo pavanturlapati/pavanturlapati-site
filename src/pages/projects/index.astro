@@ -1,12 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getProjects } from "../../lib/content";
-import { projects } from "../../lib/portfolio";
-const entries = await getProjects();
-const cards = projects.filter(p => !p[3] || entries.some(e=>e.id===p[3]));
-for (const entry of entries) {
-  if (!cards.some(p=>p[3]===entry.id)) cards.push([entry.data.title,"Other",entry.data.description,entry.id]);
-}
+import { getPortfolio, projects } from "../../lib/portfolio";
+const cards = await getPortfolio();
 const github = "https://github.com/pavanturlapati";
 ---
 <Base wide title="Projects" description="Selected public and private projects in engineering, learning, games and creative work.">

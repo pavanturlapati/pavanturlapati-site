@@ -27,10 +27,10 @@ main:has(.home) { padding:0; overflow:clip }
 .cover { position:relative }
 .cover::after { content:"▶"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:#10203999; color:white; border:2px solid; padding:.6rem .85rem .6rem 1rem; border-radius:50% }
 a:hover .cover::after { background:#bb301c }
-.pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.home .band { --dot-active:#8de5dc }
 .feature,.paper { border:1px solid var(--line); border-radius:.7rem; padding:1.25rem }
-.feature { display:flex; gap:1rem; align-items:flex-start }
-.feature b { font:2rem/1 Georgia; min-width:3.8rem; text-align:center }
+.feature .category { display:flex; gap:.8rem; align-items:center; margin-bottom:1rem }
+.feature b { font:1.5rem/1 Georgia; padding:.65rem; min-width:2.9rem; text-align:center }
 .feature:nth-child(even) b { background:#a63e21 }
 .paper { background:var(--accent-soft) }
 .print { background:url(/interests.webp) no-repeat; background-size:300% auto; aspect-ratio:1.25 }
@@ -40,7 +40,7 @@ a:hover .cover::after { background:#bb301c }
   .intro,.tiles { grid-template-columns:1fr }
   .intro img { max-width:30rem; margin:auto }
   .intro > div { padding-bottom:.5rem }
-  .feature { padding:1rem; gap:.75rem }
+  .feature { padding:1rem }
   .feature b { font-size:1.3rem; padding:.7rem; min-width:2.7rem }
   .home section { padding-block:1.6rem }
   .print { aspect-ratio:1.55 }

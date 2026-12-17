@@ -2,12 +2,15 @@
 import Base from "../layouts/Base.astro";
 import MusicGallery from "../components/MusicGallery.astro";
 import { site, vedantaUrl } from "../config";
-import { projects } from "../lib/portfolio";
+import Carousel from "../components/Carousel.astro";
+import { getPortfolio, projects } from "../lib/portfolio";
 import { getAnimation, getArticles, getChess, getFilms, getJournal, getQuotes, getVedantaPosts, getWeekly } from "../lib/content";
 import { publishedStories, storyUrl } from "../lib/stories";
 import { stars } from "../lib/format";
 import "../styles/home.css";
 
+const cards = await getPortfolio();
+const icons: Record<string, string> = { Automation: "✓", Education: "⚛", Productivity: "✦", "Chess & games": "♞", Creative: "▶" };
 const [episodes, articles, journal, weekly, stories, quotes] = await Promise.all([
   getAnimation(), getArticles(), getJournal(), getWeekly(), publishedStories(), getQuotes()
 ]);
@@ -37,15 +40,19 @@ const writing = [
     <img src="/studio.webp" width="1536" height="1024" alt="" fetchpriority="high"/>
   </div>
   <MusicGallery carousel />
-  <section>
-    <div class="heading"><h2>Featured projects</h2><a href="/projects/">All projects →</a></div>
-    <div class="tiles pair">
-      {projects.slice(0,4).map(([title,category,description,slug],index) =>
-        <a class="feature" href={slug ? "/projects/"+slug+"/" : "/projects/#project-"+index}>
-          <b aria-hidden="true">{["✓","⚛","✦","♞"][index]}</b>
-          <div><small>{category}</small><h3>{title} ↗</h3><p>{description}</p></div>
-        </a>)}
-    </div>
+  <section id="projects" aria-label="Featured projects" aria-roledescription="carousel">
+    <div class="heading"><h2>Featured projects</h2><a href="/projects/">View all {cards.length} projects →</a></div>
+    <Carousel id="project-cards" label="projects">
+      {cards.map(card => {
+        const [title, category, description, slug] = card;
+        const href = slug ? "/projects/"+slug+"/" : "/projects/#project-"+projects.indexOf(card);
+        return <a class="feature" href={href}>
+          <div class="category"><b aria-hidden="true">{icons[category] ?? "✦"}</b><small>{category}</small></div>
+          <h3>{title} →</h3>
+          <p>{description}</p>
+        </a>
+      })}
+    </Carousel>
   </section>
   <section>
     <div class="heading"><h2>Animation & stories</h2><a href="/stories/">All stories →</a></div>
