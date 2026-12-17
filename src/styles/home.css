@@ -29,6 +29,9 @@ main:has(.home) { padding:0; overflow:clip }
 a:hover .cover::after { background:#bb301c }
 .home .band { --dot-active:#8de5dc }
 .feature,.paper { border:1px solid var(--line); border-radius:.7rem; padding:1.25rem }
+#writing-filters:not([hidden]) { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.2rem }
+#writing-filters button { font:600 .9rem system-ui; background:none; color:var(--accent); border:1px solid; padding:.6rem .9rem; border-radius:2rem; cursor:pointer }
+#writing-filters button[aria-pressed=true] { color:var(--bg); background:var(--accent) }
 .feature .category { display:flex; gap:.8rem; align-items:center; margin-bottom:1rem }
 .feature b { font:1.5rem/1 Georgia; padding:.65rem; min-width:2.9rem; text-align:center }
 .feature:nth-child(even) b { background:#a63e21 }

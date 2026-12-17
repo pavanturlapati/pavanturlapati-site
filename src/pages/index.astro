@@ -6,7 +6,7 @@ import Carousel from "../components/Carousel.astro";
 import { getPortfolio, projects } from "../lib/portfolio";
 import { getAnimation, getArticles, getChess, getFilms, getJournal, getQuotes, getVedantaPosts, getWeekly } from "../lib/content";
 import { publishedStories, storyUrl } from "../lib/stories";
-import { stars } from "../lib/format";
+import { excerpt, formatDate, isoDate, stars } from "../lib/format";
 import "../styles/home.css";
 
 const cards = await getPortfolio();
@@ -21,11 +21,14 @@ const interests = [
   ["Vedanta", vedantaUrl, getVedantaPosts()[0]?.title || "My study journal"],
   ["Cinema", "/hobbies/movies/", film ? film.title + " " + stars(film.rating) : "My movie diary"],
 ];
-const writing = [
-  ["Weekly Mashup", "weekly", weekly[0]],
-  ["Article", "articles", articles[0]],
-  ["Journal", "journal", journal[0]],
-] as const;
+const collections = [
+  { label: "Articles", path: "articles", entries: articles },
+  { label: "Weekly Mashups", path: "weekly", entries: weekly },
+  { label: "Journal", path: "journal", entries: journal },
+].filter(group => group.entries.length);
+const writing = collections.flatMap(({label, path, entries}) =>
+  entries.map(({id, data}) => ({ label, path, href: `/${path}/${id}/`, ...data }))
+).sort((a, b) => b.date.getTime() - a.date.getTime());
 ---
 <Base wide description="Pavan Turlapati’s quality engineering projects, music videos, animation, writing and study notes.">
 <div class="home">
@@ -78,10 +81,24 @@ const writing = [
       ))}
     </Carousel>
   </section>}
-  <section>
-    <div class="heading"><h2>Writing & insights</h2><a href="/articles/">All articles →</a></div>
-    <div class="tiles">{writing.map(([label,path,entry]) => entry && <a href={"/"+path+"/"+entry.id+"/"}><small>{label}</small><h3>{entry.data.title}</h3></a>)}</div>
-  </section>
+  {writing.length > 0 && <section id="writing" aria-label="Writing & insights" aria-roledescription="carousel">
+    <div class="heading"><h2>Writing & insights</h2></div>
+    <div id="writing-filters" role="group" aria-label="Filter writing" hidden>
+      <button aria-pressed="true" data-filter="all">All ({writing.length})</button>
+      {collections.map(({path,label,entries}) =>
+        <button aria-pressed="false" data-filter={path}>{label} ({entries.length})</button>
+      )}
+    </div>
+    <Carousel id="writing-cards" label="entries">
+      {writing.map(({label,path,href,date,title,description}) =>
+        <a class="feature" data-kind={path} href={href}>
+          <small>{label}{path !== "weekly" && <> · <time datetime={isoDate(date)}>{formatDate(date)}</time></>}</small>
+          <h3>{title} →</h3>
+          <p>{excerpt(description, 160)}</p>
+        </a>
+      )}
+    </Carousel>
+  </section>}
   <section>
     <div class="heading"><h2>Beyond work</h2><a href="/hobbies/">All hobbies →</a></div>
     <div class="tiles">{interests.map(([name,url,caption],i) => <a href={url}>
@@ -99,6 +116,20 @@ const writing = [
 
 </Base>
 <script>
+  const filters = document.getElementById("writing-filters");
+  const rail = document.getElementById("writing-cards");
+  if (filters && rail) {
+    const buttons = filters.querySelectorAll("button");
+    const cards = rail.querySelectorAll<HTMLElement>("[data-kind]");
+    buttons.forEach(button => button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      cards.forEach(card => card.hidden = filter !== "all" && card.dataset.kind !== filter);
+      rail.scrollTo({left: 0, behavior: "instant"});
+      rail.dispatchEvent(new Event("carousel:refresh"));
+    }));
+    filters.hidden = false;
+  }
   const thought = document.querySelector<HTMLElement>("[data-thought]");
   if (thought?.dataset.quotes) {
     const quotes: string[] = JSON.parse(thought.dataset.quotes);

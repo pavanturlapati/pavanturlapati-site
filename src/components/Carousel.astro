@@ -21,7 +21,6 @@ const { id, label, enabled = true } = Astro.props;
     const [prev,next] = pager.querySelectorAll("button");
     const dots = pager.querySelector(".dots")!;
     const status = pager.querySelector("output")!;
-    const cards = Array.from(rail.children) as HTMLElement[];
     let stops: number[] = [];
     let current = 0;
     const jump = (index: number) => rail.scrollTo({ left: stops[index] });
@@ -42,6 +41,7 @@ const { id, label, enabled = true } = Astro.props;
     }
 
     function measure() {
+      const cards = rail.querySelectorAll<HTMLElement>(":scope > :not([hidden])");
       const count = Number(getComputedStyle(rail).getPropertyValue("--count"));
       const end = rail.scrollWidth - rail.clientWidth;
       pager.hidden = end <= 1;
@@ -63,6 +63,7 @@ const { id, label, enabled = true } = Astro.props;
     prev.onclick = () => jump(current - 1);
     next.onclick = () => jump(current + 1);
     rail.addEventListener("scroll", update, {passive:true});
+    rail.addEventListener("carousel:refresh", measure);
     new ResizeObserver(measure).observe(rail);
   }
   document.querySelectorAll<HTMLElement>(".tiles.rail").forEach(setup);
