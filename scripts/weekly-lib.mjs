@@ -23,3 +23,18 @@ export const htmlToText = (html) =>
 
 export const USER_AGENT =
   "pavanturlapati.com weekly-mashup (personal newsletter; contact: pavanturlapati@gmail.com)";
+
+export const normalizeUrl = (u) => {
+  try {
+    const url = new URL(u);
+    url.hash = "";
+    for (const k of [...url.searchParams.keys()]) {
+      if (k.startsWith("utm_") || k === "ref") url.searchParams.delete(k);
+    }
+    return url.href.replace(/\/$/, "");
+  } catch {
+    return u;
+  }
+};
+
+export const normalizeTitle = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();

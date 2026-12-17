@@ -103,6 +103,9 @@ const weekly = defineCollection({
     description: z.string().min(1),
     /** Publication date, the day the edition goes out (New York time). */
     date: z.coerce.date(),
+    formatVersion: z.literal(2).optional(),
+    sourceTitles: z.array(z.string()).optional(),
+    disclosure: z.string().optional(),
     /** URL of the LinkedIn post, once shared there. */
     linkedin: z.url().optional(),
     draft: z.boolean().default(false),

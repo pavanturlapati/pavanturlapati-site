@@ -10,7 +10,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { XMLParser } from "fast-xml-parser";
 import { sources } from "./weekly-sources.mjs";
-import { htmlToText, USER_AGENT } from "./weekly-lib.mjs";
+import { htmlToText, USER_AGENT, normalizeUrl, normalizeTitle } from "./weekly-lib.mjs";
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -71,21 +71,6 @@ const parseFeed = (xml) => {
   }));
 };
 
-const normalizeUrl = (u) => {
-  try {
-    const url = new URL(u);
-    url.hash = "";
-    for (const k of [...url.searchParams.keys()]) {
-      if (k.startsWith("utm_") || k === "ref") url.searchParams.delete(k);
-    }
-    return url.href.replace(/\/$/, "").toLowerCase();
-  } catch {
-    return u;
-  }
-};
-
-const normalizeTitle = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-
 const matchesKeywords = (item, keywords) => {
   const hay = ` ${normalizeTitle(`${item.title} ${item.snippet}`)} `;
   return keywords.some((k) => hay.includes(` ${k} `));
@@ -100,21 +85,25 @@ async function fetchFeed(source) {
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return parseFeed(await res.text());
+  const entries = parseFeed(await res.text());
+  if (!entries.length) throw new Error("Empty or unsupported feed");
+  return entries;
 }
 
 const now = Date.now();
 const report = [];
 const collected = [];
 
-for (const source of sources) {
+const results = await Promise.all(sources.map(async source => {
+  const collected = [];
   const windowDays = source.catchupDays ?? DAYS;
   const cutoff = now - windowDays * DAY_MS;
   try {
     const items = await fetchFeed(source);
     let kept = items
       .map((i) => ({ ...i, time: Date.parse(i.date) }))
-      .filter((i) => i.title && i.link && Number.isFinite(i.time) && i.time >= cutoff && i.time <= now + DAY_MS);
+      .filter((i) => i.title && i.link && Number.isFinite(i.time) && i.time >= cutoff && i.time <= now && /^https?:/.test(i.link));
+    if (source.name === "Pavan T Music") kept = kept.filter(i => i.link.includes("watch?v="));
     if (source.keywords) kept = kept.filter((i) => matchesKeywords(i, source.keywords));
     kept.sort((a, b) => b.time - a.time);
     kept = kept.slice(0, source.catchupDays ? 1 : MAX_PER_SOURCE);
@@ -122,8 +111,9 @@ for (const source of sources) {
       collected.push({
         section: source.section,
         source: source.name,
-        title: i.title,
+        title: source.release ? source.name + " " + i.title : i.title,
         url: i.link,
+        timestamp: new Date(i.time).toISOString(),
         published: new Date(i.time).toISOString().slice(0, 10),
         // An item older than the normal window is a catch-up item.
         catchup: i.time < now - DAYS * DAY_MS,
@@ -134,6 +124,28 @@ for (const source of sources) {
   } catch (err) {
     report.push({ source: source.name, fetched: 0, kept: 0, error: String(err.message ?? err) });
   }
+  return collected;
+}));
+collected.push(...results.flat());
+
+// Public releases only. No authenticated access to private GitHub activity.
+try {
+  const response = await fetch("https://api.github.com/users/pavanturlapati/events/public?per_page=100", {
+    headers: { "user-agent": USER_AGENT }, signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  if (!response.ok) throw Error("HTTP " + response.status);
+  const events = await response.json();
+  const releases = events.filter(e => e.type === "ReleaseEvent" && e.payload.action === "published" &&
+    e.repo.name.startsWith("pavanturlapati/") && e.payload.release?.html_url?.startsWith("https://github.com/"+e.repo.name+"/releases/") &&
+    Date.parse(e.created_at) >= now-DAYS*DAY_MS && Date.parse(e.created_at)<=now);
+  for (const e of releases) collected.push({
+    section:"Personal", source:"GitHub releases", url:e.payload.release.html_url,
+    title:e.repo.name.split("/")[1]+" "+e.payload.release.tag_name, timestamp:e.created_at,
+    published:e.created_at.slice(0,10), snippet:""
+  });
+  report.push({source:"GitHub releases", fetched:events.length, kept:releases.length});
+} catch (error) {
+  report.push({source:"GitHub releases", error:error.message});
 }
 
 // Drop duplicates by URL, then by title, keeping the first (sources are listed by priority).
@@ -141,7 +153,7 @@ const seenUrls = new Set();
 const seenTitles = new Set();
 const items = collected.filter((i) => {
   const u = normalizeUrl(i.url);
-  const t = normalizeTitle(i.title);
+  const t = i.section + ":" + normalizeTitle(i.title);
   if (seenUrls.has(u) || seenTitles.has(t)) return false;
   seenUrls.add(u);
   seenTitles.add(t);

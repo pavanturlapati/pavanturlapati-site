@@ -97,45 +97,12 @@ Use `draft: true` to keep an episode out of the production site.
 
 ## Weekly Mashup
 
-A weekly bulletin on AI, QSR technology and software testing, at `/weekly/`.
-Each edition is dated the day it goes out (a Tuesday, New York time). It is
-written by an AI model and **published automatically with no human review**.
-The site and the LinkedIn text say so. If something is wrong, delete the
-edition file (and the LinkedIn post).
+Version 2 creates review drafts. Scheduled Tuesday runs at 11:00 UTC do not commit or share anything. The public repository's Actions artifacts must contain public-safe material only.
 
-**How it works**
-
-1. `scripts/weekly-collect.mjs` fetches the feeds listed in
-   `scripts/weekly-sources.mjs`, keeps items from the last 7 days, removes
-   duplicates and writes `.weekly/collected.json`. No AI is involved.
-2. `scripts/weekly-generate.mjs` makes two Claude calls. The first picks 8 to
-   10 items from titles and snippets. The script then fetches the full text of
-   only those articles. The second call writes the edition and a LinkedIn
-   version, using only what the articles say.
-3. It runs checks. Blocking ones (a link that was not in the supplied items, a
-   missing or out-of-order section, too few items, LinkedIn text too long)
-   fail the run and nothing is published. Softer ones (an item based on a feed
-   snippet only) go in the run summary. On success it writes
-   `src/content/weekly/YYYY-MM-DD.md` and `data/linkedin/YYYY-MM-DD.txt`.
-4. The GitHub Action `weekly.yml` runs every Tuesday at 11:00 UTC (7am EDT /
-   6am EST). It commits the edition to `main`, starts the deploy, waits for the
-   page to go live, then runs `scripts/weekly-linkedin.mjs`, which posts to
-   LinkedIn and writes the post URL into the edition's `linkedin:` frontmatter
-   (shown on the page as "Also on LinkedIn"). That field also marks the edition
-   as posted, so a re-run never double-posts.
-
-**Weekly routine:** none. To test without publishing, run the workflow from the
-Actions tab with `dry_run` ticked: the edition appears in the run summary only.
-To retry a failed LinkedIn post, run the workflow again with the same `date`.
-
-**Run it by hand**
-
-```sh
-npm run weekly:collect      # fetch candidates only, no API calls
-npm run weekly              # collect, then write the edition (needs ANTHROPIC_API_KEY)
-node scripts/weekly-generate.mjs --dry-run   # show prompt sizes, no API call
-node scripts/weekly-generate.mjs --date 2026-10-13
-```
+1. Run npm run weekly to collect a seven-day window and generate a local draft under .weekly/YYYY-MM-DD/. The date uses New York time at collection. Local mode defaults to a linked reading list without paid calls. Set WEEKLY_WRITER=local for a running Ollama server on 127.0.0.1:11434 and optionally set OLLAMA_MODEL. Set WEEKLY_WRITER=claude to use one metered call. The scheduled job defaults to Claude unless the repository variable WEEKLY_WRITER is off. No paid retries. The usage estimate in review.json is not an invoice. If writing fails, review the link-only fallback.
+2. The collector reads the feeds in scripts/weekly-sources.mjs plus public GitHub releases. The editor ranks by relevance, practical value, authority, novelty, impact and age. It checks the previous 60 days for repeats, limits publisher concentration and excludes inaccessible stories. Public highlights come from the published site collections, Git history, the music channel matched to data/music.json, public releases, Vedanta, Letterboxd and chess. Story dates depend on full Git history. Use a clean checkout and review dates and links.
+3. Review preview.html, edition.md, linkedin.txt and review.json. Keep private-journal.md local. Never include restricted information or credentials in the public repository or workflow. A local editor.json may include picks (an ordered array of eligible source URLs), activity (public URL to description), and signedNote (included only with authorApproved set to true). An optional copy object contains headline, opening, experiment, expected, teaser, question, takeaway and briefs, one summary/action pair per pick. Re-run npm run weekly:generate on the same input. Copy reviewed work before regenerating. Test with node --test scripts/weekly.test.mjs.
+4. Only after explicit approval, review and copy the exact Markdown into src/content/weekly/YYYY-MM-DD.md, set draft to false and update the disclosure to reflect actual authorship. Keep sourceTitles for deduplication. Save the approved teaser under data/linkedin/YYYY-MM-DD.txt. Check the edition date, run npm run build and publish via the normal reviewed commit. Sharing to LinkedIn is separate. Only after authorization, run the manual workflow with share_date set to an already live edition. Blank share_date generates a review draft only.
 
 **Setup**
 
@@ -154,16 +121,7 @@ node scripts/weekly-generate.mjs --date 2026-10-13
     `ANTHROPIC_SERVICE_ACCOUNT_ID`, and `ANTHROPIC_WORKSPACE_ID` (the last
     only needed if the rule covers more than one workspace).
     `gh variable set NAME --body VALUE` works.
-- **Local runs** cannot use federation. Set `ANTHROPIC_API_KEY` in your shell
-  for those, or skip local runs and use the Action with `dry_run`. The key
-  wins over federation if both are set.
-- The Action pushes to `main` and starts the deploy itself, so it needs the
-  default workflow permissions to stay as they are (the workflow file asks
-  for `contents: write` and `actions: write`).
-- The Anthropic API is billed separately from a Claude.ai plan, so the
-  organization needs prepaid credit. Set a spend cap in the console.
-- The model is `claude-sonnet-5-5` (override with `WEEKLY_MODEL`). A run is
-  two calls, about $0.10, so roughly $0.40 a month.
+- For local Claude calls only, set ANTHROPIC_API_KEY in the shell. Never store it in source control.
 
 **LinkedIn** (one-time setup, then a renewal about every 2 months)
 
@@ -192,21 +150,7 @@ if the token is dead (the site edition is still published first).
    ```
 5. To renew: repeat steps 2 and 4 (the secret and the expiry date).
 
-Until these exist, the LinkedIn step prints a warning and is skipped. The
-edition is still published.
-
-**Editing the sources:** change `scripts/weekly-sources.mjs`. Check any new
-feed with `curl` first, since some sites return 403 or HTML instead of RSS.
-`scripts/weekly-example.md` is the format example given to the model.
-
-**Truth rules:** the prompt tells the model to state only what the supplied
-text says, to attribute company claims, and to say less when it only has a
-snippet. The script also checks that every link was supplied, section order,
-length and the LinkedIn character limit. These checks help but do not replace
-reading the edition.
-
-The Weekly tab is not in the navigation yet. Add `{ label: "Weekly", href:
-"/weekly/" }` in `src/config.ts` when the first real edition is ready.
+If authorization is unavailable, leave the post in review.
 
 ## Letterboxd
 

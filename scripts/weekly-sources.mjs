@@ -6,7 +6,7 @@
 // catch-up item rather than this week's news.
 // keywords: optional relevance filter, matched against title and snippet.
 
-export const sections = ["AI", "QSR", "Testing"];
+export const sections = ["AI", "Testing", "Tools", "Leadership", "QSR"];
 
 export const sources = [
   // AI
@@ -50,10 +50,28 @@ export const sources = [
 
   // Testing and engineering
   { name: "Martin Fowler", url: "https://martinfowler.com/feed.atom", section: "Testing" },
-  {
-    name: "Playwright releases",
-    url: "https://github.com/microsoft/playwright/releases.atom",
-    section: "Testing",
-    catchupDays: 45,
-  },
+  ...[
+    ["Pavan T Music", "Personal", "https://www.youtube.com/feeds/videos.xml?channel_id=UCFU8YEWra4gVVKbsffQLWqw"],
+    ["Postman", "Tools", "https://blog.postman.com/feed/"],
+    ["GitHub AI", "AI", "https://github.blog/ai-and-ml/feed/"],
+    ["Hugging Face", "AI", "https://huggingface.co/blog/feed.xml"],
+    ["AWS ML", "AI", "https://aws.amazon.com/blogs/machine-learning/feed/"],
+    ["Google Testing", "Testing", "https://testing.googleblog.com/feeds/posts/default"],
+    ["GitHub Engineering", "Leadership", "https://github.blog/engineering/feed/"],
+    ["Thoughtworks", "Leadership", "https://www.thoughtworks.com/rss/insights.xml"],
+    ["Microsoft DevBlogs", "Leadership", "https://devblogs.microsoft.com/devops/feed/"],
+    ["Netflix TechBlog", "Leadership", "https://netflixtechblog.com/feed"],
+    ["QSR Magazine", "QSR", "https://www.qsrmagazine.com/feed/"],
+    ["Restaurant Technology News", "QSR", "https://restauranttechnologynews.com/feed/"],
+  ].map(([name,section,url]) => ({ name, section, url })),
+  ...Object.entries({
+    Maestro: "mobile-dev-inc/Maestro", Playwright: "microsoft/playwright",
+    "Postman Newman": "postmanlabs/newman", Selenium: "SeleniumHQ/selenium",
+    Cypress: "cypress-io/cypress", Appium: "appium/appium", k6: "grafana/k6",
+    Bruno: "usebruno/bruno", "REST Assured": "rest-assured/rest-assured",
+    Gatling: "gatling/gatling", "GitHub CLI": "cli/cli", Codex: "openai/codex",
+    "Claude Code": "anthropics/claude-code",
+  }).map(([name,repo]) => ({
+    name, section: "Tools", release: true, url: "https://github.com/" + repo + "/releases.atom",
+  })),
 ];
