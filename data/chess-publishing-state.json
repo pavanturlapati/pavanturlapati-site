@@ -240,13 +240,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797480511,
       "opponent": "jordaorz",
       "platformIds": {
-        "facebook": "3132641967079612"
+        "facebook": "3132641967079612",
+        "threads": "17870961423675869"
       },
       "result": "win",
       "selection": "selected",
