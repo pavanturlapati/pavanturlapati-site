@@ -238,13 +238,16 @@
         "threads": "18215949979366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797480511,
       "opponent": "jordaorz",
+      "platformIds": {
+        "facebook": "3132641967079612"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
