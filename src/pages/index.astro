@@ -1,8 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import MusicPlayer from "../components/MusicPlayer.astro";
-import { musicChannel, site, vedantaUrl } from "../config";
-import { projects, videos } from "../lib/portfolio";
+import MusicGallery from "../components/MusicGallery.astro";
+import { site, vedantaUrl } from "../config";
+import { projects } from "../lib/portfolio";
 import { getAnimation, getArticles, getChess, getFilms, getJournal, getQuotes, getVedantaPosts, getWeekly } from "../lib/content";
 import { publishedStories, storyUrl } from "../lib/stories";
 import { stars } from "../lib/format";
@@ -36,15 +36,7 @@ const writing = [
     </div>
     <img src="/studio.webp" width="1536" height="1024" alt="" fetchpriority="high"/>
   </div>
-  <section class="band" id="music">
-    <div class="heading"><h2>Music videos</h2><a href={musicChannel}><i>▶</i> View channel ↗</a></div>
-    <div class="tiles">
-      {videos.map(([id,title,genre]) => <a data-video={id} aria-haspopup="dialog" href={"https://www.youtube.com/watch?v="+id} target="_blank" rel="noopener noreferrer">
-        <div class="cover"><img width="320" height="180" src={"/"+id+".jpg"} alt=""/></div>
-        <h3>{title}</h3><small>{genre}</small>
-      </a>)}
-    </div>
-  </section>
+  <MusicGallery carousel />
   <section>
     <div class="heading"><h2>Featured projects</h2><a href="/projects/">All projects →</a></div>
     <div class="tiles pair">
@@ -80,7 +72,7 @@ const writing = [
     <div class="home-links"><a href={"mailto:"+site.email}>Email me ↗</a><a href="/resume/">View résumé →</a></div>
   </section>
 </div>
-<MusicPlayer />
+
 </Base>
 <script>
   const thought = document.querySelector<HTMLElement>("[data-thought]");

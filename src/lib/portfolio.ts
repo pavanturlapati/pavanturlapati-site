@@ -13,9 +13,3 @@ export const projects = [
   ["The Little Robot and the Lost Star", "Creative", "A behind-the-scenes look at making a short robot adventure.", "little-robot-and-the-lost-star"],
   ["Weekly Mashup", "Automation", "An automated weekly bulletin covering AI, restaurant technology and testing.", "weekly-mashup"],
 ];
-
-export const videos = [
-  ["lGju7FhbcH4", "The Journey of Life", "Hindustani raga jazz fusion"],
-  ["hmH0H7AOrtk", "तुम ही · Tum Hi", "Hindi romantic duet"],
-  ["jTiWw62wdgk", "Prabhatam · The Awakening", "Carnatic instrumental"],
-];

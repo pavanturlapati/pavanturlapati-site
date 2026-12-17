@@ -80,7 +80,7 @@ export type NavGroup = { label: string; children: readonly NavLink[] };
 export const nav: readonly (NavLink | NavGroup)[] = [
   { label: "Projects", href: "/projects/" },
   { label: "Creative Studio", children: [
-    { label: "Music videos", href: "/#music" },
+    { label: "Music videos", href: "/music/" },
     { label: "Animation", href: "/hobbies/animation/" },
     { label: "Stories", href: "/stories/" },
   ] },
