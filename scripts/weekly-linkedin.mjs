@@ -1,8 +1,8 @@
-// Stage 3 of the Weekly Mashup pipeline: post the edition to LinkedIn.
+// Publish Tuesday text or Friday video commentary with separate receipts.
 //
 // Reads data/linkedin/YYYY-MM-DD.txt (written by weekly-generate.mjs), waits
 // until the edition page is live on the site, posts it to LinkedIn as the
-// member, then records the post URL in the edition's `linkedin:` frontmatter
+// member, then records the post URL in linkedin or videoLinkedin frontmatter
 // (which also marks the edition as posted, so a re-run never double-posts).
 //
 // Usage:
@@ -41,7 +41,10 @@ if (!edition) {
   console.error(`No edition at ${editionPath}.`);
   process.exit(1);
 }
-if (/^linkedin:/m.test(edition)) {
+const video = process.env.VIDEO || "";
+const receipt = video ? "videoLinkedin" : "linkedin";
+if (video && (!/^[A-Za-z0-9_-]{11}$/.test(video) || !edition.includes('youtubeId: "' + video + '"'))) throw Error("Video mismatch");
+if (new RegExp("^"+receipt+":","m").test(edition)) {
   console.log(`${date} already has a LinkedIn URL. Nothing to post.`);
   process.exit(0);
 }
@@ -50,7 +53,7 @@ if (/^draft:\s*true\s*$/m.test(edition)) {
   process.exit(0);
 }
 const text = await readFile(textPath, "utf8").catch(() => null);
-if (!text) {
+if (!text && !video) {
   console.log(`No LinkedIn text at ${textPath}. Nothing to post.`);
   process.exit(0);
 }
@@ -84,17 +87,11 @@ const escapeLittleText = (s) => s.replace(/[\\|{}@[\]()<>#*_~]/g, (c) => `\\${c}
 
 const frontmatter = (key) => edition.match(new RegExp(`^${key}:\\s*(.*)$`, "m"))?.[1]?.trim();
 const title = JSON.parse(frontmatter("title") ?? '""');
-const description = JSON.parse(frontmatter("description") ?? '""');
-
-// The article card carries the link, so drop the bare URL line from the text.
-// Removing it leaves a double blank line, so collapse those.
-const commentary = text
-  .split("\n")
-  .filter((line) => line.trim() !== pageUrl)
-  .join("\n")
-  .replace(/\n{3,}/g, "\n\n")
-  .trim();
-
+const commentary = video
+  ? ["Friday video • " + title, "Watch this week’s briefing on YouTube", "https://www.youtube.com/watch?v=" + video,
+     "Full article and sources", pageUrl, "AI assisted with research and presentation using my animated avatar and cloned voice."].join("\n\n")
+  : text.trim();
+if (!commentary.includes(pageUrl)) throw Error("Missing website link");
 const post = (body) => ({
   author,
   commentary: escapeLittleText(body),
@@ -104,15 +101,9 @@ const post = (body) => ({
   isReshareDisabledByAuthor: false,
 });
 
-const card = (thumbnail) => ({
-  ...post(commentary),
-  content: { article: { source: pageUrl, title, description, ...(thumbnail ? { thumbnail } : {}) } },
-});
-const asPlainLink = post(`${commentary}\n\n${pageUrl}`);
-
 if (DRY_RUN) {
   console.log(`Dry run for ${date}. Would post:\n`);
-  console.log(JSON.stringify({ ...card("urn:li:image:<uploaded from public/og-image.png>"), author: author ?? "urn:li:person:<id>" }, null, 2));
+  console.log(JSON.stringify({ ...post(commentary), author: author ?? "urn:li:person:<id>" }, null, 2));
   process.exit(0);
 }
 
@@ -123,7 +114,7 @@ async function waitForPage() {
   while (Date.now() < deadline) {
     try {
       const res = await fetch(`${pageUrl}?cb=${Date.now()}`, { redirect: "follow" });
-      if (res.ok) return true;
+      if (res.ok && (!video || (await res.text()).includes("youtube-nocookie.com/embed/"+video))) return true;
     } catch {
       // keep waiting
     }
@@ -154,46 +145,7 @@ async function send(payload) {
   return fetch(API, { method: "POST", headers: headers(), body: JSON.stringify(payload) });
 }
 
-// LinkedIn does not fetch the page's og:image for API posts. The card image
-// has to be uploaded first. This returns an image URN, or null on any failure
-// (the post then goes out without an image rather than not at all).
-async function uploadThumbnail() {
-  try {
-    const image = await readFile("public/og-image.png");
-    const init = await fetch("https://api.linkedin.com/rest/images?action=initializeUpload", {
-      method: "POST",
-      headers: headers(),
-      body: JSON.stringify({ initializeUploadRequest: { owner: author } }),
-    });
-    if (!init.ok) throw new Error(`initializeUpload returned ${init.status}: ${(await init.text()).slice(0, 200)}`);
-    const { value } = await init.json();
-    const put = await fetch(value.uploadUrl, {
-      method: "PUT",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/octet-stream" },
-      body: image,
-    });
-    if (!put.ok) throw new Error(`image upload returned ${put.status}: ${(await put.text()).slice(0, 200)}`);
-    return value.image;
-  } catch (err) {
-    console.log(`::warning::Could not upload the card image, posting without it. ${err.message}`);
-    return null;
-  }
-}
-
-const thumbnail = await uploadThumbnail();
-if (thumbnail) console.log(`Uploaded card image ${thumbnail}`);
-
-let res = await send(card(thumbnail));
-if ((res.status === 400 || res.status === 422) && thumbnail) {
-  console.log(`Card with image rejected (${res.status}): ${(await res.text()).slice(0, 300)}`);
-  console.log("Retrying the card without the image.");
-  res = await send(card(null));
-}
-if (res.status === 400 || res.status === 422) {
-  console.log(`Article card rejected (${res.status}): ${(await res.text()).slice(0, 300)}`);
-  console.log("Retrying as a plain text post with the link.");
-  res = await send(asPlainLink);
-}
+const res = await send(post(commentary));
 
 if (res.status === 401) {
   console.error("::error::LinkedIn returned 401. The token is expired or revoked. Create a new one (see README, \"LinkedIn\").");
@@ -213,7 +165,7 @@ const url = `https://www.linkedin.com/feed/update/${urn}/`;
 console.log(`Posted: ${url}`);
 
 // Record the URL. This also marks the edition as posted.
-const updated = edition.replace(/^(date:.*)$/m, `$1\nlinkedin: ${JSON.stringify(url)}`);
+const updated = edition.replace(/^(date:.*)$/m, `$1\n${receipt}: ${JSON.stringify(url)}`);
 await writeFile(editionPath, updated);
 await mkdir(".weekly", { recursive: true });
 await writeFile(".weekly/linkedin-url.txt", url + "\n");

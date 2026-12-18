@@ -106,6 +106,8 @@ const weekly = defineCollection({
     formatVersion: z.literal(2).optional(),
     sourceTitles: z.array(z.string()).optional(),
     disclosure: z.string().optional(),
+    youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
+    videoLinkedin: z.url().optional(),
     /** URL of the LinkedIn post, once shared there. */
     linkedin: z.url().optional(),
     draft: z.boolean().default(false),

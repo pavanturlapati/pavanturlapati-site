@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, description, date, linkedin, draft } = entry.data;
+const { title, description, date, linkedin, draft, youtubeId, videoLinkedin } = entry.data;
 ---
 
 <Base
@@ -33,6 +33,24 @@ const { title, description, date, linkedin, draft } = entry.data;
         {draft && <span class="badge">Draft</span>}
       </p>
     </header>
+    {youtubeId && (
+      <section class="prose">
+        <h2>Watch the weekly briefing</h2>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?playsinline=1`}
+          title={title}
+          width="960" height="540"
+          style="width:100%;height:auto;aspect-ratio:16/9;border:0"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture; web-share" allowfullscreen
+        ></iframe>
+        <p>
+          <a href={`https://www.youtube.com/watch?v=${youtubeId}`} target="_blank" rel="noopener">Watch on YouTube</a>
+          {videoLinkedin && <a href={videoLinkedin} target="_blank" rel="noopener"> · Discuss the video on LinkedIn</a>}
+        </p>
+        <p class="meta">English captions available. AI assisted with research and presentation using an animated avatar and a clone of Pavan’s voice.</p>
+      </section>
+    )}
     <div class="prose">
       <Content />
     </div>

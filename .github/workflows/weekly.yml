@@ -8,6 +8,10 @@ on:
         description: "Leave blank for a draft. Enter an already published YYYY-MM-DD to share it on LinkedIn."
         required: false
         type: string
+      video_id:
+        description: "Friday YouTube ID for share_date. Leave empty for the text post."
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -15,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   draft:
-    if: ${{ !inputs.share_date }}
+    if: ${{ !inputs.share_date && !inputs.video_id }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -48,46 +52,81 @@ jobs:
           name: weekly-review
           path: review/
           retention-days: 7
-  linkedin:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.share_date != '' && github.ref == 'refs/heads/main' }}
+  publish:
+    needs: draft
+    if: >-
+      ${{ always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'schedule' && needs.draft.result == 'success') ||
+      (github.event_name == 'workflow_dispatch' && inputs.share_date != '')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
+    env:
+      VIDEO: ${{ inputs.video_id }}
+      SCHEDULED: ${{ github.event_name == 'schedule' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Share an explicitly selected live issue
-        id: share
+          cache: npm
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'schedule'
+        with:
+          name: weekly-review
+          path: review
+      - name: Select the same Tuesday issue
+        env:
+          SELECTED: ${{ inputs.share_date }}
+        run: |
+          if [[ "$SCHEDULED" == true ]]; then
+            SELECTED=$(jq -r .date review/review.json)
+            [[ "$SELECTED" == "$(TZ=America/New_York date +%F)" ]]
+          fi
+          [[ "$SELECTED" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          echo "DATE=$SELECTED" >> "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Prepare article or attach Friday video
+        run: |
+          node scripts/weekly-release.mjs
+          git add "src/content/weekly/$DATE.md"
+          if [[ "$SCHEDULED" == true ]]; then git add "data/linkedin/$DATE.txt"; fi
+          if ! git diff --cached --quiet; then
+            npm ci
+            npm run build
+            git commit -m "Publish Weekly Mashup update for $DATE"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Deploy before sharing
+        if: github.event_name == 'schedule' || inputs.video_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+      - name: Share article or video once on LinkedIn
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
           LINKEDIN_TOKEN_EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
           LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
-          DATE: ${{ inputs.share_date }}
         run: |
-          [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
-          # A previous run may have pushed the receipt but failed to deploy.
-          # Retry just the deployment without calling the LinkedIn API.
-          if grep -q '^linkedin:.*https://www.linkedin.com/feed/update/' "src/content/weekly/$DATE.md"; then
+          field=linkedin
+          if [[ -n "$VIDEO" ]]; then field=videoLinkedin; fi
+          if grep -q "^$field:" "src/content/weekly/$DATE.md"; then
             echo "LinkedIn URL already recorded. Retrying deployment only."
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           node scripts/weekly-linkedin.mjs --date "$DATE"
-          if [ -f .weekly/linkedin-url.txt ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "src/content/weekly/$DATE.md"
-            git commit -m "Link Weekly Mashup $DATE to LinkedIn"
-            git pull --rebase origin main
-            git push origin HEAD:main
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          fi
+          test -s .weekly/linkedin-url.txt
+          git add "src/content/weekly/$DATE.md"
+          git commit -m "Link Weekly Mashup $DATE to $field"
+          git pull --rebase origin main
+          git push origin HEAD:main
       - name: Deploy the saved LinkedIn link
-        if: steps.share.outputs.deploy == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
