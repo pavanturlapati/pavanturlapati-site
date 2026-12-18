@@ -1,11 +1,14 @@
-Several of this week's stories are about AI doing real work, and the checks placed around it.
+If AI finds a bug, who checks the fix?
 
-- OpenAI releases GPT-6.3 Astra with 3x usage for paid ChatGPT plans
-- Mozilla reports 146 Firefox bugs found with an agentic GPT-6 Cyber workflow
-- Chipotle rolls out an AI tool to forecast ingredient demand
+Mozilla reported finding 146 Firefox bugs in about three weeks with AI’s help. What stood out to me was the review process. Could another engineer reproduce the failure? Did the patch fix the underlying problem?
 
-Plus 6 more across AI, QSR and testing, each with the source and why it matters. Full edition below.
+That’s the question I’d bring to a release review. What evidence would your team need before signing off?
+
+Watch my December 15 Weekly Mashup on YouTube
+https://www.youtube.com/watch?v=rfv3J22lEtE
+
+I also cover Chipotle’s approach to ingredient forecasting and a Playwright experiment for teams that rely on retries.
+
+AI helped with the research. The presenter is an animated version of me, with a clone of my voice.
 
 https://pavanturlapati.com/weekly/2026-12-15/
-
-AI-generated from public sources.
