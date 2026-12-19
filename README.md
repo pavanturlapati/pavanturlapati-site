@@ -36,6 +36,7 @@ Everything is a Markdown file (quotes are one JSON file). Commit and push to
 | Quote | `src/content/quotes.json` | `id`, `text`, optional `category`, `favorite`, `date` |
 
 - Wednesday technical articles follow the [locked editorial template](templates/technical-article.md), including independent section-by-section review, revisions, and release readiness checks before publication.
+- Weekly Music Studio LinkedIn posts follow the [Music Studio template](templates/music-studio-linkedin.md). Choose each release and confirm its schedule; do not duplicate existing weekly posts.
 - A note has no title. Its text is the body of the file.
 - A project write-up follows a fixed outline (`templates/project.md`): Project
   name, Objective, Tech stack, Approach, Benefits, Limitations, Conclusion.
