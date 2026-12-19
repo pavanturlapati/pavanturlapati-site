@@ -263,13 +263,22 @@
     },
     "live:190006288144": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797577513,
+      "opponent": "TheGoofRoof",
+      "result": "win",
       "selection": "selected",
+      "storyHook": {
+        "headline": "I Won After This Blunder",
+        "kind": "Opponent blunder",
+        "move": "b6??",
+        "ply": 14,
+        "title": "\ud83d\ude31 I Won After This Blunder \u2014 b6??"
+      },
       "url": "https://www.chess.com/game/live/190006288144"
     }
   },
