@@ -269,7 +269,7 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "published",
         "youtube": "published"
       },
@@ -277,6 +277,7 @@
       "opponent": "TheGoofRoof",
       "platformIds": {
         "facebook": "2079290865990388",
+        "instagram": "18112498586526498",
         "threads": "18388134715232050"
       },
       "result": "win",
