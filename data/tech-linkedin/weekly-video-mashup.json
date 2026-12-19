@@ -4,5 +4,21 @@
   "status": "scheduled",
   "article": "src/content/articles/automating-the-weekly-video-mashup.md",
   "url": "https://pavanturlapati.com/articles/automating-the-weekly-video-mashup/",
-  "commentary": "Imagine an AI agent that thinks like you, acts like you, speaks in your voice and even looks like you.\n\nIt is YOU, yet it is not YOU.\n\nThat was the concept I wanted to explore, with one key objective: keep additional video-production costs as close to $0 as possible.\n\nMy first implementation is a digital presenter that converts my curated weekly content into a narrated video using my synthetic voice and an animated version of my likeness. It isn't a replica of my thinking yet, but it's a working step toward that vision — and I have a published video demonstration.\n\nIn this article, I share the problem, architecture, alternatives, technology stack and quality engineering behind the solution.\n\nI'd love to hear your feedback, other use cases and suggestions. Feel free to reach out or connect with me.\n\nRead the article: https://pavanturlapati.com/articles/automating-the-weekly-video-mashup/\n\n#AI #DigitalTwin #Automation #QualityEngineering #SoftwareEngineering"
+  "commentary": "Imagine an AI agent that thinks like you, acts like you, speaks in your voice and even looks like you.\n\nIt is YOU, yet it is not YOU.\n\nThat was the concept I wanted to explore, with one key objective: keep additional software and video-generation subscription costs as close to $0 as possible.\n\nMy first implementation is a digital presenter that converts my curated weekly content into a narrated video using my synthetic voice and an animated version of my likeness. It isn't a replica of my thinking yet, but it's a working step toward that vision — and I have a published video demonstration.\n\nIn this article, I share the problem, architecture, alternatives, technology stack and quality engineering behind the solution.\n\nI'd love to hear your feedback, other use cases and suggestions. Feel free to reach out or connect with me.\n\nRead the article: https://pavanturlapati.com/articles/automating-the-weekly-video-mashup/\n\n#AI #DigitalTwin #Automation #QualityEngineering #SoftwareEngineering",
+  "review": {
+    "template": "templates/technical-article.md",
+    "templateVersion": "1.0",
+    "reviewedAt": "2026-12-19",
+    "status": "passed",
+    "rating": 9.5,
+    "contentSha256": "8df857c89e3a4b3210d0bfed4ee647f403e8fdbc0ed9aeaf17774bc64f66c26d",
+    "scope": "Independent section-by-section review and final re-check of article and LinkedIn teaser",
+    "resolved": [
+      "Explicit human editorial oversight",
+      "Clarified architecture and planned distribution",
+      "Added practical next steps",
+      "Aligned cost statements in teaser and article"
+    ],
+    "caveat": "Actual website and LinkedIn publication require post-release confirmation."
+  }
 }

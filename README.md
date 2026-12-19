@@ -35,6 +35,7 @@ Everything is a Markdown file (quotes are one JSON file). Commit and push to
 | Weekly edition | `src/content/weekly/YYYY-MM-DD.md` | `title`, `description`, `date`, optional `linkedin`, `draft` |
 | Quote | `src/content/quotes.json` | `id`, `text`, optional `category`, `favorite`, `date` |
 
+- Wednesday technical articles follow the [locked editorial template](templates/technical-article.md), including independent section-by-section review, revisions, and release readiness checks before publication.
 - A note has no title. Its text is the body of the file.
 - A project write-up follows a fixed outline (`templates/project.md`): Project
   name, Objective, Tech stack, Approach, Benefits, Limitations, Conclusion.

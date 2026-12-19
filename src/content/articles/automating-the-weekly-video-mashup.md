@@ -40,7 +40,7 @@ I wanted:
 
 I decided to separate the tasks that benefit from AI from those that traditional software engineering can perform reliably.
 
-AI assists with adapting the source content into a presentation script and generating speech. Conventional code handles rendering, timing, validation and distribution.
+AI assists with adapting the source content into a presentation script and generating speech. Conventional code handles rendering, timing, validation and distribution. I remain responsible for editorial decisions, reviewing sources and the presentation script, and overseeing the release.
 
 Instead of asking a single AI model to generate a finished video, I treat the video as a composition of independently testable components. This allows me to replace one component without rebuilding the entire solution.
 
@@ -71,21 +71,23 @@ TUESDAY: Published Weekly Mashup article
       |                              |
       v                              v
   Shared timeline + scene / slide plan
-      |
-      +--> Timed slides (Pillow)
-      +--> Animated presenter (OpenCV)
-      +--> English captions (SRT)
-  
-  Audio + slides + presenter + captions
-                    |
-                    v
-           Full-HD video (FFmpeg)
-                    |
-                    v
-              Quality validation
-                    |
-                    v
-  FRIDAY: YouTube -> Website -> LinkedIn
+          |              |              |
+          v              v              v
+     Timed slides   Animated presenter   English captions
+       (Pillow)         (OpenCV)              (SRT)
+          |              |              |
+          +--------------+--------------+
+                         |
+      Narration audio -->+
+                         v
+                Video composition (FFmpeg)
+                         |
+                         v
+                  Quality validation
+                         |
+                         v
+      FRIDAY: Planned distribution (verify each stage)
+               YouTube -> Website -> LinkedIn
 ```
 
 ### Content preparation
@@ -112,7 +114,7 @@ A generated file is not necessarily a good video. Before publishing, the pipelin
 
 - Resolution, expected frame count and audio duration.
 - Whether slide text fits the layout.
-- The existence of the English caption track, comparing captions extracted from the final MP4 with the generated SRT file.
+- The existence of the English caption track, comparing captions extracted from the final MP4 with the generated SubRip (SRT) subtitle file.
 - Whether the finished video can be decoded successfully.
 
 These checks verify structural integrity, not editorial accuracy or natural speech. Source verification, pronunciation and caption synchronization still benefit from human review. For the December 15 briefing, for example, a news item was left out of the video because its underlying filing could not be inspected.
@@ -165,6 +167,8 @@ The current presenter is not a complete digital twin. It does not independently 
 The first working implementation proves that a recurring written briefing can be transformed into a narrated presentation featuring my synthetic voice and an animated version of my likeness.
 
 The larger idea is not limited to video. It is about exploring how AI can extend our ability to communicate, while keeping the human in control of what is said and shared.
+
+Next, I want to improve the naturalness of the presenter, check caption timing, and validate the complete Friday publishing handoff.
 
 - [Watch the video demonstration](https://www.youtube.com/watch?v=rfv3J22lEtE)
 - [Read the source article](/weekly/2026-12-15/)
