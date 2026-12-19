@@ -5,17 +5,16 @@ import MusicGallery from "../components/MusicGallery.astro";
 import { site, vedantaUrl } from "../config";
 import Carousel from "../components/Carousel.astro";
 import SeriesCards from "../components/SeriesCards.astro";
-import boboEpisodes from "../data/bobo-episodes.json";
 import { getPortfolio, projects } from "../lib/portfolio";
 import { getAnimation, getArticles, getChess, getFilms, getJournal, getQuotes, getVedantaPosts, getWeekly } from "../lib/content";
-import { publishedStories, storyUrl } from "../lib/stories";
+import { publishedStandaloneStories, storyUrl } from "../lib/stories";
 import { excerpt, formatDate, isoDate, stars } from "../lib/format";
 import "../styles/home.css";
 
 const cards = await getPortfolio();
 const icons: Record<string, string> = { Automation: "✓", Education: "⚛", Productivity: "✦", "Chess & games": "♞", Creative: "▶" };
 const [episodes, articles, journal, weekly, stories, quotes] = await Promise.all([
-  getAnimation(), getArticles(), getJournal(), getWeekly(), publishedStories(), getQuotes()
+  getAnimation(), getArticles(), getJournal(), getWeekly(), publishedStandaloneStories(), getQuotes()
 ]);
 const film = getFilms()[0];
 const chess = getChess();
@@ -84,18 +83,11 @@ const writing = collections.flatMap(({label, path, entries}) =>
       ))}
     </Carousel>
   </section>}
-  {(stories.length > 0 || boboEpisodes.length > 0) && <section id="stories" aria-label="Stories" aria-roledescription="carousel">
+  {stories.length > 0 && <section id="stories" aria-label="Stories" aria-roledescription="carousel">
     <div class="heading"><h2>Stories</h2><a href="/stories/">All stories →</a></div>
     <Carousel id="story-cards" label="stories">
-      {boboEpisodes.slice().reverse().map(episode => (
-        <a class="paper" href={`/stories/bobos-little-adventures/${episode.slug}/`}>
-          <small>Bobo’s Little Adventures · Episode {episode.number}</small>
-          <h3>{episode.title}</h3><p>{episode.description}</p><span>Read the illustrated story →</span>
-        </a>
-      ))}
       {stories.slice().reverse().map(story => (
         <a class="paper" href={storyUrl(story)}>
-          <small>Perfectly Human · Story {story.data.number}</small>
           <h3>{story.data.title}</h3>
           <p>{story.data.description}</p>
           <span>Read the story →</span>

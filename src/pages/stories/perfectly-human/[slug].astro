@@ -17,7 +17,7 @@ const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
 ---
 <Base image={`/og/perfectly-human-${story.id}.png`} title={data.title} description={data.description} type="article">
   <article>
-    <div class="meta"><a href="/stories/">Stories</a> / <a href="/stories/perfectly-human/">Perfectly Human</a> / {String(data.number).padStart(2,"0")}</div>
+    <div class="meta"><a href="/series/">Series</a> / <a href="/stories/perfectly-human/">Perfectly Human</a> / {String(data.number).padStart(2,"0")}</div>
     <h1>{data.title}</h1>
     <p><em>{data.subtitle}</em></p>
     <p class="meta">By Pavan T · {minutes} min read</p>

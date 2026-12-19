@@ -1,0 +1,80 @@
+---
+import Base from "../../layouts/Base.astro";
+import { render } from "astro:content";
+import { publishedStandaloneStories, storyUrl } from "../../lib/stories";
+
+export async function getStaticPaths() {
+  const stories = await publishedStandaloneStories();
+  return stories.map((story,i) => ({
+    params: {slug: story.id},
+    props: {story, previous: stories[i-1], next: stories[i+1]},
+  }));
+}
+const { story, previous, next } = Astro.props;
+const { data } = story;
+const { Content } = await render(story);
+const minutes = Math.ceil((story.body ?? "").trim().split(/\s+/).length / 210);
+---
+<Base image="/og/stories.png" title={data.title} description={data.description} type="article">
+  <article>
+    <div class="meta"><a href="/stories/">Stories</a></div>
+    <h1>{data.title}</h1>
+    <p><em>{data.subtitle}</em></p>
+    <p class="meta">By Pavan T · {minutes} min read</p>
+    <div id="tools">
+      <button id="smaller" aria-label="Decrease text size">A−</button>
+      <button id="larger" aria-label="Increase text size">A+</button>
+      <button id="share" hidden>Share</button>
+      <button id="copy">Copy link</button>
+    </div>
+    <span id="feedback" role="status"></span>
+    <div id="progress" aria-hidden="true"></div>
+    <div class="prose" id="story"><Content /></div>
+    <p class="meta">-- Pavan T</p>
+    <nav aria-label="Story navigation">
+      {previous && <p><a href={storyUrl(previous)}>← {previous.data.title}</a></p>}
+      <a href="/stories/">Back to Stories</a>
+      {next && <p><a href={storyUrl(next)}>{next.data.title} →</a></p>}
+    </nav>
+  </article>
+</Base>
+<style>
+  #story {font-size:1.15rem;line-height:1.75;overflow-wrap:anywhere}
+  #story :global(p){font-size:inherit;line-height:inherit;margin:1em 0}
+  #story :global(hr){width:4rem;margin:2.4rem auto;border:none;border-top:2px solid var(--line)}
+  #tools{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:1rem 0;font: .94rem system-ui}
+  #tools button{background:var(--bg);color:var(--accent);border:1px solid var(--line);border-radius:.5rem;font:inherit;min-height:44px;padding:.45rem .7rem;cursor:pointer}
+  #tools button:hover{background:var(--accent-soft)}
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:20;pointer-events:none}
+</style>
+<script is:inline>
+  (() => {
+    const el = id => document.getElementById(id);
+    const story = el("story");
+    function progress() {
+      const rect = story.getBoundingClientRect();
+      const fraction = (innerHeight - rect.top) / rect.height;
+      el("progress").style.width = Math.min(100, Math.max(0, fraction * 100)) + "%";
+    }
+    let size = 115;
+    function resize(step) {
+      size = Math.max(95, Math.min(165, size + step));
+      story.style.fontSize = size / 100 + "rem";
+      progress();
+    }
+    el("larger").onclick = () => resize(10);
+    el("smaller").onclick = () => resize(-10);
+    const url = document.querySelector('link[rel="canonical"]').href;
+    el("copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(url); el("feedback").textContent = "Link copied."; }
+      catch { window.prompt("Copy this link", url); }
+    };
+    if (navigator.share) {
+      el("share").hidden = false;
+      el("share").onclick = () => navigator.share({title: document.title, url}).catch(() => {});
+    }
+    addEventListener("scroll", progress, {passive:true});
+    addEventListener("resize", progress);
+    progress();
+  })();
+</script>

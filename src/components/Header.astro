@@ -1,9 +1,16 @@
 ---
 import { nav, site } from "../config";
 import type { NavGroup, NavLink } from "../config";
+import { publishedStandaloneStories } from "../lib/stories";
+
+const hasStandaloneStories = (await publishedStandaloneStories()).length > 0;
+const visibleChildren = (item: NavGroup) => item.children.filter(child => child.href !== "/stories/" || hasStandaloneStories);
 
 const path = Astro.url.pathname;
+const isSeriesPath = path.startsWith("/stories/perfectly-human/") || path.startsWith("/stories/bobos-little-adventures/");
 const isCurrent = (href: string) =>
+  href === "/series/" ? path.startsWith("/series/") || isSeriesPath :
+  href === "/stories/" ? path.startsWith("/stories/") && !isSeriesPath :
   href.startsWith("/") && (path === href || path.startsWith(href));
 const isGroup = (item: NavLink | NavGroup): item is NavGroup =>
   "children" in item;
@@ -21,13 +28,13 @@ const isGroup = (item: NavLink | NavGroup): item is NavGroup =>
                 <details>
                   <summary
                     class:list={[
-                      { "is-current": item.children.some((c) => isCurrent(c.href)) },
+                      { "is-current": visibleChildren(item).some((c) => isCurrent(c.href)) },
                     ]}
                   >
                     {item.label}
                   </summary>
                   <ul class="nav-sub">
-                    {item.children.map((child) => (
+                    {visibleChildren(item).map((child) => (
                       <li>
                         <a
                           href={child.href}

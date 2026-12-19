@@ -1,19 +1,22 @@
 ---
 import Base from "../../layouts/Base.astro";
-import SeriesCards from "../../components/SeriesCards.astro";
-import { publishedStories, storyUrl } from "../../lib/stories";
-import boboEpisodes from "../../data/bobo-episodes.json";
-const latest = (await publishedStories()).at(-1);
-const bobo = boboEpisodes.at(-1);
+import { publishedStandaloneStories, storyUrl } from "../../lib/stories";
+const stories = await publishedStandaloneStories();
 ---
-<Base wide image="/og/stories.png" title="Stories" description="Short fiction and illustrated children's stories by Pavan T.">
+<Base wide image="/og/stories.png" title="Stories" description="Standalone short fiction by Pavan T.">
   <h1>Stories</h1>
-  <p class="meta">Short fiction by Pavan T</p>
-  <h2>Latest stories</h2>
-  <ul class="entries">
-    {latest && <li class="entry"><p class="meta">Perfectly Human</p><h3><a href={storyUrl(latest)}>{latest.data.title}</a></h3><p>{latest.data.description}</p></li>}
-    {bobo && <li class="entry"><p class="meta">Bobo's Little Adventures</p><h3><a href={`/stories/bobos-little-adventures/${bobo.slug}/`}>{bobo.title}</a></h3><p>{bobo.description}</p></li>}
-  </ul>
-  <h2><a href="/series/">Series</a></h2>
-  <SeriesCards />
+  {stories.length > 0 ? (
+    <ul class="entries">
+      {stories.slice().reverse().map(story => (
+        <li class="entry">
+          <h2><a href={storyUrl(story)}>{story.data.title}</a></h2>
+          <p>{story.data.description}</p>
+          <a href={storyUrl(story)}>Read the story →</a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No standalone stories have been published yet.</p>
+  )}
+  <p><a href="/series/">Explore the story series →</a></p>
 </Base>

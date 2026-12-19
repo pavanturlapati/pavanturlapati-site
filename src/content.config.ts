@@ -121,6 +121,8 @@ const stories = defineCollection({
     subtitle: z.string(),
     description: z.string().min(1),
     number: z.number().int().positive(),
+    // Existing stories belong to Perfectly Human unless explicitly marked standalone.
+    series: z.enum(["perfectly-human", "standalone"]).default("perfectly-human"),
     draft: z.boolean().default(false),
   }),
 });
