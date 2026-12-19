@@ -1,0 +1,53 @@
+name: Bobo Episode 01 LinkedIn launch
+on:
+  schedule:
+    # 08:00 America/New_York on December 24 (EST). The script also checks
+    # the exact approved year/date, so future annual occurrences cannot post.
+    - cron: "0 13 24 12 *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: bobo-episode-01-linkedin
+  cancel-in-progress: false
+jobs:
+  launch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Validate approved content (no publishing)
+        run: node scripts/series-linkedin.mjs --dry-run
+      - name: Publish approved December 24 release only
+        if: github.event_name == 'schedule'
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_TOKEN_EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
+          LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
+        run: |
+          set -euo pipefail
+          test "$(TZ=America/New_York date +%F)" = 2026-12-24 || exit 0
+          release=data/series-linkedin/bobo-episode-01.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/series-linkedin.mjs --prepare
+          test -f .series-linkedin/payload.json || exit 0
+          node scripts/series-linkedin.mjs --claim
+          git add "$release"
+          git commit -m "Claim approved Bobo Episode 01 LinkedIn release"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Never send without the durable claim in main.
+          node scripts/series-linkedin.mjs --publish
+          git add "$release"
+          git commit -m "Record Bobo Episode 01 LinkedIn publication"
+          git pull --rebase origin main
+          git push origin HEAD:main
