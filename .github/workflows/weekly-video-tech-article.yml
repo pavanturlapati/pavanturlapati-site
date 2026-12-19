@@ -1,0 +1,63 @@
+name: Weekly Mashup video tech article
+on:
+  schedule:
+    # December 23, 2026 at 08:00 EST. Exact date guard prevents repeat posts.
+    - cron: "0 13 23 12 *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: weekly-video-tech-article
+  cancel-in-progress: false
+jobs:
+  launch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: node scripts/tech-article-linkedin.mjs --dry-run
+      - name: Publish website article then share once
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_TOKEN_EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
+          LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION }}
+        run: |
+          set -euo pipefail
+          test "$(TZ=America/New_York date +%F)" = 2026-12-23 || exit 0
+          article=src/content/articles/automating-the-weekly-video-mashup.md
+          release=data/tech-linkedin/weekly-video-mashup.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/tech-article-linkedin.mjs --release
+          git add "$article"
+          if ! git diff --cached --quiet; then
+            npm ci
+            npm run build
+            git commit -m "Publish Weekly Mashup video technical article"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          gh workflow run deploy.yml --ref main
+          node scripts/tech-article-linkedin.mjs --claim
+          git add "$release"
+          git commit -m "Claim Wednesday tech article LinkedIn release"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          node scripts/tech-article-linkedin.mjs --publish
+          git add "$release" "$article"
+          git commit -m "Record technical article LinkedIn publication"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main

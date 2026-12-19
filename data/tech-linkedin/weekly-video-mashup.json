@@ -1,0 +1,8 @@
+{
+  "id": "weekly-video-mashup",
+  "date": "2026-12-23",
+  "status": "scheduled",
+  "article": "src/content/articles/automating-the-weekly-video-mashup.md",
+  "url": "https://pavanturlapati.com/articles/automating-the-weekly-video-mashup/",
+  "commentary": "I turned my weekly newsletter into an automated video.\n\nThe challenge wasn't just generating a voice or a set of slides. It was building a reliable system that could take the same published article, produce a consistent presentation, synchronize narration with captions and presenter movement, then publish the result.\n\nAs a quality engineer, the part that fascinated me most was validation: a video existing doesn't necessarily mean the workflow worked, and a successful YouTube upload doesn't prove that the LinkedIn post succeeded.\n\nI wrote about the architecture, the tools I used, and why I chose a combination of AI and deterministic software engineering rather than asking one model to generate everything.\n\nRead the article: https://pavanturlapati.com/articles/automating-the-weekly-video-mashup/\n\n#AI #Automation #QualityEngineering #SoftwareEngineering"
+}
