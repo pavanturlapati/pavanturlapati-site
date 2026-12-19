@@ -270,13 +270,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797577513,
       "opponent": "TheGoofRoof",
       "platformIds": {
-        "facebook": "2079290865990388"
+        "facebook": "2079290865990388",
+        "threads": "18388134715232050"
       },
       "result": "win",
       "selection": "selected",
