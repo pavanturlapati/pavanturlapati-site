@@ -1,15 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
+import SeriesCards from "../../components/SeriesCards.astro";
 import { publishedStories, storyUrl } from "../../lib/stories";
+import boboEpisodes from "../../data/bobo-episodes.json";
 const latest = (await publishedStories()).at(-1);
+const bobo = boboEpisodes.at(-1);
 ---
-<Base image="/og/stories.png" title="Stories" description="Short fiction by Pavan T. Explore Perfectly Human, a collection of family comedies.">
+<Base wide image="/og/stories.png" title="Stories" description="Short fiction and illustrated children's stories by Pavan T.">
   <h1>Stories</h1>
   <p class="meta">Short fiction by Pavan T</p>
-  <section class="home-section">
-    <h2><a href="/stories/perfectly-human/">Perfectly Human</a></h2>
-    <p>Funny little stories about the strange things we do.</p>
-    {latest && <p>Latest story · <a href={storyUrl(latest)}>{latest.data.title}</a></p>}
-    <a href="/stories/perfectly-human/">Explore the collection →</a>
-  </section>
+  <h2>Latest stories</h2>
+  <ul class="entries">
+    {latest && <li class="entry"><p class="meta">Perfectly Human</p><h3><a href={storyUrl(latest)}>{latest.data.title}</a></h3><p>{latest.data.description}</p></li>}
+    {bobo && <li class="entry"><p class="meta">Bobo's Little Adventures</p><h3><a href={`/stories/bobos-little-adventures/${bobo.slug}/`}>{bobo.title}</a></h3><p>{bobo.description}</p></li>}
+  </ul>
+  <h2><a href="/series/">Series</a></h2>
+  <SeriesCards />
 </Base>

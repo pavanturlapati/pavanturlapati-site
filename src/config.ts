@@ -91,6 +91,7 @@ export const nav: readonly (NavLink | NavGroup)[] = [
     { label: "Music videos", href: "/music/" },
     { label: "Animation", href: "/hobbies/animation/" },
     { label: "Stories", href: "/stories/" },
+    { label: "Series", href: "/series/" },
   ] },
   { label: "Beyond Work", children: [
     { label: "Chess", href: "/hobbies/chess/" },

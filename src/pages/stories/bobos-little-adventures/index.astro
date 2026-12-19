@@ -1,0 +1,35 @@
+---
+import Base from "../../../layouts/Base.astro";
+import episodes from "../../../data/bobo-episodes.json";
+---
+<Base title="Bobo's Little Adventures" description="Illustrated stories for ages 5–7 about kindness, curiosity and friendship. By Pavan T." image="/series-assets/bobo/episode-01/share.jpg">
+  <a href="/series/">← All series</a>
+  <h1>Bobo's Little Adventures</h1>
+  <p>Meet Bobo, a curious little robot who discovers the joy of friendship, kindness and caring for the world around him.</p>
+  <p class="meta">Illustrated stories for ages 5–7 · By Pavan T</p>
+  <ul class="episodes">
+    {episodes.map(episode => (
+      <li>
+        <a class="episode-card" href={`/stories/bobos-little-adventures/${episode.slug}/`}>
+          <img src={`/series-assets/bobo/episode-${String(episode.number).padStart(2,"0")}/00.webp`} alt={episode.coverAlt} width="1170" height="1280" loading="lazy" decoding="async" />
+          <div>
+            <small>Episode {String(episode.number).padStart(2,"0")}</small>
+            <h2>{episode.title}</h2>
+            <p>{episode.description}</p>
+            <span>Read the illustrated story →</span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+<style>
+.episodes { list-style:none; padding:0; margin:2rem 0; display:grid; gap:1rem; }
+.episode-card { display:grid; grid-template-columns:minmax(8rem, 12rem) 1fr; align-items:center; gap:1.4rem; border-radius:.75rem; border:1px solid var(--line); padding:1rem; text-decoration:none; color:var(--ink); }
+.episode-card img { display:block; width:100%; height:auto; border-radius:.4rem; }
+.episode-card h2 { margin:.35rem 0; font-size:1.5rem; }
+.episode-card small,.episode-card span { color:var(--accent); }
+.episode-card span { font-weight:650; }
+.episode-card:hover h2 { text-decoration:underline; }
+@media(max-width:36rem){ .episode-card { grid-template-columns:1fr; } .episode-card img { max-width:16rem; margin:auto; } }
+</style>

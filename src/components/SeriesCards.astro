@@ -1,0 +1,48 @@
+---
+const collections = [
+  {
+    title: "Perfectly Human",
+    image: "/series-assets/perfectly-human.webp",
+    alt: "Illustration of the Perfectly Human family around a coffee table.",
+    href: "/stories/perfectly-human/",
+    description: "Funny little stories about the strange things we do.",
+    audience: "Humor and reflection",
+    width: 600, height: 900,
+  },
+  {
+    title: "Bobo's Little Adventures",
+    image: "/series-assets/bobo/episode-01/00.webp",
+    alt: "Bobo the little robot with Sun, a flower and a butterfly.",
+    href: "/stories/bobos-little-adventures/",
+    description: "Illustrated adventures about kindness, curiosity and friendship.",
+    audience: "Illustrated stories · Ages 5–7",
+    width: 1170, height: 1280,
+  },
+];
+---
+<div class="series-grid">
+  {collections.map(collection => (
+    <a class="series-card" href={collection.href}>
+      <div class="series-art"><img src={collection.image} alt={collection.alt} width={collection.width} height={collection.height} loading="lazy" decoding="async" /></div>
+      <div class="series-copy">
+        <small>{collection.audience}</small>
+        <h3>{collection.title}</h3>
+        <p>{collection.description}</p>
+        <span>Explore the series →</span>
+      </div>
+    </a>
+  ))}
+</div>
+<style>
+  .series-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+  .series-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:.75rem; overflow:hidden; text-decoration:none; color:var(--ink); }
+  .series-art { background:var(--accent-soft); display:flex; justify-content:center; align-items:center; aspect-ratio:16/10; padding: .65rem; }
+  .series-art img { width:100%; height:100%; max-height:100%; object-fit:contain; display:block; }
+  .series-copy { display:flex; flex:1; flex-direction:column; padding:1.15rem; }
+  .series-copy h3 { font: bold 1.45rem/1.2 Georgia, serif; margin:.4rem 0; }
+  .series-copy small { color:var(--accent); font-size:.85rem; }
+  .series-copy p { font-weight:400; margin:.35rem 0 1rem; }
+  .series-copy span { margin-top:auto; color:var(--accent); font-weight:650; }
+  .series-card:hover h3,.series-card:focus-visible h3 { text-decoration:underline; }
+  @media(max-width:42rem){ .series-grid { grid-template-columns:1fr; } }
+</style>
