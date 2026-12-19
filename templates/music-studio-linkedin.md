@@ -32,12 +32,12 @@ https://www.instagram.com/dpt4u56/
 
 ## Weekly preparation and publication
 
-- Select a song by the Saturday planning checkpoint; confirm readiness by the Monday checkpoint. Retain the existing editorial calendar until Pavan confirms any change to day or timing.
+- Select a song by the Saturday planning checkpoint; confirm readiness by the Monday checkpoint. Music Studio is the Sunday evening LinkedIn slot, at 23:00 UTC (6 PM EST / 7 PM EDT). Saturday is preparation only; Friday remains Weekly Mashup video.
 - Check the official song title, artist/ownership, genre, long video and matching Short where available. Use the canonical links without tracking parameters. Never invent an unavailable link, detail, or release claim.
 - Vary the opening and feedback question to suit each song; keep the post identity, song links and subscription/Instagram calls to action consistent.
 - Use a concise LinkedIn post. Include relevant hashtags, not a fixed genre tag for all posts. Use approved art/video only if applicable, without new paid tools. Do not imply a track is newly released if it is an older selection.
 - Record the selected track, prepared post, approved release date/time, and publication status. Review spelling, links and accuracy before scheduling. Do not change the Weekly Mashup schedule or post time without Pavan's confirmation. A selected or prepared post is not a scheduled or published post.
-- Use the existing authorized LinkedIn publishing workflow when available. Verify the post receipt after publication; do not resend an uncertain post or reuse a prior song without approval. Dot tracks status, not public posting.
+- Use .github/workflows/sunday-music-studio-linkedin.yml and a dated, approved queue record in data/music-linkedin/. The release script verifies the approved content hash, allows at most one approved release per Sunday, and skips dates without an approved release. Verify the post receipt after publication; do not resend an uncertain post or reuse a prior song without approval. Dot tracks status, not public posting.
 - Keep incremental cost $0 unless Pavan approves otherwise.
 
 First selected song: Nach Le Sohniye — Punjabi Bhangra Dance Song. Full video: https://youtu.be/cttFZYP-IQE. Short supplied by Pavan: https://www.youtube.com/shorts/UKaukmP7OLw.
