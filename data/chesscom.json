@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 731,
+      "rating": 738,
       "best": 804,
-      "win": 1818,
+      "win": 1819,
       "loss": 1770,
       "draw": 124
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3811,
+  "totalGames": 3812,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2935,6 +2935,10 @@
     {
       "date": "2026-12-17",
       "rating": 731
+    },
+    {
+      "date": "2026-12-18",
+      "rating": 738
     }
   ],
   "openings": [
@@ -3020,6 +3024,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190006288144",
+      "endedAt": "2026-12-18T07:05:13.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 738,
+      "opponent": "TheGoofRoof",
+      "opponentRating": 700,
+      "opening": "Reti Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/189892569898",
       "endedAt": "2026-12-17T04:08:31.000Z",
@@ -3338,17 +3353,6 @@
       "opponent": "jomuj",
       "opponentRating": 783,
       "opening": "Philidor Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188665481554",
-      "endedAt": "2026-12-04T01:09:14.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 771,
-      "opponent": "Kuyako12",
-      "opponentRating": 776,
-      "opening": "Van Geet Opening"
     }
   ]
 }
