@@ -48,7 +48,7 @@ if (command === "--claim") {
   while (Date.now() < deadline) {
     try {
       const page = await fetch(item.url + "?cb=" + Date.now(), { signal: AbortSignal.timeout(20000) });
-      if (page.ok && new URL(page.url).hostname === "pavanturlapati.com" && (await page.text()).includes("Automated Video")) { live = true; break; }
+      if (page.ok && new URL(page.url).hostname === "pavanturlapati.com" && (await page.text()).includes(title)) { live = true; break; }
     } catch {}
     await new Promise(r => setTimeout(r,20000));
   }

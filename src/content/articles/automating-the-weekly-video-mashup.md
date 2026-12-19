@@ -1,119 +1,183 @@
 ---
-title: "I Turned My Weekly Newsletter Into an Automated Video. Here's How."
-description: "A practical look at building an automated video companion to Weekly Mashup, using a structured script, a local AI presenter, synchronized captions and a quality-controlled publishing pipeline."
+title: "It Is YOU, Yet It Is Not YOU: My First Step Toward a Digital Twin"
+description: "My first practical step toward a digital twin: an automated video presenter using my voice and likeness, with local AI and open-source software."
 date: 2026-12-23
 tags: ["technical", "ai", "quality"]
 draft: true
 ---
 
-Every Tuesday, I publish **Weekly Mashup**, a bulletin covering artificial intelligence, restaurant technology and software testing.
+Imagine an AI agent that thinks like you, acts like you, speaks in your voice and even looks like you.
 
-The original idea was simple: keep up with the developments that matter to me, and share them in a format people can read without having to visit a dozen different websites.
+**It is YOU, yet it is not YOU.**
 
-The next question was inevitable: **Could I turn the same weekly article into a video without having to record and edit a new presentation every week?**
+I wanted to build a solution around this concept. With AI at our fingertips, I began exploring different approaches with one key objective: keep the additional cost as close to $0 as possible.
 
-Not just a collection of pictures with a voice-over. I wanted a consistent presentation, my own voice, relevant slides, captions, and a way to publish the result through the channels I already use.
+After experimenting with different technologies, I am happy to share that my first implementation is working. And I have a published video demonstration to prove it.
 
-The result is an automated video companion to Weekly Mashup. This is how I approached it.
+The broader ambition is a digital extension of myself. My first step is a digital presenter that uses my voice and likeness to deliver content that I curate. It is not an autonomous replica of my thinking or personality, but it brings the idea a little closer to reality.
 
-[Watch the December 15 briefing on YouTube](https://www.youtube.com/watch?v=rfv3J22lEtE) · [Read the corresponding edition](/weekly/2026-12-15/)
+Curious about how I built it? Read on.
 
-## One source of content, two experiences
+**[Watch the working video example on YouTube](https://www.youtube.com/watch?v=rfv3J22lEtE)**
 
-I did not want a second AI system researching the same news and potentially arriving at different conclusions.
+## 1. Problem statement
 
-Instead, the published Tuesday article is the starting point for the Friday video. Readers get the fuller explanation and source links on my website. Viewers get a concise, narrated briefing.
+Writing and publishing an article is already a significant investment of time. Turning that article into a video requires another round of work: adapting the script, recording narration, preparing visuals, editing, synchronizing captions and publishing.
 
-| Tuesday | Friday |
-| --- | --- |
-| Collect, curate and publish the written edition | Adapt the same edition into a presentation |
-| Share a teaser on LinkedIn | Render the video and publish it to YouTube |
-| Keep the full source trail on the website | Link the video back to that edition and share it |
+I publish **Weekly Mashup**, a Tuesday briefing about artificial intelligence, restaurant technology and software testing. I wanted to make that same information accessible to people who prefer watching a video, without having to record a new presentation every week.
 
-Both formats lead to the same source of information. The video is a companion, not a replacement for the article.
+Could a system present my content using an AI-generated version of my own voice and an animated version of my likeness, while keeping the content, quality and publishing process under my control?
 
-## The architecture
+I wanted:
 
-Rather than asking a video-generation model to create an entire briefing from a prompt, I broke the workflow into small, independently testable steps.
+- A single source of editorial content, rather than a second round of independent AI research.
+- A consistent digital presenter, recognizable across weekly videos.
+- Narration, slides and captions that follow the same timeline.
+- Repeatable production without manual video editing for every episode.
+- A low-cost architecture using my existing computer and infrastructure.
+
+## 2. Approach
+
+I decided to separate the tasks that benefit from AI from those that traditional software engineering can perform reliably.
+
+AI assists with adapting the source content into a presentation script and generating speech. Conventional code handles rendering, timing, validation and distribution.
+
+Instead of asking a single AI model to generate a finished video, I treat the video as a composition of independently testable components. This allows me to replace one component without rebuilding the entire solution.
+
+The Tuesday article remains the source of truth. The Friday video is a companion to it, not a separate news report. The written edition retains the fuller context and source links; the video presents a concise briefing.
+
+## 3. Solution and architecture
+
+The solution combines a structured script, local speech synthesis, an animated visual presenter and deterministic video rendering.
 
 ```text
-Published weekly article
-        ↓
-Structured presentation script
-        ↓
-Narration and speech alignment
-        ↓
-Slides + animated presenter + captions
-        ↓
-Full-HD video and validation
-        ↓
-YouTube → Website → LinkedIn
+TUESDAY: Published Weekly Mashup article
+                    |
+                    v
+          Structured presentation script
+                    |
+      +-------------+----------------+
+      |                              |
+      v                              v
+  Voice synthesis               Scene / slide plan
+   (Pocket TTS)                      |
+      |                              |
+      v                              |
+  Audio track + script               |
+      |                              |
+      v                              |
+  Speech alignment                   |
+  (PocketSphinx)                     |
+      |                              |
+      v                              v
+  Shared timeline + scene / slide plan
+      |
+      +--> Timed slides (Pillow)
+      +--> Animated presenter (OpenCV)
+      +--> English captions (SRT)
+  
+  Audio + slides + presenter + captions
+                    |
+                    v
+           Full-HD video (FFmpeg)
+                    |
+                    v
+              Quality validation
+                    |
+                    v
+  FRIDAY: YouTube -> Website -> LinkedIn
 ```
 
-### 1. Build a structured script
+### Content preparation
 
-The presentation script organizes the material into scenes, including the spoken words, slide headlines and the sequence in which the points appear.
+The system adapts the published article into a structured presentation script. Each scene has spoken text, slide headlines and a defined sequence. This keeps the video anchored to the original content and makes editorial changes easier.
 
-The goal is not to read every paragraph aloud. It is to preserve the context and attribution while making the story approachable in a different medium.
+### Voice and visual identity
 
-This separation also means I can revise the presentation without rebuilding the research pipeline.
+Pocket TTS generates narration locally using an authorized reference of my own voice. The visual presenter uses my likeness and is animated using OpenCV and speech timing cues. It is not a live recording of me.
 
-### 2. Generate narration locally
+My voice reference and presenter assets are kept out of the public website repository. The regular video production workflow uses them locally. I disclose the synthetic narration when publishing the videos.
 
-I use an authorized reference of my own voice with a local speech generation model (Pocket TTS). The system produces narration for individual scenes.
+### Synchronization and rendering
 
-This is not a recording of me speaking live. It is synthesized speech based on my voice, and I disclose that when publishing the videos.
+The narration needs to match what viewers see. PocketSphinx helps align the spoken audio with the script, creating a shared timeline for the presenter, slide content and English captions. If exact alignment fails, the system records the fallback and estimates word timing rather than assuming that synchronization succeeded.
 
-Keeping the voice assets out of the public website repository is an intentional design choice. The regular presenter workflow reads them locally.
+Pillow creates slides, OpenCV animates the presenter, and FFmpeg composes these elements with the narration and subtitle track into a Full HD (1920 × 1080, 30 fps) MP4.
 
-### 3. Use one shared timeline
+### Quality validation
 
-It is easy to generate a voice track and a set of slides. Making them agree is harder.
+As a quality engineer, this is where the project gets particularly interesting for me.
 
-The audio is aligned to the spoken script, and a shared timeline controls the appearance of slide content, presenter movement and English captions. The presenter animation uses speech timing and visual cues rather than a new generative video model for every scene. When exact speech alignment fails, the timing stage records the fallback and estimates word timings. That makes the limitation visible instead of pretending every caption is perfectly synchronized.
+A generated file is not necessarily a good video. Before publishing, the pipeline checks:
 
-Python, Pillow, OpenCV and PocketSphinx help put these elements together. FFmpeg combines the narration, presenter, slides and subtitle track into a 1920 × 1080 video.
+- Resolution, expected frame count and audio duration.
+- Whether slide text fits the layout.
+- The existence of the English caption track, comparing captions extracted from the final MP4 with the generated SRT file.
+- Whether the finished video can be decoded successfully.
 
-### 4. Validate before publishing
+These checks verify structural integrity, not editorial accuracy or natural speech. Source verification, pronunciation and caption synchronization still benefit from human review. For the December 15 briefing, for example, a news item was left out of the video because its underlying filing could not be inspected.
 
-This is the part that interests me most as a quality engineer.
+### Publishing
 
-The existence of a video file does not necessarily mean the process worked. The renderer checks its expected 1920 × 1080 resolution, frame count, audio duration and English subtitle track. It extracts the captions from the finished MP4 and compares them with the generated SRT file, then decodes the video to catch rendering errors. The presentation code checks whether slide text fits.
+The Tuesday research and article workflow runs in GitHub Actions. The Friday presenter workflow is configured to run on my Windows computer using its local assets. After validation, the publishing sequence is designed to upload to YouTube, embed the video in the corresponding website edition and share it on LinkedIn.
 
-There are also editorial considerations that code cannot completely settle: whether the spoken summary accurately reflects the source, whether a number is missing important context, whether caption timing is accurate, or whether a pronunciation sounds natural. For the December 15 briefing, for example, a news item was excluded from the video because the underlying filing could not be inspected. I would rather leave out a detail than present it with unjustified confidence.
+A successful upload does not establish that every destination succeeded. Each publishing step needs its own confirmation to help prevent duplicate posts.
 
-Automation can verify structure and consistency. It does not replace judgment.
+The December 15 video is already available on YouTube and embedded in the [corresponding Weekly Mashup edition](/weekly/2026-12-15/). The separate Friday LinkedIn publication receipt was not verified at the time of writing, so the complete distribution handoff remains a point of ongoing validation.
 
-### 5. Keep distribution separate from production
+## 4. Alternatives and trade-offs
 
-The Tuesday article workflow runs on GitHub Actions. The Friday companion is configured to run on my Windows computer, where the voice and presenter assets are available.
+Here are the alternatives relevant to this design decision. This is a comparison of approaches, not a claim that I benchmarked each option.
 
-Once the video has been rendered and validated, the publishing workflow is designed to upload it to YouTube, embed it in the corresponding weekly article, deploy the website update and then share the video on LinkedIn.
+| Approach | Advantages | Trade-offs |
+| --- | --- | --- |
+| Record and edit manually | Natural expression; complete creative control | Repeated time and effort for every episode |
+| Hosted AI avatar/video service | Convenient integrated generation | Usage limits, potential recurring cost, less control over voice and likeness assets |
+| Fully generative video model | Creative, dynamic visuals | Consistency and precise timing can be harder to control; compute requirements may be substantial |
+| Local AI + deterministic rendering | Repeatable output, control of assets, modular implementation | Requires initial engineering, local compute and ongoing maintenance |
 
-Each destination has its own check. A successful YouTube upload does not prove that the LinkedIn post succeeded. A missing publication receipt must be investigated before retrying, because a retry can otherwise create duplicate content.
+I chose the fourth approach because it fits the requirements of a recurring technical briefing. If the goal were cinematic storytelling, I might make different decisions.
 
-The December 15 video is already available on YouTube and embedded in the corresponding website edition. When I drafted this article, its separate Friday LinkedIn publication receipt had not yet been verified. The video production workflow is operational, but I am continuing to validate the complete automated distribution and monitoring handoff.
+## 5. Advantages and limitations
 
-## Why I chose this approach
+The advantages are a reusable production pipeline, a consistent identity, control over personal voice and likeness assets, and lower dependence on commercial video-generation services. The same architecture can potentially support educational content, product demonstrations or other recurring updates.
 
-AI makes producing the narration and adapting the material easier. But I do not use AI for every decision.
+My objective is near-zero **additional software and video-generation subscription cost**, not zero economic cost. I use my existing computer and infrastructure; electricity, hardware, and any metered AI research usage remain relevant.
 
-A consistent visual template makes the video recognizable. Deterministic rendering gives me repeatable output. Individual stages make failures easier to diagnose. A recorded publication receipt gives me something more useful than a vague claim that the job ran successfully.
+The current presenter is not a complete digital twin. It does not independently replicate my judgment, personality or real-time expressions. The speech and visual movement can be improved, and the publishing handoff needs continued monitoring. I also believe that synthetic voice and likeness should only be used with authorization and clearly disclosed to audiences.
 
-Local rendering avoids a recurring per-video generation service, although compute, electricity and any metered AI usage for the research pipeline still have costs.
+## 6. Technology stack
 
-The design uses different tools for different responsibilities instead of relying on a single model for an entire finished video.
+| Technology | Responsibility |
+| --- | --- |
+| Python | Scene orchestration, rendering and validation |
+| Pocket TTS | Local speech synthesis using my voice reference |
+| PocketSphinx | Speech alignment and timing assistance |
+| Pillow | Slide generation and text layout |
+| OpenCV | Visual presenter animation and frame processing |
+| FFmpeg / ffprobe | Video composition, media inspection and decode checks |
+| GitHub Actions | Weekly article automation and website deployment |
+| Windows Task Scheduler | Local presenter production schedule |
+| YouTube and LinkedIn APIs | Video upload and social distribution |
 
-## The engineering lesson
+## 7. Summary and working example
 
-The biggest lesson for me is that automation is not simply about removing human effort. It is about identifying which steps require judgment and making the remaining steps reliable and repeatable.
+The first working implementation proves that a recurring written briefing can be transformed into a narrated presentation featuring my synthetic voice and an animated version of my likeness.
 
-The model can help write a script and generate a voice. Traditional software engineering controls timing, validation, rendering, scheduling and publication.
+The larger idea is not limited to video. It is about exploring how AI can extend our ability to communicate, while keeping the human in control of what is said and shared.
 
-If we treat every component as independently testable, we can improve the presentation without changing the research workflow, and improve the publishing workflow without changing our video renderer.
+- [Watch the video demonstration](https://www.youtube.com/watch?v=rfv3J22lEtE)
+- [Read the source article](/weekly/2026-12-15/)
+- [Explore the Weekly Mashup project](/projects/weekly-mashup/)
 
-That is the difference between generating a video and building a video production system.
+## 8. Let's exchange ideas
 
-I plan to continue improving the presenter, captions, source checks and delivery monitoring as the weekly editions grow.
+What started as an ambitious idea has become a working first step. I am excited to see what else we can build on top of it.
 
-You can explore the [Weekly Mashup archive](/weekly/) and [the original automated bulletin project](/projects/weekly-mashup/) here on my website.
+What other use cases do you see for this concept? Would you design the architecture differently? Are there technologies or approaches worth exploring that could bring us closer to this vision?
+
+If you have feedback, questions, suggestions or simply want to exchange ideas, please reach out or connect with me. I would love to hear from you.
+
+Let's learn and build together.
+
+— Pavan T
