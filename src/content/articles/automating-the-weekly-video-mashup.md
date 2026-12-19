@@ -64,13 +64,13 @@ I use an authorized reference of my own voice with a local speech generation mod
 
 This is not a recording of me speaking live. It is synthesized speech based on my voice, and I disclose that when publishing the videos.
 
-Keeping voice assets local is an intentional design choice. They are not part of the public website repository.
+Keeping the voice assets out of the public website repository is an intentional design choice. The regular presenter workflow reads them locally.
 
 ### 3. Use one shared timeline
 
 It is easy to generate a voice track and a set of slides. Making them agree is harder.
 
-The audio is aligned to the spoken script, and a shared timeline controls the appearance of slide content, presenter movement and English captions. The presenter animation uses speech timing and visual cues rather than a new generative video model for every scene.
+The audio is aligned to the spoken script, and a shared timeline controls the appearance of slide content, presenter movement and English captions. The presenter animation uses speech timing and visual cues rather than a new generative video model for every scene. When exact speech alignment fails, the timing stage records the fallback and estimates word timings. That makes the limitation visible instead of pretending every caption is perfectly synchronized.
 
 Python, Pillow, OpenCV and PocketSphinx help put these elements together. FFmpeg combines the narration, presenter, slides and subtitle track into a 1920 × 1080 video.
 
@@ -78,21 +78,21 @@ Python, Pillow, OpenCV and PocketSphinx help put these elements together. FFmpeg
 
 This is the part that interests me most as a quality engineer.
 
-The existence of a video file does not necessarily mean the process worked. The renderer checks its expected resolution, frame count, audio duration and English captions. The presentation code checks whether slide text fits.
+The existence of a video file does not necessarily mean the process worked. The renderer checks its expected 1920 × 1080 resolution, frame count, audio duration and English subtitle track. It extracts the captions from the finished MP4 and compares them with the generated SRT file, then decodes the video to catch rendering errors. The presentation code checks whether slide text fits.
 
-There are also editorial considerations that code cannot completely settle: whether the spoken summary accurately reflects the source, whether a number is missing important context, or whether a pronunciation sounds natural.
+There are also editorial considerations that code cannot completely settle: whether the spoken summary accurately reflects the source, whether a number is missing important context, whether caption timing is accurate, or whether a pronunciation sounds natural. For the December 15 briefing, for example, a news item was excluded from the video because the underlying filing could not be inspected. I would rather leave out a detail than present it with unjustified confidence.
 
 Automation can verify structure and consistency. It does not replace judgment.
 
 ### 5. Keep distribution separate from production
 
-The Tuesday article workflow runs on GitHub Actions. The planned Friday companion runs on my Windows computer, where the voice and presenter assets are available.
+The Tuesday article workflow runs on GitHub Actions. The Friday companion is configured to run on my Windows computer, where the voice and presenter assets are available.
 
-Once the video has been rendered and validated, the publishing workflow uploads it to YouTube, embeds it in the corresponding weekly article, deploys the website update and sends the video promotion to LinkedIn.
+Once the video has been rendered and validated, the publishing workflow is designed to upload it to YouTube, embed it in the corresponding weekly article, deploy the website update and then share the video on LinkedIn.
 
 Each destination has its own check. A successful YouTube upload does not prove that the LinkedIn post succeeded. A missing publication receipt must be investigated before retrying, because a retry can otherwise create duplicate content.
 
-The December 15 edition already has an available video. I am continuing to validate the reliability of the end-to-end publishing handoff, including the separate Friday LinkedIn receipt.
+The December 15 video is already available on YouTube and embedded in the corresponding website edition. When I drafted this article, its separate Friday LinkedIn publication receipt had not yet been verified. The video production workflow is operational, but I am continuing to validate the complete automated distribution and monitoring handoff.
 
 ## Why I chose this approach
 
