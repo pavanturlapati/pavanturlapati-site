@@ -299,13 +299,16 @@
         "threads": "18216286456366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797658410,
       "opponent": "thijodass",
+      "platformIds": {
+        "facebook": "2075527916485143"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
