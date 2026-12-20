@@ -331,13 +331,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797688068,
       "opponent": "only_fedee",
       "platformIds": {
-        "facebook": "1031252306667461"
+        "facebook": "1031252306667461",
+        "threads": "18112036424356910"
       },
       "result": "loss",
       "selection": "selected",
