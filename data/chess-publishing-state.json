@@ -297,10 +297,19 @@
         "facebook": "pending",
         "instagram": "pending",
         "threads": "pending",
-        "youtube": "pending"
+        "youtube": "uncertain"
       },
       "ended": 1797658410,
+      "opponent": "thijodass",
+      "result": "win",
       "selection": "selected",
+      "storyHook": {
+        "headline": "How I Won",
+        "kind": "Opponent mistake",
+        "move": "Bb2?",
+        "ply": 27,
+        "title": "\ud83d\ude0e How I Won \u2014 Bb2?"
+      },
       "url": "https://www.chess.com/game/live/190103624926"
     },
     "live:190136340906": {
