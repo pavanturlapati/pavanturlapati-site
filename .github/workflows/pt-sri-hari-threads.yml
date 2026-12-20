@@ -1,0 +1,135 @@
+name: PT Music Sri Hari Threads
+on:
+  workflow_dispatch:
+    inputs:
+      clip:
+        description: Reviewed Sri Hari video
+        type: choice
+        required: true
+        options: [short, short2, short3]
+      mode:
+        description: Check or publish the approved Sri Hari Short
+        type: choice
+        default: check
+        options: [check, publish]
+permissions:
+  contents: read
+concurrency:
+  group: sri-hari-nee-pada-sannidhi-chalada-threads-once
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.actor == 'pavanturlapati' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/chess-replay
+      - name: Direct Threads API
+        env:
+          CLIP: ${{ inputs.clip }}
+          MODE: ${{ inputs.mode }}
+          THREADS_ACCOUNT_ID: ${{ secrets.THREADS_ACCOUNT_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          STAGED_URL: ${{ inputs.mode == 'publish' && secrets.PT_SRI_HARI_TEMP_VIDEO || '' }}
+        run: |
+          python3 -B - <<'PY'
+          import sys, os, hashlib, json
+          from pathlib import Path
+          source = Path("scripts/chess-replay/meta.py").read_bytes()
+          if hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest() != '1af56389c16f76662a410f64808655e3b2537c5b':
+              sys.exit("Chess adapter changed. Review first.")
+          sys.path.insert(0,"scripts/chess-replay")
+          from meta import Meta
+          def existing(api, item):
+              cursor = None
+              seen = set()
+              while True:
+                  params = {"fields":"id,text,permalink,media_type","limit":50}
+                  if cursor:
+                      params["after"] = cursor
+                  page = api.api(api.id + "/threads", params)
+                  for post in page["data"]:
+                      body = (post.get("text") or "").casefold()
+                      if any(part.casefold() in body for part in (item["title"], item["roman"],
+                              item["youtube"], item["text"].splitlines()[0].strip(" ❤️"))):
+                          return post
+                  paging = page.get("paging", {})
+                  if not paging.get("next"):
+                      return None
+                  cursor = paging.get("cursors", {}).get("after")
+                  if not cursor or cursor in seen:
+                      raise RuntimeError("Incomplete Threads inventory")
+                  seen.add(cursor)
+
+          def publish(api, item, url, record):
+              api.preflight()
+              match = existing(api, item)
+              if match:
+                  record("HOLD_EXISTING", match.get("permalink",""))
+                  return
+              if not url:
+                  record("CHECK_CLEAR", "")
+                  return
+              from urllib.parse import urlparse
+              from urllib.request import urlopen
+              import hashlib
+              import time
+              p = urlparse(url)
+              if (p.scheme != "https" or not (p.hostname or "").endswith(".r2.cloudflarestorage.com")
+                      or not p.path.endswith(".mp4") or not p.query):
+                  raise RuntimeError("Expected signed R2 media")
+              with urlopen(url,timeout=60) as response:
+                  if hashlib.file_digest(response,"sha256").hexdigest()!=item["sha"]:
+                      raise RuntimeError("Staged video mismatch")
+              # Use the chess transport but repeat the cross-post check after ingestion.
+              api.preflight()
+              record("CREATING","")
+              cid = str(api.api(api.id+"/threads",{"media_type":"VIDEO","video_url":url,
+                                                   "text":item["text"]},True)["id"])
+              if not cid.isdecimal():
+                  raise RuntimeError("Invalid container")
+              record("CONTAINER",cid)
+              api.wait_container(cid)
+              match = existing(api,item)
+              if match:
+                  record("HOLD_EXISTING",match.get("permalink",""))
+                  return
+              record("PUBLISH_STARTED",cid)
+              mid = str(api.api(api.id+"/threads_publish",{"creation_id":cid},True)["id"])
+              if not mid.isdecimal():
+                  raise RuntimeError("Invalid media ID")
+              record("PUBLISHED",mid)
+              for _ in range(8):
+                  post = api.api(mid,{"fields":"id,username,text,permalink,media_type"})
+                  link = post.get("permalink","")
+                  if (str(post["id"])==mid and post["username"].casefold()=="dpt4u56"
+                          and post["media_type"]=="VIDEO" and item["title"] in post.get("text","")
+                          and urlparse(link).hostname in ("www.threads.net","www.threads.com","threads.net","threads.com")
+                          and "/@dpt4u56/post/" in link):
+                      record("VERIFIED",link)
+                      return
+                  time.sleep(5)
+              raise RuntimeError("Check published post before any retry")
+
+          item=json.loads('{"short": {"sha": "aaa2bfae68e606891ec2a527d5597c42101eada5005a0d30d39a32ccb05cf409", "text": "Complete Surrender \\u2022 Sri Hari\\n\\u0c28\\u0c40 \\u0c26\\u0c3e\\u0c38\\u0c41\\u0c32 \\u0c1a\\u0c46\\u0c02\\u0c24\\u0c28\\u0c41 \\u0c28\\u0c3f\\u0c32\\u0c41\\u0c2a\\u0c41\\u0c2e\\u0c2f\\u0c4d\\u0c2f\\u0c3e \\ud83d\\ude4f\\nIf I cannot be near You, keep me near those who serve You.\\n\\nWhich line of this prayer stays with you? Full song\\nhttps://www.youtube.com/watch?v=3xMigUI4zRQ\\n\\n\\u00a9 Pavan T \\u2022 AI-assisted music and artwork\\nSubscribe for more music\\nhttps://www.youtube.com/@ptmusic56", "title": "Complete Surrender", "roman": "\\u0c28\\u0c40 \\u0c26\\u0c3e\\u0c38\\u0c41\\u0c32 \\u0c1a\\u0c46\\u0c02\\u0c24\\u0c28", "youtube": "Complete Surrender \\u2022 Sri Hari"}, "short2": {"sha": "0e1b9c2ddd325ce23c1753cddfbe93753a709084c76fb24e0d6c63a0e91d0536", "text": "A Flower\\u2019s Prayer \\u2022 Sri Hari\\n\\u0c35\\u0c3f\\u0c15\\u0c38\\u0c3f\\u0c02\\u0c1a\\u0c41\\u0c1f\\u0c2f\\u0c41 \\u0c35\\u0c3e\\u0c21\\u0c41\\u0c1f\\u0c2f\\u0c41 \\u0c28\\u0c40 \\u0c1a\\u0c46\\u0c02\\u0c24\\u2026 \\ud83c\\udf3c\\nA flower lives for a day. What if it spent that day at Sri Hari\\u2019s feet?\\n\\nWhich line of this prayer stays with you? Full song\\nhttps://www.youtube.com/watch?v=3xMigUI4zRQ\\n\\n\\u00a9 Pavan T \\u2022 AI-assisted music and artwork\\nSubscribe for more music\\nhttps://www.youtube.com/@ptmusic56", "title": "A Flower\\u2019s Prayer", "roman": "\\u0c35\\u0c3f\\u0c15\\u0c38\\u0c3f\\u0c02\\u0c1a\\u0c41\\u0c1f\\u0c2f\\u0c41 \\u0c35\\u0c3e", "youtube": "A Flower\\u2019s Prayer \\u2022 Sri Hari"}, "short3": {"sha": "ffee70789f73d9aec5df9fe78c3340c6826a823d36fec8a1bd9bcbc3e4589d1b", "text": "Beyond Liberation \\u2022 Sri Hari\\n\\u0c28\\u0c40 \\u0c38\\u0c28\\u0c4d\\u0c28\\u0c3f\\u0c27\\u0c3f \\u0c32\\u0c47\\u0c28\\u0c3f \\u0c2e\\u0c4b\\u0c15\\u0c4d\\u0c37\\u0c02\\u0c2c\\u0c47\\u0c32\\u2026 \\ud83d\\ude4f\\nWhat is liberation without Your presence?\\n\\nWhich line of this prayer stays with you? Full song\\nhttps://www.youtube.com/watch?v=3xMigUI4zRQ\\n\\n\\u00a9 Pavan T \\u2022 AI-assisted music and artwork\\nSubscribe for more music\\nhttps://www.youtube.com/@ptmusic56", "title": "Beyond Liberation", "roman": "\\u0c28\\u0c40 \\u0c38\\u0c28\\u0c4d\\u0c28\\u0c3f\\u0c27\\u0c3f \\u0c32\\u0c47\\u0c28", "youtube": "Beyond Liberation \\u2022 Sri Hari"}}')
+
+          def record(event, value):
+              if event in ("HOLD_EXISTING","VERIFIED") and value.startswith(("https://www.threads.","https://threads.")):
+                  print(event, value.split("?")[0].splitlines()[0], flush=True)
+              else:
+                  print(event, value if value.isdecimal() else "", flush=True)
+
+          item = item[os.environ["CLIP"]]
+          url = os.environ.get("STAGED_URL","")
+          if os.environ["MODE"]=="publish" and not url:
+              sys.exit("No staged video")
+          try:
+              publish(Meta("threads"),item,url,record)
+          except Exception as exc:
+              message = str(exc)
+              safe = message if message.startswith(("Meta HTTP ","Account mismatch","Unexpected account name","Container requires reconciliation","Staged video mismatch","Invalid object ID")) else type(exc).__name__
+              sys.exit("STOPPED " + safe)
+          PY
