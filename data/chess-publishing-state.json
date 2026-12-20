@@ -329,13 +329,16 @@
         "threads": "18216286492366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797688068,
       "opponent": "only_fedee",
+      "platformIds": {
+        "facebook": "1031252306667461"
+      },
       "result": "loss",
       "selection": "selected",
       "storyHook": {
