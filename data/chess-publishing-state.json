@@ -324,13 +324,22 @@
     },
     "live:190136340906": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797688068,
+      "opponent": "only_fedee",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "Why I Lost",
+        "kind": "My blunder",
+        "move": "Rc1??",
+        "ply": 31,
+        "title": "\ud83d\ude29 Why I Lost \u2014 Rc1??"
+      },
       "url": "https://www.chess.com/game/live/190136340906"
     }
   },
