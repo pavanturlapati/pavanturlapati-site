@@ -7,8 +7,8 @@
     "rapid": {
       "rating": 738,
       "best": 804,
-      "win": 1819,
-      "loss": 1770,
+      "win": 1820,
+      "loss": 1771,
       "draw": 124
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3812,
+  "totalGames": 3814,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2939,6 +2939,10 @@
     {
       "date": "2026-12-18",
       "rating": 738
+    },
+    {
+      "date": "2026-12-19",
+      "rating": 738
     }
   ],
   "openings": [
@@ -2953,9 +2957,9 @@
     {
       "name": "Scandinavian Defense",
       "color": "white",
-      "games": 233,
+      "games": 234,
       "win": 119,
-      "loss": 106,
+      "loss": 107,
       "draw": 8
     },
     {
@@ -3024,6 +3028,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190136340906",
+      "endedAt": "2026-12-19T13:47:48.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 738,
+      "opponent": "only_fedee",
+      "opponentRating": 765,
+      "opening": "Scandinavian Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190103624926",
+      "endedAt": "2026-12-19T05:33:30.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 746,
+      "opponent": "thijodass",
+      "opponentRating": 732,
+      "opening": "Van t Kruijs Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/190006288144",
       "endedAt": "2026-12-18T07:05:13.000Z",
@@ -3331,28 +3357,6 @@
       "opponent": "pppawn69",
       "opponentRating": 812,
       "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188795848762",
-      "endedAt": "2026-12-05T14:52:40.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 787,
-      "opponent": "agustusnand",
-      "opponentRating": 757,
-      "opening": "Caro Kann Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188668071882",
-      "endedAt": "2026-12-04T02:12:33.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 779,
-      "opponent": "jomuj",
-      "opponentRating": 783,
-      "opening": "Philidor Defense"
     }
   ]
 }
