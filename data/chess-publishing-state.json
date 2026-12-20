@@ -301,13 +301,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797658410,
       "opponent": "thijodass",
       "platformIds": {
-        "facebook": "2075527916485143"
+        "facebook": "2075527916485143",
+        "threads": "17964904632268974"
       },
       "result": "win",
       "selection": "selected",
