@@ -297,7 +297,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797658410,
       "opponent": "thijodass",
@@ -310,7 +310,8 @@
         "ply": 27,
         "title": "\ud83d\ude0e How I Won \u2014 Bb2?"
       },
-      "url": "https://www.chess.com/game/live/190103624926"
+      "url": "https://www.chess.com/game/live/190103624926",
+      "videoId": "FQx06p8eC4w"
     },
     "live:190136340906": {
       "destinations": {
