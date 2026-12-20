@@ -331,7 +331,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797688068,
       "opponent": "only_fedee",
@@ -344,7 +344,8 @@
         "ply": 31,
         "title": "\ud83d\ude29 Why I Lost \u2014 Rc1??"
       },
-      "url": "https://www.chess.com/game/live/190136340906"
+      "url": "https://www.chess.com/game/live/190136340906",
+      "videoId": "oz9KHFVseX4"
     }
   },
   "version": 1,
