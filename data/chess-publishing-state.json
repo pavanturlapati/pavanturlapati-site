@@ -385,13 +385,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797801179,
       "opponent": "Thomsass32",
       "platformIds": {
-        "facebook": "1924233909009768"
+        "facebook": "1924233909009768",
+        "threads": "17913890904597945"
       },
       "result": "loss",
       "selection": "selected",
