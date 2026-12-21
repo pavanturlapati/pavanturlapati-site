@@ -1,8 +1,5 @@
 name: Sunday Music Studio LinkedIn
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/sunday-music-studio-linkedin.yml']
   schedule:
     # Every Sunday evening: 18:00 EST / 19:00 EDT (23:00 UTC).
     # Only a record approved for the exact New York date is eligible.
@@ -29,7 +26,7 @@ jobs:
       - name: Validate music release records
         run: node scripts/music-studio-linkedin.mjs --dry-run
       - name: Publish only the approved Sunday release
-        if: github.event_name == 'schedule' || (github.event_name == 'push' && github.event.head_commit.message == 'Run approved December 20 Music Studio release once')
+        if: github.event_name == 'schedule'
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
@@ -39,7 +36,6 @@ jobs:
           set -euo pipefail
           release="$(node scripts/music-studio-linkedin.mjs --select)"
           if [ -z "$release" ]; then echo "No approved release today"; exit 0; fi
-          if [ "$GITHUB_EVENT_NAME" = push ]; then test "$release" = "data/music-linkedin/nach-le-sohniye.json"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           node scripts/music-studio-linkedin.mjs --claim "$release"
