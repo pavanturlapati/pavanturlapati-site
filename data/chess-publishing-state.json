@@ -381,7 +381,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797801179,
       "opponent": "Thomsass32",
@@ -394,7 +394,8 @@
         "ply": 47,
         "title": "\ud83e\udd2f From Winning to Losing \u2014 Bd2??"
       },
-      "url": "https://www.chess.com/game/live/190279270064"
+      "url": "https://www.chess.com/game/live/190279270064",
+      "videoId": "y6zErLjgEyE"
     },
     "live:190301342052": {
       "destinations": {
