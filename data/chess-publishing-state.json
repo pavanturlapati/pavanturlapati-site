@@ -381,10 +381,19 @@
         "facebook": "pending",
         "instagram": "pending",
         "threads": "pending",
-        "youtube": "pending"
+        "youtube": "uncertain"
       },
       "ended": 1797801179,
+      "opponent": "Thomsass32",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "From Winning to Losing",
+        "kind": "My blunder",
+        "move": "Bd2??",
+        "ply": 47,
+        "title": "\ud83e\udd2f From Winning to Losing \u2014 Bd2??"
+      },
       "url": "https://www.chess.com/game/live/190279270064"
     },
     "live:190301342052": {
