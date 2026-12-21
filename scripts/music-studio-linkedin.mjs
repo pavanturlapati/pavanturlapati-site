@@ -12,7 +12,7 @@ const validPath = path => /^data\/music-linkedin\/[a-z0-9][a-z0-9-]*\.json$/.tes
 const validate = (path,item) => {
   if (!validPath(path) || path!==dir+"/"+item.id+".json" || !["pending_schedule","scheduled","sending","published"].includes(item.status)) throw Error("Invalid music release record");
   if (item.template!=="templates/music-studio-linkedin.md" || !item.title || !item.commentary || item.commentary.length>3000 || !item.commentary.includes(item.title)) throw Error("Invalid music release content");
-  if (item.channel!=="https://www.youtube.com/@ptmusic56" || item.instagram!=="https://www.instagram.com/dpt4u56/" || !/^https:\/\/(youtu\.be\/[A-Za-z0-9_-]{11}|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11})$/.test(item.fullVideo) || (item.short && !/^https:\/\/www\.youtube\.com\/shorts\/[A-Za-z0-9_-]{11}$/.test(item.short))) throw Error("Invalid music destination links");
+  if (!["https://www.youtube.com/@ptmusic56","https://youtube.com/@ptmusic56"].includes(item.channel) || (item.instagram !== undefined && item.instagram!=="https://www.instagram.com/dpt4u56/") || !/^https:\/\/(youtu\.be\/[A-Za-z0-9_-]{11}|www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11})$/.test(item.fullVideo) || (item.short && !/^https:\/\/www\.youtube\.com\/shorts\/[A-Za-z0-9_-]{11}$/.test(item.short))) throw Error("Invalid music destination links");
   for (const k of links) if (item[k] && !item.commentary.includes(item[k])) throw Error("Missing approved link: "+k);
   if (item.status!=="pending_schedule") {
     if (!isSunday(item.date) || !item.approval || item.approvedContentSha256!==contentHash(item)) throw Error("Music release must be dated for a Sunday and approved in its current version: "+path);
