@@ -413,13 +413,16 @@
         "threads": "18216396346366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797824254,
       "opponent": "ticklemon",
+      "platformIds": {
+        "facebook": "1516188513772985"
+      },
       "result": "loss",
       "selection": "selected",
       "storyHook": {
