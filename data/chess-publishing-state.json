@@ -415,7 +415,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797824254,
       "opponent": "ticklemon",
@@ -428,7 +428,8 @@
         "ply": 24,
         "title": "\ud83d\ude29 Why I Lost \u2014 e5??"
       },
-      "url": "https://www.chess.com/game/live/190301342052"
+      "url": "https://www.chess.com/game/live/190301342052",
+      "videoId": "FLXowCPzCOQ"
     }
   },
   "version": 1,
