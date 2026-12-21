@@ -415,14 +415,15 @@
       "destinations": {
         "facebook": "published",
         "instagram": "published",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797824254,
       "opponent": "ticklemon",
       "platformIds": {
         "facebook": "1516188513772985",
-        "instagram": "17955573768054884"
+        "instagram": "17955573768054884",
+        "threads": "18114749780188502"
       },
       "result": "loss",
       "selection": "selected",
