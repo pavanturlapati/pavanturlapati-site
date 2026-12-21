@@ -5,11 +5,11 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 738,
+      "rating": 730,
       "best": 804,
-      "win": 1820,
-      "loss": 1771,
-      "draw": 124
+      "win": 1822,
+      "loss": 1774,
+      "draw": 125
     },
     "blitz": {
       "rating": 151,
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3814,
+  "totalGames": 3820,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2943,6 +2943,14 @@
     {
       "date": "2026-12-19",
       "rating": 738
+    },
+    {
+      "date": "2026-12-20",
+      "rating": 738
+    },
+    {
+      "date": "2026-12-21",
+      "rating": 730
     }
   ],
   "openings": [
@@ -2957,10 +2965,10 @@
     {
       "name": "Scandinavian Defense",
       "color": "white",
-      "games": 234,
+      "games": 235,
       "win": 119,
       "loss": 107,
-      "draw": 8
+      "draw": 9
     },
     {
       "name": "Center Game",
@@ -2997,9 +3005,9 @@
     {
       "name": "Nimzowitsch Defense",
       "color": "black",
-      "games": 321,
+      "games": 322,
       "win": 156,
-      "loss": 156,
+      "loss": 157,
       "draw": 9
     },
     {
@@ -3021,13 +3029,79 @@
     {
       "name": "Indian Game",
       "color": "black",
-      "games": 106,
-      "win": 42,
+      "games": 107,
+      "win": 43,
       "loss": 55,
       "draw": 9
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190301342052",
+      "endedAt": "2026-12-21T03:37:34.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 730,
+      "opponent": "ticklemon",
+      "opponentRating": 754,
+      "opening": "Nimzowitsch Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190279270064",
+      "endedAt": "2026-12-20T21:12:59.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 738,
+      "opponent": "Thomsass32",
+      "opponentRating": 742,
+      "opening": "Colle System"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190278852970",
+      "endedAt": "2026-12-20T21:05:28.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 746,
+      "opponent": "Christianskallebaek",
+      "opponentRating": 709,
+      "opening": "Petrovs Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190278257410",
+      "endedAt": "2026-12-20T20:59:27.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 738,
+      "opponent": "Edi682",
+      "opponentRating": 715,
+      "opening": "Indian Game"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190247677250",
+      "endedAt": "2026-12-20T15:27:35.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "draw",
+      "rating": 730,
+      "opponent": "franzlaz",
+      "opponentRating": 740,
+      "opening": "Scandinavian Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190243266742",
+      "endedAt": "2026-12-20T14:45:08.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 730,
+      "opponent": "ARk-0707",
+      "opponentRating": 764,
+      "opening": "Italian Game"
+    },
     {
       "url": "https://www.chess.com/game/live/190136340906",
       "endedAt": "2026-12-19T13:47:48.000Z",
@@ -3291,72 +3365,6 @@
       "opponent": "mfeldkamp",
       "opponentRating": 744,
       "opening": "Richter Veresov Attack"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189018524426",
-      "endedAt": "2026-12-08T05:20:13.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 747,
-      "opponent": "begginerbots",
-      "opponentRating": 771,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188931837498",
-      "endedAt": "2026-12-07T06:03:05.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 755,
-      "opponent": "tallesbarbosa2",
-      "opponentRating": 780,
-      "opening": "Italian Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188920620954",
-      "endedAt": "2026-12-07T01:26:35.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 763,
-      "opponent": "hardcandy777",
-      "opponentRating": 786,
-      "opening": "Colle System"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188873930482",
-      "endedAt": "2026-12-06T13:39:44.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "draw",
-      "rating": 771,
-      "opponent": "Yuzi_bhai_1234",
-      "opponentRating": 789,
-      "opening": "Four Knights Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188844877786",
-      "endedAt": "2026-12-06T04:44:07.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 771,
-      "opponent": "el_gamborimbo",
-      "opponentRating": 773,
-      "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/188802996222",
-      "endedAt": "2026-12-05T16:26:16.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 779,
-      "opponent": "pppawn69",
-      "opponentRating": 812,
-      "opening": "Queens Pawn Opening"
     }
   ]
 }
