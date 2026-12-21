@@ -408,13 +408,22 @@
     },
     "live:190301342052": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797824254,
+      "opponent": "ticklemon",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "Why I Lost",
+        "kind": "My blunder",
+        "move": "e5??",
+        "ply": 24,
+        "title": "\ud83d\ude29 Why I Lost \u2014 e5??"
+      },
       "url": "https://www.chess.com/game/live/190301342052"
     }
   },
