@@ -469,13 +469,22 @@
     },
     "live:190408574802": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797914637,
+      "opponent": "eslamadel12345679",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "Why I Lost",
+        "kind": "My blunder",
+        "move": "Bg5??",
+        "ply": 15,
+        "title": "\ud83d\ude29 Why I Lost \u2014 Bg5??"
+      },
       "url": "https://www.chess.com/game/live/190408574802"
     }
   },
