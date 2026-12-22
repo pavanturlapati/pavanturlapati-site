@@ -9,7 +9,15 @@ export const site = "https://pavanturlapati.com";
 const read = path => readFileSync(path, "utf8");
 const data = name => JSON.parse(read("data/" + name + ".json"));
 const git = args => execFileSync("git", args, {encoding:"utf8"}).trim();
-const files = dir => readdirSync(dir).filter(f => f.endsWith(".md"));
+function files(dir, { optional = false } = {}) {
+  try {
+    return readdirSync(dir).filter(f => f.endsWith(".md"));
+  } catch (error) {
+    // Git omits empty content collections from a fresh checkout.
+    if (optional && error.code === "ENOENT") return [];
+    throw error;
+  }
+}
 export const safe = s => String(s).replace(/[\r\n<>[\]\x60*_\\]/g," ").replace(/\s+/g," ").trim();
 export function link(title, url) {
   const parsed = new URL(url);
@@ -85,7 +93,7 @@ export function activity(collected, seen) {
   const paths={projects:"projects",articles:"articles",journal:"journal",animation:"hobbies/animation",stories:"stories/perfectly-human",notes:"opinion"};
   for (const [key,route] of Object.entries(paths)) {
     const dir="src/content/"+key;
-    for(const f of files(dir)) {
+    for(const f of files(dir, { optional: true })) {
       const path=dir+"/"+f;
       const {frontmatter:m}=parseFrontmatter(read(path));
       if(m.draft || !m.title) continue;
