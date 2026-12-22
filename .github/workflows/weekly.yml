@@ -4,8 +4,12 @@ on:
     - cron: "0 11 * * 2"
   workflow_dispatch:
     inputs:
+      publish_today:
+        description: "Publish today's Tuesday edition to the website and LinkedIn. Leave both fields below blank."
+        type: boolean
+        default: false
       share_date:
-        description: "Leave blank for a draft. Enter an already published YYYY-MM-DD to share it on LinkedIn."
+        description: "For an existing issue only. Enter an already published YYYY-MM-DD to share it on LinkedIn."
         required: false
         type: string
       video_id:
@@ -25,6 +29,9 @@ jobs:
       contents: read
       id-token: write
     steps:
+      - name: Check Tuesday publication date
+        if: inputs.publish_today
+        run: test "$(TZ=America/New_York date +%u)" = 2
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -56,15 +63,15 @@ jobs:
     needs: draft
     if: >-
       ${{ always() && !cancelled() && github.ref == 'refs/heads/main' &&
-      ((github.event_name == 'schedule' && needs.draft.result == 'success') ||
-      (github.event_name == 'workflow_dispatch' && inputs.share_date != '')) }}
+      (((github.event_name == 'schedule' || inputs.publish_today) && needs.draft.result == 'success') ||
+      (github.event_name == 'workflow_dispatch' && !inputs.publish_today && inputs.share_date != '')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: write
     env:
       VIDEO: ${{ inputs.video_id }}
-      SCHEDULED: ${{ github.event_name == 'schedule' }}
+      SCHEDULED: ${{ github.event_name == 'schedule' || inputs.publish_today }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -74,7 +81,7 @@ jobs:
           node-version: 24
           cache: npm
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'schedule'
+        if: env.SCHEDULED == 'true'
         with:
           name: weekly-review
           path: review
@@ -103,7 +110,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Deploy before sharing
-        if: github.event_name == 'schedule' || inputs.video_id != ''
+        if: env.SCHEDULED == 'true' || inputs.video_id != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
