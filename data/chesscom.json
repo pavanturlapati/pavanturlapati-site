@@ -7,8 +7,8 @@
     "rapid": {
       "rating": 730,
       "best": 804,
-      "win": 1822,
-      "loss": 1774,
+      "win": 1823,
+      "loss": 1775,
       "draw": 125
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3820,
+  "totalGames": 3822,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2951,15 +2951,19 @@
     {
       "date": "2026-12-21",
       "rating": 730
+    },
+    {
+      "date": "2026-12-22",
+      "rating": 730
     }
   ],
   "openings": [
     {
       "name": "Kings Pawn Opening",
       "color": "white",
-      "games": 646,
+      "games": 647,
       "win": 344,
-      "loss": 283,
+      "loss": 284,
       "draw": 19
     },
     {
@@ -3005,8 +3009,8 @@
     {
       "name": "Nimzowitsch Defense",
       "color": "black",
-      "games": 322,
-      "win": 156,
+      "games": 323,
+      "win": 157,
       "loss": 157,
       "draw": 9
     },
@@ -3036,6 +3040,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190408574802",
+      "endedAt": "2026-12-22T04:43:57.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 730,
+      "opponent": "eslamadel12345679",
+      "opponentRating": 742,
+      "opening": "Kings Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190407124760",
+      "endedAt": "2026-12-22T04:16:14.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 738,
+      "opponent": "Jason031988",
+      "opponentRating": 712,
+      "opening": "Nimzowitsch Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/190301342052",
       "endedAt": "2026-12-21T03:37:34.000Z",
@@ -3343,28 +3369,6 @@
       "opponent": "OlegTerek",
       "opponentRating": 741,
       "opening": "Four Knights Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189108631486",
-      "endedAt": "2026-12-09T05:09:06.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 747,
-      "opponent": "Mohsin17a",
-      "opponentRating": 755,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189108575424",
-      "endedAt": "2026-12-09T05:04:37.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 755,
-      "opponent": "mfeldkamp",
-      "opponentRating": 744,
-      "opening": "Richter Veresov Attack"
     }
   ]
 }
