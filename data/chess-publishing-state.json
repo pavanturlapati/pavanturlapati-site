@@ -446,13 +446,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797912974,
       "opponent": "Jason031988",
       "platformIds": {
-        "facebook": "2534621717061776"
+        "facebook": "2534621717061776",
+        "threads": "18104748599100322"
       },
       "result": "win",
       "selection": "selected",
