@@ -476,13 +476,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797914637,
       "opponent": "eslamadel12345679",
       "platformIds": {
-        "facebook": "1158180420438925"
+        "facebook": "1158180420438925",
+        "threads": "17927971248225898"
       },
       "result": "loss",
       "selection": "selected",
