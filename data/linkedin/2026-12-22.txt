@@ -1,0 +1,9 @@
+Pending for 28 Days: Can a Failing Test Catch Stuck Jobs That No Alert Does?
+
+Engineering leaders must decide whether to alert on Pending Pods broadly, which risks noise, or to rely on failing tests that encode specific causes. Postman describes a GPU job that sat in Pending for 28 days without paging anyone, so the trade-off is real.
+
+A job can sit in Pending for weeks with no error and no alert. A small experiment: add one time-bound check for pending jobs in staging, then compare detection time with the current baseline. What would your first threshold be?
+
+How long can a job sit in Pending in your clusters before a person or an alert notices?
+
+https://pavanturlapati.com/weekly/2026-12-22/
