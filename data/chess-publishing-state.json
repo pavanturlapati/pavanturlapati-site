@@ -442,7 +442,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "pending",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797912974,
       "opponent": "Jason031988",
@@ -455,7 +455,8 @@
         "ply": 21,
         "title": "\ud83d\ude31 I Won After This Blunder \u2014 c4??"
       },
-      "url": "https://www.chess.com/game/live/190407124760"
+      "url": "https://www.chess.com/game/live/190407124760",
+      "videoId": "c-aBn5gYADg"
     },
     "live:190408574802": {
       "destinations": {
