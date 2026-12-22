@@ -444,13 +444,16 @@
         "threads": "18216499006366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1797912974,
       "opponent": "Jason031988",
+      "platformIds": {
+        "facebook": "2534621717061776"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
