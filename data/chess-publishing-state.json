@@ -442,10 +442,19 @@
         "facebook": "pending",
         "instagram": "pending",
         "threads": "pending",
-        "youtube": "pending"
+        "youtube": "uncertain"
       },
       "ended": 1797912974,
+      "opponent": "Jason031988",
+      "result": "win",
       "selection": "selected",
+      "storyHook": {
+        "headline": "I Won After This Blunder",
+        "kind": "Opponent blunder",
+        "move": "c4??",
+        "ply": 21,
+        "title": "\ud83d\ude31 I Won After This Blunder \u2014 c4??"
+      },
       "url": "https://www.chess.com/game/live/190407124760"
     },
     "live:190408574802": {
