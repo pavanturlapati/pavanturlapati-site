@@ -536,13 +536,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797994406,
       "opponent": "Hassasin420",
       "platformIds": {
-        "facebook": "1159569663590161"
+        "facebook": "1159569663590161",
+        "threads": "17948896239092346"
       },
       "result": "loss",
       "selection": "selected",
