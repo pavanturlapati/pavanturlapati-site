@@ -559,13 +559,22 @@
     },
     "live:190510845932": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797996735,
+      "opponent": "JamesKuttappan",
+      "result": "win",
       "selection": "selected",
+      "storyHook": {
+        "headline": "I WON!",
+        "kind": null,
+        "move": "",
+        "ply": null,
+        "title": "\ud83d\ude0e I WON!"
+      },
       "url": "https://www.chess.com/game/live/190510845932"
     }
   },
