@@ -529,13 +529,22 @@
     },
     "live:190508878556": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1797994406,
+      "opponent": "Hassasin420",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "From Winning to Losing",
+        "kind": "My blunder",
+        "move": "Rf3??",
+        "ply": 29,
+        "title": "\ud83e\udd2f From Winning to Losing \u2014 Rf3??"
+      },
       "url": "https://www.chess.com/game/live/190508878556"
     },
     "live:190510845932": {
