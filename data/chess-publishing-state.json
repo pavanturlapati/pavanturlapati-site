@@ -566,13 +566,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1797996735,
       "opponent": "JamesKuttappan",
       "platformIds": {
-        "facebook": "4037060309770133"
+        "facebook": "4037060309770133",
+        "threads": "18140717671801152"
       },
       "result": "win",
       "selection": "selected",
