@@ -1,7 +1,7 @@
 {
   "id": "weekly-video-mashup",
   "date": "2026-12-23",
-  "status": "sending",
+  "status": "published",
   "article": "src/content/articles/automating-the-weekly-video-mashup.md",
   "url": "https://pavanturlapati.com/articles/automating-the-weekly-video-mashup/",
   "commentary": "Imagine an AI agent that thinks like you, acts like you, speaks in your voice and even looks like you.\n\nIt is YOU, yet it is not YOU.\n\nThat was the concept I wanted to explore, with one key objective: keep additional software and video-generation subscription costs as close to $0 as possible.\n\nMy first implementation is a digital presenter that converts my curated weekly content into a narrated video using my synthetic voice and an animated version of my likeness. It isn't a replica of my thinking yet, but it's a working step toward that vision — and I have a published video demonstration.\n\nIn this article, I share the problem, architecture, alternatives, technology stack and quality engineering behind the solution.\n\nI'd love to hear your feedback, other use cases and suggestions. Feel free to reach out or connect with me.\n\nRead the article: https://pavanturlapati.com/articles/automating-the-weekly-video-mashup/\n\n#AI #DigitalTwin #Automation #QualityEngineering #SoftwareEngineering",
@@ -22,5 +22,7 @@
     "caveat": "Actual website and LinkedIn publication require post-release confirmation."
   },
   "contentHash": "5c639b393c1b5066d808ab19e324fad8e276c67b45423b429de3cb12a94c571d",
-  "claimedAt": "2026-12-23T13:10:35.146Z"
+  "claimedAt": "2026-12-23T13:10:35.146Z",
+  "publishedAt": "2026-12-23T13:10:37.453Z",
+  "linkedin": "https://www.linkedin.com/feed/update/urn:li:share:7541490448972914688/"
 }

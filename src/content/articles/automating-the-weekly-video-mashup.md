@@ -2,6 +2,7 @@
 title: "It Is YOU, Yet It Is Not YOU: My First Step Toward a Digital Twin"
 description: "My first practical step toward a digital twin: an automated video presenter using my voice and likeness, with local AI and open-source software."
 date: 2026-12-23
+linkedin: "https://www.linkedin.com/feed/update/urn:li:share:7541490448972914688/"
 tags: ["technical", "ai", "quality"]
 draft: false
 ---
