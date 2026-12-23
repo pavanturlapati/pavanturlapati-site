@@ -536,7 +536,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "pending",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1797994406,
       "opponent": "Hassasin420",
@@ -549,7 +549,8 @@
         "ply": 29,
         "title": "\ud83e\udd2f From Winning to Losing \u2014 Rf3??"
       },
-      "url": "https://www.chess.com/game/live/190508878556"
+      "url": "https://www.chess.com/game/live/190508878556",
+      "videoId": "Rosdps8E8qE"
     },
     "live:190510845932": {
       "destinations": {
