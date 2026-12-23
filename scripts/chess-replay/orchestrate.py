@@ -8,7 +8,7 @@ import os
 from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import Lock
-from meta import Meta
+from meta import Meta, MetaError
 from pathlib import Path
 from daily import discover, pending, retrieve, seed, game_id, eligible, BASE, fetch
 from youtube import YouTube, metadata, KNOWN
@@ -121,7 +121,11 @@ def publish_destinations(key,record,video,caption,opponent,result,persist,finali
         except Exception as exc:
             with journal_lock:
                 status=record['destinations'].get(platform)
-            print(platform,'failed:',key,type(exc).__name__,'state:',status)
+            reason = str(exc) if isinstance(exc, MetaError) else type(exc).__name__
+            if platform in META and status == 'uncertain':
+                print(f'::warning::{key} {platform} unconfirmed ({reason}), queued for recovery')
+                return
+            print(platform,'failed:',key,reason,'state:',status)
             return (key,platform)
 
     failures=[]
@@ -139,13 +143,54 @@ def publish_destinations(key,record,video,caption,opponent,result,persist,finali
     return failures
 
 
+META = ('facebook', 'instagram', 'threads')
+MAX_CHECKS = 3
+
+
+def recovery_queue(state):
+    return [(key, platform) for key, record in state['games'].items()
+            for platform in META
+            if record['destinations'].get(platform) == 'uncertain'
+            and record.get('recoveryChecks', {}).get(platform, 0) < MAX_CHECKS]
+
+
+def reconcile_meta(state, tasks, persist):
+    failures = []
+    for key, platform in tasks:
+        record = state['games'][key]
+        checks = record.setdefault('recoveryChecks', {})
+        cid = record.get('containers', {}).get(platform)
+        try:
+            status, pid = Meta(platform).recover(key, cid)
+        except Exception as exc:
+            status = str(exc) if isinstance(exc, MetaError) else type(exc).__name__
+        if status == 'PUBLISHED':
+            if pid:
+                record.setdefault('platformIds', {})[platform] = pid
+            record['destinations'][platform] = 'published'
+            checks.pop(platform, None)
+            persist('Confirm ' + platform + ' publication')
+            continue
+        checks[platform] = checks.get(platform, 0) + 1
+        count = checks[platform]
+        persist('Record ' + platform + ' recovery check')
+        if count >= MAX_CHECKS:
+            failures.append((key, platform + ' requires manual review'))
+        level = 'error' if count >= MAX_CHECKS else 'warning'
+        print(f'::{level}::{key} {platform} check {count}/{MAX_CHECKS}: {status}')
+    return failures
+
+
 def run(apply=False):
     now=int(time.time())
     state=json.loads(STATE.read_text()) if STATE.exists() else initial(json.loads(MANIFEST.read_text()))
     games=retrieve(state,now)
     updated=discover(state,games,now)
     queue=pending(updated)
-    print(json.dumps({'mode':'apply' if apply else 'dry-run','pending':queue}))
+    recovery = recovery_queue(updated)
+    # The workflow gates --apply on the dry run's pending list.
+    work = list(dict.fromkeys(queue + [key for key, _ in recovery]))
+    print(json.dumps({'mode':'apply' if apply else 'dry-run','pending':work}))
     if not apply: return
     # Persist selection before rendering or publishing. Avoid rewriting the watermark on empty days.
     if updated['games']!=state['games'] or not STATE.exists():
@@ -154,7 +199,7 @@ def run(apply=False):
         updated=state
     # Independent destinations; never retry an ambiguous transfer automatically.
     uncertain=[k for k,v in updated['games'].items() if v['destinations'].get('youtube') in ('uncertain','accepted')]
-    if not queue and not uncertain: return
+    if not queue and not uncertain and not recovery: return
     failures=[]
     available={game_id(g):g for g in games if eligible(g,now)}
     def persist(message):
@@ -164,6 +209,7 @@ def run(apply=False):
         record['videoId']=vid
         record['destinations']['youtube']='published' if item.get('privacy')=='public' else 'accepted'
         persist('Record YouTube publication')
+    failures.extend(reconcile_meta(updated, recovery, persist))
     for key in uncertain:
         try:
             item=YouTube().preflight(key)

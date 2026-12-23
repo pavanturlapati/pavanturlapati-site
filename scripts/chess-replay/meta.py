@@ -7,10 +7,22 @@ import time
 from pathlib import Path
 from urllib.parse import urlencode,urlparse
 from urllib.request import Request,urlopen
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 GRAPH='https://graph.facebook.com/v27.0/'
 THREADS='https://graph.threads.net/v1.0/'
+
+class MetaError(RuntimeError):
+    def __init__(self, status, error):
+        code = error.get('code')
+        sub = error.get('error_subcode')
+        self.transient = (status in (408, 429) or status >= 500
+                          or error.get('is_transient') is True)
+        # Allow only numeric API diagnostics into the Actions log.
+        super().__init__('Meta HTTP %d code=%s subcode=%s' % (
+            status, code if isinstance(code, int) else '?',
+            sub if isinstance(sub, int) else '?'))
+
 
 def request(url,method='GET',data=None,headers=None):
     try:
@@ -18,7 +30,11 @@ def request(url,method='GET',data=None,headers=None):
             return json.loads(r.read())
     except HTTPError as e:
         # Never print tokens, raw response, or upload URLs.
-        raise RuntimeError(f'Meta HTTP {e.code}; reconcile before retry') from None
+        try:
+            error = json.loads(e.read(65536)).get('error', {})
+        except (ValueError, AttributeError, OSError):
+            error = {}
+        raise MetaError(e.code, error if isinstance(error, dict) else {}) from None
 
 def numeric(value):
     if not re.fullmatch(r'[0-9]+',str(value)): raise ValueError('Invalid object ID')
@@ -44,7 +60,15 @@ class Meta:
         if post:
             headers['Content-Type']='application/x-www-form-urlencoded'
             return self.transport(self.base+path,'POST',form.encode(),headers)
-        return self.transport(self.base+path+('?' + form if form else ''),headers=headers)
+        url = self.base + path + ('?' + form if form else '')
+        # Only reads are safe to repeat after a lost response.
+        for attempt in range(4):
+            try:
+                return self.transport(url, headers=headers)
+            except (MetaError, URLError, OSError) as exc:
+                if attempt == 3 or (isinstance(exc, MetaError) and not exc.transient):
+                    raise
+                time.sleep(2 ** (attempt + 1))
 
     def preflight(self):
         fields='id,name' if self.platform=='facebook' else 'id,username'
@@ -57,12 +81,53 @@ class Meta:
 
     def wait_container(self,container,sleep=time.sleep):
         field='status' if self.platform=='threads' else 'status_code'
-        for _ in range(20):
+        for _ in range(50):
             state=self.api(numeric(container),{'fields':field}).get(field)
             if state=='FINISHED': return
             if state in ('ERROR','EXPIRED','PUBLISHED'): raise RuntimeError('Container requires reconciliation: '+state)
             sleep(6)
         raise RuntimeError('Container not ready; reconcile before retry')
+
+    def recover(self, key, container):
+        """Return (state, media ID). Never create a replacement upload here."""
+        self.preflight()
+        if self.platform == 'facebook':
+            if not container:
+                return 'NO_CONTAINER', None
+            status = self.api(numeric(container), {'fields': 'status'})['status']
+            phase = status.get('publishing_phase', {})
+            if phase.get('status') == 'complete' and phase.get('publish_status') == 'published':
+                return 'PUBLISHED', container
+            return 'UNCONFIRMED', None
+
+        ig = self.platform == 'instagram'
+        field = 'status_code' if ig else 'status'
+        state = 'NO_CONTAINER'
+        if container:
+            try:
+                state = self.api(numeric(container), {'fields': field}).get(field)
+            except MetaError as exc:
+                # Old containers may no longer be accessible. Check history only.
+                if exc.transient:
+                    raise
+                state = 'UNAVAILABLE'
+        if state == 'PUBLISHED':
+            return state, None
+        if state == 'IN_PROGRESS':
+            return state, None
+        # A history match proves publication. Absence alone never authorizes a reupload.
+        text = 'caption' if ig else 'text'
+        history = self.api(self.id + ('/media' if ig else '/threads'),
+                           {'fields': 'id,' + text, 'limit': 50})
+        marker = ' | Game ID: ' + key.split(':')[1] + ' |'
+        for item in history['data']:
+            if marker in (item.get(text) or ''):
+                return 'PUBLISHED', numeric(item['id'])
+        if state == 'FINISHED':
+            endpoint = '/media_publish' if ig else '/threads_publish'
+            result = self.api(self.id + endpoint, {'creation_id': container}, True)
+            return 'PUBLISHED', numeric(result['id'])
+        return state if state in ('ERROR', 'EXPIRED', 'NO_CONTAINER', 'UNAVAILABLE') else 'UNKNOWN', None
 
     def publish_hosted(self,url,caption,record_intent,record_container):
         if self.platform not in ('instagram','threads'): raise ValueError('Not a hosted destination')
