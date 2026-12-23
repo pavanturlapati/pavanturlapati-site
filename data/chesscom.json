@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 730,
+      "rating": 738,
       "best": 804,
-      "win": 1823,
-      "loss": 1775,
+      "win": 1827,
+      "loss": 1778,
       "draw": 125
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1518,
-  "totalGames": 3822,
+  "totalGames": 3829,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2955,6 +2955,10 @@
     {
       "date": "2026-12-22",
       "rating": 730
+    },
+    {
+      "date": "2026-12-23",
+      "rating": 738
     }
   ],
   "openings": [
@@ -2969,8 +2973,8 @@
     {
       "name": "Scandinavian Defense",
       "color": "white",
-      "games": 235,
-      "win": 119,
+      "games": 236,
+      "win": 120,
       "loss": 107,
       "draw": 9
     },
@@ -3040,6 +3044,83 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190510845932",
+      "endedAt": "2026-12-23T03:32:15.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 738,
+      "opponent": "JamesKuttappan",
+      "opponentRating": 707,
+      "opening": "Three Knights Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190508878556",
+      "endedAt": "2026-12-23T02:53:26.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 730,
+      "opponent": "Hassasin420",
+      "opponentRating": 725,
+      "opening": "Reti Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190508305360",
+      "endedAt": "2026-12-23T02:38:28.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 738,
+      "opponent": "DawanTheGrandMaster",
+      "opponentRating": 732,
+      "opening": "Kings Indian Attack"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190507731172",
+      "endedAt": "2026-12-23T02:27:31.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 730,
+      "opponent": "BojanCrn",
+      "opponentRating": 757,
+      "opening": "Queens Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190507325602",
+      "endedAt": "2026-12-23T02:15:47.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 738,
+      "opponent": "57454s",
+      "opponentRating": 719,
+      "opening": "Torre Attack"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190506833648",
+      "endedAt": "2026-12-23T02:06:00.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 730,
+      "opponent": "Nice_to-meet-you",
+      "opponentRating": 730,
+      "opening": "Philidor Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190506490540",
+      "endedAt": "2026-12-23T01:58:25.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 738,
+      "opponent": "RRUMAR",
+      "opponentRating": 705,
+      "opening": "Scandinavian Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/190408574802",
       "endedAt": "2026-12-22T04:43:57.000Z",
@@ -3292,83 +3373,6 @@
       "opponent": "yasirr1_1",
       "opponentRating": 787,
       "opening": "Italian Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189578897456",
-      "endedAt": "2026-12-14T03:12:23.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 763,
-      "opponent": "kabeamon",
-      "opponentRating": 728,
-      "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189285891758",
-      "endedAt": "2026-12-11T01:51:15.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "draw",
-      "rating": 755,
-      "opponent": "declan357",
-      "opponentRating": 753,
-      "opening": "Indian Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189236508200",
-      "endedAt": "2026-12-10T14:41:48.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 755,
-      "opponent": "nasby94",
-      "opponentRating": 772,
-      "opening": "Center Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189188501202",
-      "endedAt": "2026-12-10T00:38:45.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 763,
-      "opponent": "DrUdrr",
-      "opponentRating": 737,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189185313244",
-      "endedAt": "2026-12-09T23:26:39.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 755,
-      "opponent": "IBANEZ_3_3",
-      "opponentRating": 750,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189185121194",
-      "endedAt": "2026-12-09T23:19:13.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 763,
-      "opponent": "123456chessc",
-      "opponentRating": 753,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189128763480",
-      "endedAt": "2026-12-09T11:21:24.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 755,
-      "opponent": "OlegTerek",
-      "opponentRating": 741,
-      "opening": "Four Knights Game"
     }
   ]
 }
