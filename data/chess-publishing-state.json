@@ -649,13 +649,16 @@
         "threads": "18216703876366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798060095,
       "opponent": "Hassa987",
+      "platformIds": {
+        "facebook": "1480226377604639"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
