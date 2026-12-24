@@ -673,6 +673,9 @@
       "videoId": "ujBXsRP3ZBo"
     },
     "live:190594631076": {
+      "containers": {
+        "facebook": "4366327503659483"
+      },
       "destinations": {
         "facebook": "uncertain",
         "instagram": "uncertain",
