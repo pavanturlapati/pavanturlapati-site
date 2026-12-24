@@ -406,6 +406,9 @@
         "facebook": "1924233909009768",
         "threads": "17913890904597945"
       },
+      "recoveryChecks": {
+        "instagram": 1
+      },
       "result": "loss",
       "selection": "selected",
       "storyHook": {
