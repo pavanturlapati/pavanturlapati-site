@@ -680,7 +680,7 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "published",
         "youtube": "published"
       },
@@ -688,6 +688,7 @@
       "opponent": "slyelia08",
       "platformIds": {
         "facebook": "4366327503659483",
+        "instagram": "18089682503724709",
         "threads": "18143247559636251"
       },
       "result": "win",
