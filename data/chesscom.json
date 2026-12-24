@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 738,
+      "rating": 762,
       "best": 804,
-      "win": 1827,
-      "loss": 1778,
+      "win": 1832,
+      "loss": 1780,
       "draw": 125
     },
     "blitz": {
@@ -33,8 +33,8 @@
       "draw": 0
     }
   },
-  "tactics": 1518,
-  "totalGames": 3829,
+  "tactics": 1529,
+  "totalGames": 3836,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2958,7 +2958,7 @@
     },
     {
       "date": "2026-12-23",
-      "rating": 738
+      "rating": 762
     }
   ],
   "openings": [
@@ -3021,9 +3021,9 @@
     {
       "name": "Queens Pawn Opening",
       "color": "black",
-      "games": 157,
+      "games": 158,
       "win": 85,
-      "loss": 71,
+      "loss": 72,
       "draw": 1
     },
     {
@@ -3044,6 +3044,83 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190594631076",
+      "endedAt": "2026-12-23T21:21:27.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 762,
+      "opponent": "slyelia08",
+      "opponentRating": 753,
+      "opening": "Van t Kruijs Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190592920232",
+      "endedAt": "2026-12-23T21:08:15.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 754,
+      "opponent": "Hassa987",
+      "opponentRating": 748,
+      "opening": "Van t Kruijs Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190592132884",
+      "endedAt": "2026-12-23T20:49:01.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 746,
+      "opponent": "Hannane1",
+      "opponentRating": 711,
+      "opening": "Reti Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190573702214",
+      "endedAt": "2026-12-23T17:25:59.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 738,
+      "opponent": "KeremTuna2",
+      "opponentRating": 720,
+      "opening": "French Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190572094418",
+      "endedAt": "2026-12-23T17:21:35.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 730,
+      "opponent": "riper00110",
+      "opponentRating": 693,
+      "opening": "Van t Kruijs Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190564270852",
+      "endedAt": "2026-12-23T15:55:24.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 722,
+      "opponent": "Aadhy2016",
+      "opponentRating": 726,
+      "opening": "Queens Pawn Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/190562090828",
+      "endedAt": "2026-12-23T15:36:33.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 730,
+      "opponent": "Amorit27",
+      "opponentRating": 739,
+      "opening": "Caro Kann Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/190510845932",
       "endedAt": "2026-12-23T03:32:15.000Z",
@@ -3296,83 +3373,6 @@
       "opponent": "Abdulaziz-1028",
       "opponentRating": 743,
       "opening": "Philidor Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189724649326",
-      "endedAt": "2026-12-15T14:31:10.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 739,
-      "opponent": "sada-shiva",
-      "opponentRating": 747,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189680700234",
-      "endedAt": "2026-12-15T03:12:53.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 747,
-      "opponent": "waffles-pancakes2552",
-      "opponentRating": 777,
-      "opening": "Pirc Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189668720814",
-      "endedAt": "2026-12-14T23:22:32.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 755,
-      "opponent": "Elfante26",
-      "opponentRating": 781,
-      "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189666879648",
-      "endedAt": "2026-12-14T22:58:23.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 763,
-      "opponent": "ElBigF",
-      "opponentRating": 767,
-      "opening": "Queens Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189659793896",
-      "endedAt": "2026-12-14T21:20:51.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 755,
-      "opponent": "fulcanelli12",
-      "opponentRating": 782,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189658504578",
-      "endedAt": "2026-12-14T20:55:18.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 763,
-      "opponent": "MoonfishNaija",
-      "opponentRating": 734,
-      "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189605170716",
-      "endedAt": "2026-12-14T10:56:29.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 755,
-      "opponent": "yasirr1_1",
-      "opponentRating": 787,
-      "opening": "Italian Game"
     }
   ]
 }
