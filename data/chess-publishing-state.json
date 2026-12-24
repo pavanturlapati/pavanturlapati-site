@@ -681,7 +681,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1798060887,
       "opponent": "slyelia08",
@@ -694,7 +694,8 @@
         "ply": 38,
         "title": "\ud83d\ude31 I Won After This Blunder \u2014 Bxf2+??"
       },
-      "url": "https://www.chess.com/game/live/190594631076"
+      "url": "https://www.chess.com/game/live/190594631076",
+      "videoId": "tNxXk-KVIuA"
     }
   },
   "version": 1,
