@@ -679,13 +679,16 @@
         "threads": "18216703924366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798060887,
       "opponent": "slyelia08",
+      "platformIds": {
+        "facebook": "4366327503659483"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
