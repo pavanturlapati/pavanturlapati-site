@@ -651,13 +651,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1798060095,
       "opponent": "Hassa987",
       "platformIds": {
-        "facebook": "1480226377604639"
+        "facebook": "1480226377604639",
+        "threads": "17961356721299465"
       },
       "result": "win",
       "selection": "selected",
