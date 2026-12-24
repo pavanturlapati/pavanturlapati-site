@@ -644,13 +644,22 @@
     },
     "live:190592920232": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1798060095,
+      "opponent": "Hassa987",
+      "result": "win",
       "selection": "selected",
+      "storyHook": {
+        "headline": "I Won After This Blunder",
+        "kind": "Opponent blunder",
+        "move": "Kf7??",
+        "ply": 62,
+        "title": "\ud83d\ude31 I Won After This Blunder \u2014 Kf7??"
+      },
       "url": "https://www.chess.com/game/live/190592920232"
     },
     "live:190594631076": {
