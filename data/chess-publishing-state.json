@@ -681,13 +681,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1798060887,
       "opponent": "slyelia08",
       "platformIds": {
-        "facebook": "4366327503659483"
+        "facebook": "4366327503659483",
+        "threads": "18143247559636251"
       },
       "result": "win",
       "selection": "selected",
