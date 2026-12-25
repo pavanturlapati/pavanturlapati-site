@@ -715,13 +715,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1798128064,
       "opponent": "pawn2queex",
       "platformIds": {
-        "facebook": "1143141915388774"
+        "facebook": "1143141915388774",
+        "threads": "18116683949177823"
       },
       "result": "win",
       "selection": "selected",
