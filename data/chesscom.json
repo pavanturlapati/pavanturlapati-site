@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 762,
+      "rating": 770,
       "best": 804,
-      "win": 1832,
+      "win": 1833,
       "loss": 1780,
       "draw": 125
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1529,
-  "totalGames": 3836,
+  "totalGames": 3837,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2959,6 +2959,10 @@
     {
       "date": "2026-12-23",
       "rating": 762
+    },
+    {
+      "date": "2026-12-24",
+      "rating": 770
     }
   ],
   "openings": [
@@ -3044,6 +3048,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190671693204",
+      "endedAt": "2026-12-24T16:01:04.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 770,
+      "opponent": "pawn2queex",
+      "opponentRating": 754,
+      "opening": "French Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/190594631076",
       "endedAt": "2026-12-23T21:21:27.000Z",
@@ -3362,17 +3377,6 @@
       "opponent": "Ben_Henda",
       "opponentRating": 719,
       "opening": "Kings Pawn Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189795446996",
-      "endedAt": "2026-12-16T06:53:17.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 731,
-      "opponent": "Abdulaziz-1028",
-      "opponentRating": 743,
-      "opening": "Philidor Defense"
     }
   ]
 }
