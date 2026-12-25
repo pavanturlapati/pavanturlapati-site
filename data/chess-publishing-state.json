@@ -702,8 +702,19 @@
       },
       "url": "https://www.chess.com/game/live/190594631076",
       "videoId": "tNxXk-KVIuA"
+    },
+    "live:190671693204": {
+      "destinations": {
+        "facebook": "pending",
+        "instagram": "pending",
+        "threads": "pending",
+        "youtube": "pending"
+      },
+      "ended": 1798128064,
+      "selection": "selected",
+      "url": "https://www.chess.com/game/live/190671693204"
     }
   },
   "version": 1,
-  "watermark": 1798087555
+  "watermark": 1798173931
 }
