@@ -709,12 +709,21 @@
     "live:190671693204": {
       "destinations": {
         "facebook": "pending",
-        "instagram": "pending",
+        "instagram": "uncertain",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1798128064,
+      "opponent": "pawn2queex",
+      "result": "win",
       "selection": "selected",
+      "storyHook": {
+        "headline": "I Won After This Blunder",
+        "kind": "Opponent blunder",
+        "move": "Bh6??",
+        "ply": 17,
+        "title": "\ud83d\ude31 I Won After This Blunder \u2014 Bh6??"
+      },
       "url": "https://www.chess.com/game/live/190671693204"
     }
   },
