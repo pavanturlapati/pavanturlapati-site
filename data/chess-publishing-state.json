@@ -714,7 +714,7 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "published",
         "youtube": "published"
       },
@@ -722,6 +722,7 @@
       "opponent": "pawn2queex",
       "platformIds": {
         "facebook": "1143141915388774",
+        "instagram": "17984457266917365",
         "threads": "18116683949177823"
       },
       "result": "win",
