@@ -746,7 +746,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1798260947,
       "opponent": "TEN_SAI123",
@@ -759,7 +759,8 @@
         "ply": 37,
         "title": "\ud83e\udd2f From Winning to Losing \u2014 Qc1??"
       },
-      "url": "https://www.chess.com/game/live/190830250742"
+      "url": "https://www.chess.com/game/live/190830250742",
+      "videoId": "drUpznZoToM"
     }
   },
   "version": 1,
