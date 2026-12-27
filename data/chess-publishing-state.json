@@ -740,12 +740,21 @@
     "live:190830250742": {
       "destinations": {
         "facebook": "pending",
-        "instagram": "pending",
+        "instagram": "uncertain",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1798260947,
+      "opponent": "TEN_SAI123",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "From Winning to Losing",
+        "kind": "My blunder",
+        "move": "Qc1??",
+        "ply": 37,
+        "title": "\ud83e\udd2f From Winning to Losing \u2014 Qc1??"
+      },
       "url": "https://www.chess.com/game/live/190830250742"
     }
   },
