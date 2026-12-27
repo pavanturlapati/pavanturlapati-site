@@ -14,6 +14,7 @@ export const projects = [
   ["Bobo and the Thirsty Flower", "Creative", "A short animated film about a little robot caring for a flower.", "bobo-and-the-thirsty-flower"],
   ["The Little Robot and the Lost Star", "Creative", "A behind-the-scenes look at making a short robot adventure.", "little-robot-and-the-lost-star"],
   ["Weekly Mashup", "Automation", "An automated weekly bulletin covering AI, restaurant technology and testing.", "weekly-mashup"],
+  ["Daddy Is on the Way", "Automation", "CarPlay and iPhone Shortcuts tell my family through our Echo when I reach the office and how long the drive home might take.", "daddy-is-on-the-way"],
 ];
 
 export async function getPortfolio() {
