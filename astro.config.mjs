@@ -9,7 +9,6 @@ export default defineConfig({
   // Renamed sections. Keep old links working, including individual posts.
   // The old blog and writing sections are now Articles; /journal/ is new.
   redirects: {
-    "/projects/daddy-is-on-the-way/": "/projects/pavan-is-on-the-way/",
     "/feed/": "/projects/",
     "/watching/": "/hobbies/movies/",
     "/blog/": "/articles/",
