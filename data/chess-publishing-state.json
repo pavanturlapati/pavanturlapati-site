@@ -744,13 +744,16 @@
         "threads": "18217038076366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798260947,
       "opponent": "TEN_SAI123",
+      "platformIds": {
+        "facebook": "1037582615478039"
+      },
       "result": "loss",
       "selection": "selected",
       "storyHook": {
