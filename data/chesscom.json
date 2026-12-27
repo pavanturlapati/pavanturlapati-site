@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 770,
+      "rating": 762,
       "best": 804,
       "win": 1833,
-      "loss": 1780,
+      "loss": 1781,
       "draw": 125
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1540,
-  "totalGames": 3837,
+  "totalGames": 3838,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2963,6 +2963,10 @@
     {
       "date": "2026-12-24",
       "rating": 770
+    },
+    {
+      "date": "2026-12-26",
+      "rating": 762
     }
   ],
   "openings": [
@@ -3048,6 +3052,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/190830250742",
+      "endedAt": "2026-12-26T04:55:47.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "loss",
+      "rating": 762,
+      "opponent": "TEN_SAI123",
+      "opponentRating": 797,
+      "opening": "Van t Kruijs Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/190671693204",
       "endedAt": "2026-12-24T16:01:04.000Z",
@@ -3366,17 +3381,6 @@
       "opponent": "Paradox951",
       "opponentRating": 751,
       "opening": "Queens Gambit"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189796227874",
-      "endedAt": "2026-12-16T07:04:25.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 739,
-      "opponent": "Ben_Henda",
-      "opponentRating": 719,
-      "opening": "Kings Pawn Opening"
     }
   ]
 }
