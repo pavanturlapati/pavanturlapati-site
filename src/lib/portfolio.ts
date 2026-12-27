@@ -14,7 +14,7 @@ export const projects = [
   ["Bobo and the Thirsty Flower", "Creative", "A short animated film about a little robot caring for a flower.", "bobo-and-the-thirsty-flower"],
   ["The Little Robot and the Lost Star", "Creative", "A behind-the-scenes look at making a short robot adventure.", "little-robot-and-the-lost-star"],
   ["Weekly Mashup", "Automation", "An automated weekly bulletin covering AI, restaurant technology and testing.", "weekly-mashup"],
-  ["Context-Aware Notifications", "Automation", "How to test whether a change deserves a notification using a document review example.", "context-aware-notifications"],
+  ["Family Travel Alerts", "Automation", "Use CarPlay, iPhone Shortcuts and the Voice Monkey API to share travel updates through an Amazon Echo.", "context-aware-notifications"],
 ];
 
 export async function getPortfolio() {
