@@ -813,13 +813,16 @@
         "threads": "18217136674366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798410145,
       "opponent": "H0nold",
+      "platformIds": {
+        "facebook": "1194866593056558"
+      },
       "result": "loss",
       "selection": "selected",
       "storyHook": {
