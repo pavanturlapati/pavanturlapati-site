@@ -777,6 +777,9 @@
       "url": "https://www.chess.com/game/live/191001195330"
     },
     "live:191001597696": {
+      "containers": {
+        "facebook": "2220911292126367"
+      },
       "destinations": {
         "facebook": "uncertain",
         "instagram": "uncertain",
