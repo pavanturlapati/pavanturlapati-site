@@ -808,13 +808,22 @@
     },
     "live:191017787810": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1798410145,
+      "opponent": "H0nold",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "Why I Lost",
+        "kind": "My blunder",
+        "move": "Be7??",
+        "ply": 16,
+        "title": "\ud83d\ude29 Why I Lost \u2014 Be7??"
+      },
       "url": "https://www.chess.com/game/live/191017787810"
     }
   },
