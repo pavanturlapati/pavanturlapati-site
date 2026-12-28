@@ -815,7 +815,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1798410145,
       "opponent": "H0nold",
@@ -828,7 +828,8 @@
         "ply": 16,
         "title": "\ud83d\ude29 Why I Lost \u2014 Be7??"
       },
-      "url": "https://www.chess.com/game/live/191017787810"
+      "url": "https://www.chess.com/game/live/191017787810",
+      "videoId": "RRpnn0wOa1E"
     }
   },
   "version": 1,
