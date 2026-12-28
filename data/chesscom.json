@@ -5,10 +5,10 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 762,
+      "rating": 770,
       "best": 804,
-      "win": 1833,
-      "loss": 1781,
+      "win": 1835,
+      "loss": 1782,
       "draw": 125
     },
     "blitz": {
@@ -33,8 +33,8 @@
       "draw": 0
     }
   },
-  "tactics": 1540,
-  "totalGames": 3838,
+  "tactics": 1547,
+  "totalGames": 3841,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2967,6 +2967,10 @@
     {
       "date": "2026-12-26",
       "rating": 762
+    },
+    {
+      "date": "2026-12-27",
+      "rating": 770
     }
   ],
   "openings": [
@@ -3052,6 +3056,39 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/191017787810",
+      "endedAt": "2026-12-27T22:22:25.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 770,
+      "opponent": "H0nold",
+      "opponentRating": 789,
+      "opening": "French Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/191001597696",
+      "endedAt": "2026-12-27T19:16:48.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 778,
+      "opponent": "trouble_777",
+      "opponentRating": 756,
+      "opening": "Van t Kruijs Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/191001195330",
+      "endedAt": "2026-12-27T19:04:06.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 770,
+      "opponent": "REALSMOSMUSIC",
+      "opponentRating": 750,
+      "opening": "French Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/190830250742",
       "endedAt": "2026-12-26T04:55:47.000Z",
@@ -3348,39 +3385,6 @@
       "opponent": "TheGoofRoof",
       "opponentRating": 700,
       "opening": "Reti Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189892569898",
-      "endedAt": "2026-12-17T04:08:31.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 731,
-      "opponent": "jordaorz",
-      "opponentRating": 700,
-      "opening": "Nimzowitsch Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189867848574",
-      "endedAt": "2026-12-16T21:08:55.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 723,
-      "opponent": "mohaaaa934433",
-      "opponentRating": 727,
-      "opening": "Reti Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/189863462504",
-      "endedAt": "2026-12-16T20:08:45.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 731,
-      "opponent": "Paradox951",
-      "opponentRating": 751,
-      "opening": "Queens Gambit"
     }
   ]
 }
