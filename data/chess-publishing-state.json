@@ -785,7 +785,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1798399008,
       "opponent": "trouble_777",
@@ -798,7 +798,8 @@
         "ply": 70,
         "title": "\ud83d\ude31 I Won After This Blunder \u2014 Ka6??"
       },
-      "url": "https://www.chess.com/game/live/191001597696"
+      "url": "https://www.chess.com/game/live/191001597696",
+      "videoId": "mE34aqh_Ox8"
     },
     "live:191017787810": {
       "destinations": {
