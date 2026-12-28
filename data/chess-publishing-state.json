@@ -807,6 +807,9 @@
       "videoId": "mE34aqh_Ox8"
     },
     "live:191017787810": {
+      "containers": {
+        "facebook": "1194866593056558"
+      },
       "destinations": {
         "facebook": "uncertain",
         "instagram": "uncertain",
