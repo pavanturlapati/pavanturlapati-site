@@ -783,13 +783,16 @@
         "threads": "18217136542366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798399008,
       "opponent": "trouble_777",
+      "platformIds": {
+        "facebook": "2220911292126367"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
