@@ -1,0 +1,9 @@
+Can Saved API Checks and Pruned Agent Rules Make Agent-Written Changes Easier to Review?
+
+Engineering leaders letting coding agents change code face a trade-off: accept fast changes backed by session summaries, or require checks that travel with the pull request and cost some setup time. The sources below bear on that choice.
+
+What if every agent-written API change shipped with checks a reviewer could rerun in one command? A small experiment compares reviewer effort per check with and without saved checks in the pull request.
+
+When an agent changes an API today, how does your team let reviewers reproduce its checks?
+
+https://pavanturlapati.com/weekly/2026-12-29/
