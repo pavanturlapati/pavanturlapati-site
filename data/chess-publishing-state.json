@@ -850,14 +850,15 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798472918,
       "opponent": "chrisstitson",
       "platformIds": {
-        "facebook": "4241829492617287"
+        "facebook": "4241829492617287",
+        "instagram": "18122867462110163"
       },
       "result": "win",
       "selection": "selected",
