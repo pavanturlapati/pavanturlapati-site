@@ -5,9 +5,9 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 770,
+      "rating": 778,
       "best": 804,
-      "win": 1835,
+      "win": 1836,
       "loss": 1782,
       "draw": 125
     },
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1547,
-  "totalGames": 3841,
+  "totalGames": 3842,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2971,6 +2971,10 @@
     {
       "date": "2026-12-27",
       "rating": 770
+    },
+    {
+      "date": "2026-12-28",
+      "rating": 778
     }
   ],
   "openings": [
@@ -3056,6 +3060,17 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/191087011810",
+      "endedAt": "2026-12-28T15:48:38.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 778,
+      "opponent": "chrisstitson",
+      "opponentRating": 745,
+      "opening": "French Defense"
+    },
     {
       "url": "https://www.chess.com/game/live/191017787810",
       "endedAt": "2026-12-27T22:22:25.000Z",
@@ -3374,17 +3389,6 @@
       "opponent": "thijodass",
       "opponentRating": 732,
       "opening": "Van t Kruijs Opening"
-    },
-    {
-      "url": "https://www.chess.com/game/live/190006288144",
-      "endedAt": "2026-12-18T07:05:13.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "win",
-      "rating": 738,
-      "opponent": "TheGoofRoof",
-      "opponentRating": 700,
-      "opening": "Reti Opening"
     }
   ]
 }
