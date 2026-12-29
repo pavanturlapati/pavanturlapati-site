@@ -851,14 +851,15 @@
       "destinations": {
         "facebook": "published",
         "instagram": "published",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1798472918,
       "opponent": "chrisstitson",
       "platformIds": {
         "facebook": "4241829492617287",
-        "instagram": "18122867462110163"
+        "instagram": "18122867462110163",
+        "threads": "17902134843684356"
       },
       "result": "win",
       "selection": "selected",
