@@ -1,0 +1,54 @@
+name: PT Mantra YouTube connection check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ptmantra-preflight.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Hari Nama Japa without publishing
+        env:
+          CLIENT_ID: ${{ secrets.PTMANTRA_YOUTUBE_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.PTMANTRA_YOUTUBE_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.PTMANTRA_YOUTUBE_REFRESH_TOKEN }}
+        shell: python
+        run: |
+          import json, os, urllib.parse, urllib.request, urllib.error
+
+          def call(req, stage):
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as exc:
+                  raise SystemExit(f"{stage} failed (HTTP {exc.code})") from None
+
+          params = {}
+          for key in ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"):
+              value = os.environ[key].strip()
+              if not value:
+                  raise SystemExit("Missing PTMANTRA_YOUTUBE_" + key)
+              params[key.lower()] = value
+          params["grant_type"] = "refresh_token"
+          req = urllib.request.Request("https://oauth2.googleapis.com/token",
+              data=urllib.parse.urlencode(params).encode())
+          token = call(req, "OAuth refresh")["access_token"]
+
+          def channel(**query):
+              url = "https://www.googleapis.com/youtube/v3/channels?"
+              req = urllib.request.Request(url + urllib.parse.urlencode(dict(part="id", **query)),
+                  headers={"Authorization": "Bearer " + token})
+              result = call(req, "Channel lookup")
+              rows = result.get("items", [])
+              if len(rows) != 1 or result.get("nextPageToken"):
+                  raise SystemExit("Expected exactly one channel")
+              return rows[0]["id"]
+
+          owned = channel(mine="true")
+          if owned != channel(forHandle="@ptmantra"):
+              raise SystemExit("Wrong channel. No changes made.")
+          print("Verified @ptmantra", owned)
