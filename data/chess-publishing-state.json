@@ -919,13 +919,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1798671484,
       "opponent": "Caspareta",
       "platformIds": {
-        "facebook": "3395842923958598"
+        "facebook": "3395842923958598",
+        "threads": "18150624379608813"
       },
       "result": "win",
       "selection": "selected",
