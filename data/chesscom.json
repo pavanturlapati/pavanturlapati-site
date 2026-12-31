@@ -5,11 +5,11 @@
   "joinedAt": "2024-05-27T20:20:18.000Z",
   "ratings": {
     "rapid": {
-      "rating": 778,
+      "rating": 794,
       "best": 804,
-      "win": 1836,
+      "win": 1838,
       "loss": 1782,
-      "draw": 125
+      "draw": 126
     },
     "blitz": {
       "rating": 151,
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1565,
-  "totalGames": 3842,
+  "totalGames": 3845,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2975,6 +2975,10 @@
     {
       "date": "2026-12-28",
       "rating": 778
+    },
+    {
+      "date": "2026-12-30",
+      "rating": 794
     }
   ],
   "openings": [
@@ -3060,6 +3064,39 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/191347617506",
+      "endedAt": "2026-12-30T22:58:04.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "win",
+      "rating": 794,
+      "opponent": "Caspareta",
+      "opponentRating": 787,
+      "opening": "Van t Kruijs Opening"
+    },
+    {
+      "url": "https://www.chess.com/game/live/191263132710",
+      "endedAt": "2026-12-30T06:19:05.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 786,
+      "opponent": "petitapprentis",
+      "opponentRating": 761,
+      "opening": "French Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/191259150804",
+      "endedAt": "2026-12-30T05:19:00.000Z",
+      "timeClass": "rapid",
+      "color": "white",
+      "result": "draw",
+      "rating": 778,
+      "opponent": "Shay905",
+      "opponentRating": 785,
+      "opening": "Van t Kruijs Opening"
+    },
     {
       "url": "https://www.chess.com/game/live/191087011810",
       "endedAt": "2026-12-28T15:48:38.000Z",
@@ -3232,7 +3269,7 @@
       "color": "black",
       "result": "win",
       "rating": 738,
-      "opponent": "DawanTheGrandMaster",
+      "opponent": "torecabuyus465",
       "opponentRating": 732,
       "opening": "Kings Indian Attack"
     },
@@ -3356,39 +3393,6 @@
       "opponent": "franzlaz",
       "opponentRating": 740,
       "opening": "Scandinavian Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/190243266742",
-      "endedAt": "2026-12-20T14:45:08.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "loss",
-      "rating": 730,
-      "opponent": "ARk-0707",
-      "opponentRating": 764,
-      "opening": "Italian Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/190136340906",
-      "endedAt": "2026-12-19T13:47:48.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "loss",
-      "rating": 738,
-      "opponent": "only_fedee",
-      "opponentRating": 765,
-      "opening": "Scandinavian Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/190103624926",
-      "endedAt": "2026-12-19T05:33:30.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 746,
-      "opponent": "thijodass",
-      "opponentRating": 732,
-      "opening": "Van t Kruijs Opening"
     }
   ]
 }
