@@ -1,5 +1,18 @@
 [
   {
+    "id": "letterboxd-review-1667751171",
+    "kind": "review",
+    "title": "The Angry Birds Movie 3",
+    "year": 2026,
+    "rating": 3,
+    "watchedDate": "2026-12-30",
+    "rewatch": false,
+    "liked": false,
+    "url": "https://letterboxd.com/infi56/film/the-angry-birds-movie-3/",
+    "review": "2nd half is comparatively better…",
+    "publishedAt": "2026-12-30T23:39:21.000Z"
+  },
+  {
     "id": "letterboxd-review-1640220698",
     "kind": "review",
     "title": "Avengers: Doomsday",
