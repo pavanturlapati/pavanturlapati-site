@@ -882,12 +882,21 @@
     "live:191263132710": {
       "destinations": {
         "facebook": "pending",
-        "instagram": "pending",
+        "instagram": "uncertain",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1798611545,
+      "opponent": "petitapprentis",
+      "result": "win",
       "selection": "selected",
+      "storyHook": {
+        "headline": "I Won After This Blunder",
+        "kind": "Opponent blunder",
+        "move": "Bg5??",
+        "ply": 19,
+        "title": "\ud83d\ude31 I Won After This Blunder \u2014 Bg5??"
+      },
       "url": "https://www.chess.com/game/live/191263132710"
     },
     "live:191347617506": {
