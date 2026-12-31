@@ -888,14 +888,15 @@
       "destinations": {
         "facebook": "published",
         "instagram": "published",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1798611545,
       "opponent": "petitapprentis",
       "platformIds": {
         "facebook": "1523675399896044",
-        "instagram": "18031784069933345"
+        "instagram": "18031784069933345",
+        "threads": "18123183260095859"
       },
       "result": "win",
       "selection": "selected",
