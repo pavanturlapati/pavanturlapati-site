@@ -888,7 +888,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1798611545,
       "opponent": "petitapprentis",
@@ -901,7 +901,8 @@
         "ply": 19,
         "title": "\ud83d\ude31 I Won After This Blunder \u2014 Bg5??"
       },
-      "url": "https://www.chess.com/game/live/191263132710"
+      "url": "https://www.chess.com/game/live/191263132710",
+      "videoId": "YzDwDYYp4yk"
     },
     "live:191347617506": {
       "destinations": {
