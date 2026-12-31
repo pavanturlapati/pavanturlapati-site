@@ -886,13 +886,16 @@
         "threads": "18217441294366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798611545,
       "opponent": "petitapprentis",
+      "platformIds": {
+        "facebook": "1523675399896044"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
