@@ -887,14 +887,15 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798611545,
       "opponent": "petitapprentis",
       "platformIds": {
-        "facebook": "1523675399896044"
+        "facebook": "1523675399896044",
+        "instagram": "18031784069933345"
       },
       "result": "win",
       "selection": "selected",
