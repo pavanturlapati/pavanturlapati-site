@@ -917,13 +917,16 @@
         "threads": "18217441399366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798671484,
       "opponent": "Caspareta",
+      "platformIds": {
+        "facebook": "3395842923958598"
+      },
       "result": "win",
       "selection": "selected",
       "storyHook": {
