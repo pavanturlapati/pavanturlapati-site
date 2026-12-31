@@ -918,7 +918,7 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "published",
         "youtube": "published"
       },
@@ -926,6 +926,7 @@
       "opponent": "Caspareta",
       "platformIds": {
         "facebook": "3395842923958598",
+        "instagram": "18121566092024691",
         "threads": "18150624379608813"
       },
       "result": "win",
