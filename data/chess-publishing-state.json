@@ -974,13 +974,22 @@
     },
     "live:191541723192": {
       "destinations": {
-        "facebook": "pending",
+        "facebook": "uncertain",
         "instagram": "pending",
         "threads": "pending",
         "youtube": "pending"
       },
       "ended": 1798826964,
+      "opponent": "ElEmi17",
+      "result": "loss",
       "selection": "selected",
+      "storyHook": {
+        "headline": "How I Lost",
+        "kind": "Opponent checkmate",
+        "move": "Qh7#",
+        "ply": 39,
+        "title": "\ud83d\ude29 How I Lost \u2014 Qh7#"
+      },
       "url": "https://www.chess.com/game/live/191541723192"
     }
   },
