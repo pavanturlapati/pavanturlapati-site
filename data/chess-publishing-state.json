@@ -981,7 +981,7 @@
         "facebook": "uncertain",
         "instagram": "uncertain",
         "threads": "uncertain",
-        "youtube": "uncertain"
+        "youtube": "published"
       },
       "ended": 1798826964,
       "opponent": "ElEmi17",
@@ -994,7 +994,8 @@
         "ply": 39,
         "title": "\ud83d\ude29 How I Lost \u2014 Qh7#"
       },
-      "url": "https://www.chess.com/game/live/191541723192"
+      "url": "https://www.chess.com/game/live/191541723192",
+      "videoId": "_yKGDRQQ9Xk"
     }
   },
   "version": 1,
