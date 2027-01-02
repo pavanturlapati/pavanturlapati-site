@@ -981,13 +981,14 @@
       "destinations": {
         "facebook": "published",
         "instagram": "uncertain",
-        "threads": "uncertain",
+        "threads": "published",
         "youtube": "published"
       },
       "ended": 1798826964,
       "opponent": "ElEmi17",
       "platformIds": {
-        "facebook": "1692377575958982"
+        "facebook": "1692377575958982",
+        "threads": "17922775518592888"
       },
       "result": "loss",
       "selection": "selected",
