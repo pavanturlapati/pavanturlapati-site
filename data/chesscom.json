@@ -7,8 +7,8 @@
     "rapid": {
       "rating": 794,
       "best": 804,
-      "win": 1838,
-      "loss": 1782,
+      "win": 1839,
+      "loss": 1783,
       "draw": 126
     },
     "blitz": {
@@ -34,7 +34,7 @@
     }
   },
   "tactics": 1567,
-  "totalGames": 3845,
+  "totalGames": 3847,
   "rapidHistory": [
     {
       "date": "2024-06-14",
@@ -2979,6 +2979,10 @@
     {
       "date": "2026-12-30",
       "rating": 794
+    },
+    {
+      "date": "2027-01-01",
+      "rating": 794
     }
   ],
   "openings": [
@@ -3064,6 +3068,28 @@
     }
   ],
   "games": [
+    {
+      "url": "https://www.chess.com/game/live/191541723192",
+      "endedAt": "2027-01-01T18:09:24.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "loss",
+      "rating": 794,
+      "opponent": "ElEmi17",
+      "opponentRating": 801,
+      "opening": "French Defense"
+    },
+    {
+      "url": "https://www.chess.com/game/live/191532560750",
+      "endedAt": "2027-01-01T16:34:28.000Z",
+      "timeClass": "rapid",
+      "color": "black",
+      "result": "win",
+      "rating": 802,
+      "opponent": "Mo3ad-Idoufkir",
+      "opponentRating": 765,
+      "opening": "Nimzowitsch Larsen Attack"
+    },
     {
       "url": "https://www.chess.com/game/live/191347617506",
       "endedAt": "2026-12-30T22:58:04.000Z",
@@ -3371,28 +3397,6 @@
       "opponent": "Christianskallebaek",
       "opponentRating": 709,
       "opening": "Petrovs Defense"
-    },
-    {
-      "url": "https://www.chess.com/game/live/190278257410",
-      "endedAt": "2026-12-20T20:59:27.000Z",
-      "timeClass": "rapid",
-      "color": "black",
-      "result": "win",
-      "rating": 738,
-      "opponent": "Edi682",
-      "opponentRating": 715,
-      "opening": "Indian Game"
-    },
-    {
-      "url": "https://www.chess.com/game/live/190247677250",
-      "endedAt": "2026-12-20T15:27:35.000Z",
-      "timeClass": "rapid",
-      "color": "white",
-      "result": "draw",
-      "rating": 730,
-      "opponent": "franzlaz",
-      "opponentRating": 740,
-      "opening": "Scandinavian Defense"
     }
   ]
 }
