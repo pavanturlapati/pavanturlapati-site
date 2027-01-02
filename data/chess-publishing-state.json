@@ -979,13 +979,16 @@
         "threads": "18217695532366735"
       },
       "destinations": {
-        "facebook": "uncertain",
+        "facebook": "published",
         "instagram": "uncertain",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798826964,
       "opponent": "ElEmi17",
+      "platformIds": {
+        "facebook": "1692377575958982"
+      },
       "result": "loss",
       "selection": "selected",
       "storyHook": {
