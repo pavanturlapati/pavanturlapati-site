@@ -949,14 +949,15 @@
       },
       "destinations": {
         "facebook": "published",
-        "instagram": "uncertain",
+        "instagram": "published",
         "threads": "uncertain",
         "youtube": "published"
       },
       "ended": 1798821268,
       "opponent": "Mo3ad-Idoufkir",
       "platformIds": {
-        "facebook": "1561477359212026"
+        "facebook": "1561477359212026",
+        "instagram": "18082454555458073"
       },
       "result": "win",
       "selection": "selected",
